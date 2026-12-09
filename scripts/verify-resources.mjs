@@ -209,7 +209,7 @@ async function fullProbe(lock) {
   const uvBinary = join(temporary, "uv-x86_64-unknown-linux-gnu", "uv");
   if (!uvBinary) throw new Error("uv executable was not found in the verified release archive");
   const uvVersion = run(uvBinary, ["--version"]);
-  if (uvVersion !== "uv " + lock.components.find((item) => item.id === "uv").version) throw new Error("uv version mismatch: " + uvVersion);
+  if (!uvVersion.startsWith("uv " + lock.components.find((item) => item.id === "uv").version + " ")) throw new Error("uv version mismatch: " + uvVersion);
 
   const cmakeArchive = downloaded["cmake-linux-x64"].path;
   run("tar", ["-xzf", cmakeArchive, "-C", temporary], { inherit: true });
