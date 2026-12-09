@@ -1,6 +1,6 @@
 {
   "project": "FlowWeft",
-  "reviewed_commit": "078d24a787b62455abf766c36c7d0469e60af8f0",
+  "reviewed_commit": "050d74daaad4f2cfc7e115dca28e219d25938eec",
   "readiness": "ENGINE_RUNTIME_SMOKE",
   "core_ready": false,
   "implemented": [
@@ -13,7 +13,7 @@
     "C03 one-command local engine setup, committed uv.lock, FastAPI/Uvicorn loopback runtime, DuckDB/PyArrow provider readiness, supervised startup/shutdown, browser and clean-clone smoke"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C03",
+  "next_task": "C04",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }

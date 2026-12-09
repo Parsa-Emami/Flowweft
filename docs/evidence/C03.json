@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-09",
+  "commit_id": "C03",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Local Python engine runtime acceptance: reproducible setup from committed uv.lock, provider readiness, loopback FastAPI/Uvicorn runtime, web/engine supervision, startup cancellation, graceful shutdown, browser integration and clean-clone operation. This does not implement flow parsing, ingestion, durable storage or analysis.",
+  "implementation_commit": "050d74daaad4f2cfc7e115dca28e219d25938eec",
+  "source_tree": "420036cfb15e3ebedf3757e785b4252470f3ec91",
+  "source_identity": "sha256:292d619fe6fcc2fa7ef39dbebca6c102d1f3ca66135112720778ca1333d3ea81",
+  "source_identity_method": "scripts/source_identity.py executed by the web-foundation workflow on the exact C03 source commit. The identity excludes docs/evidence and SHA256SUMS.txt. The same source tree was exercised by setup, Node/Python tests, browser tests, clean-clone smoke and packaging.",
+  "ci_environment": {
+    "runner_label": "ubuntu-26.04",
+    "platform": "Linux x86_64",
+    "runner_image_revision": "GitHub-hosted patch-level image is provider-managed and is not claimed immutable.",
+    "verified_engine_platform": "linux-x64-glibc-2.28+",
+    "observed_glibc": "2.43",
+    "hardware": {
+      "vcpu": 2,
+      "ram_mib": 4096,
+      "free_disk_mib": 20480,
+      "measurement": "Unmeasured planning target; C28 must verify or reduce it."
+    }
+  },
+  "versions": {
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "pytest": "9.2.0",
+    "glibc": "2.43"
+  },
+  "provider_probe": {
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "parquet_writer_compatibility": "2.6",
+    "duckdb_pyarrow_roundtrip": "PASS"
+  },
+  "python_lock": {
+    "path": "uv.lock",
+    "package_count": 23,
+    "installer": "uv sync --frozen",
+    "verification": "uv lock --check passed"
+  },
+  "runtime_probe": {
+    "python_lock_valid": true,
+    "web_assets_built": true,
+    "engine_dependencies_ready": true,
+    "services_when_doctor_invoked": "stopped; expected because doctor reports status without starting services",
+    "domain_workflow": "not_implemented",
+    "readiness": "ENGINE_RUNTIME_SMOKE",
+    "core_ready": false
+  },
+  "resource_lock": {
+    "path": "docs/engineering/toolchain-lock.json",
+    "status": "valid",
+    "component_count": 11,
+    "integrity_artifact_count": 15,
+    "downloaded_and_verified_artifact_count": 8,
+    "source_build_route_count": 6,
+    "cpython_source_build": "passed",
+    "duckdb_pyarrow_roundtrip": "passed",
+    "workflow_run_id": 48297959387,
+    "workflow_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959387",
+    "artifact_id": 16282295728
+  },
+  "fixtures": {
+    "license": "CC0-1.0",
+    "provenance": "Repository-authored synthetic runtime fixtures. They contain no observed network traffic, user data, credentials or personal information.",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C03/README.md",
+        "bytes": 442,
+        "sha256": "cb374c6bd8b425bb35c2e34f90553590c420e937d9848a93c4e3064f852f8059"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C03/runtime-contract.json",
+        "bytes": 674,
+        "sha256": "85bba623d2719108de1b2a50304fe92731c25327998c9c3807d08331f6aa9b9d"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C03/negative-runtime-cases.json",
+        "bytes": 2149,
+        "sha256": "ed237fc058478a29148b3632d3c78ac922c5f419a63537d39c271d37483b7c6a"
+      }
+    ],
+    "expected_outcomes": "Pinned toolchain/provider versions, liveness/readiness/version response contracts, invalid host/method/route, missing provider, occupied ports, child crash, startup cancellation, graceful shutdown and restart are covered. Domain flow analysis remains explicitly not implemented."
+  },
+  "results": {
+    "npm_setup": "passed",
+    "npm_check": "passed",
+    "node_regression_tests": "41/41 passed",
+    "python_engine_tests": "13/13 passed",
+    "doctor": "passed; exact toolchain, uv.lock, provider versions and web assets verified; readiness ENGINE_RUNTIME_SMOKE; core_ready false",
+    "browser_tests": "2/2 passed",
+    "clean_clone_smoke": "passed; real git clone -> npm run setup -> supervised web and engine -> clean shutdown",
+    "npm_start": "passed through the Playwright webServer entrypoint",
+    "startup_cancellation": "passed; SIGTERM during engine startup terminates the partial runtime without forced kill",
+    "graceful_shutdown": "passed; normal shutdown did not require SIGKILL",
+    "package_web": "passed; source dirty=false; engineReady=false; web-only artifact, not a complete engine release",
+    "source_integrity": "passed",
+    "repository_contracts": "passed",
+    "plan_consistency": "passed",
+    "resource_lock": "passed; 8/8 downloadable artifacts verified, CPython source build and DuckDB/PyArrow Parquet round-trip passed",
+    "domain_engine": "not implemented; C03 certifies runtime only",
+    "core_ready": false
+  },
+  "commands": [
+    {
+      "command": "npm run setup",
+      "exit_code": 0,
+      "workflow_run_id": 48297959378,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959378"
+    },
+    {
+      "command": "npm run check",
+      "exit_code": 0,
+      "workflow_run_id": 48297959378,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959378",
+      "observed": "41 Node tests and 13 Python engine tests passed; doctor reported ENGINE_RUNTIME_SMOKE."
+    },
+    {
+      "command": "npx --no-install playwright install --with-deps chromium",
+      "exit_code": 0,
+      "workflow_run_id": 48297959378,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959378"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 48297959378,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959378",
+      "observed": "2 passed, 0 failed"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 48297959378,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959378",
+      "observed": "fresh git clone, setup, supervised runtime and clean shutdown passed"
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "workflow_run_id": 48297959378,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959378",
+      "observed": "source dirty=false; engineReady=false; artifact is web-only"
+    },
+    {
+      "command": "python3 scripts/source_identity.py",
+      "exit_code": 0,
+      "workflow_run_id": 48297959378,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959378",
+      "observed": "sha256:292d619fe6fcc2fa7ef39dbebca6c102d1f3ca66135112720778ca1333d3ea81"
+    },
+    {
+      "command": "repository contracts workflow",
+      "exit_code": 0,
+      "workflow_run_id": 48297959459,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959459"
+    },
+    {
+      "command": "plan-consistency workflow",
+      "exit_code": 0,
+      "workflow_run_id": 48297959438,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959438"
+    },
+    {
+      "command": "resource-lock workflow",
+      "exit_code": 0,
+      "workflow_run_id": 48297959387,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959387",
+      "observed": "8/8 artifacts verified; CPython source build and DuckDB/PyArrow round-trip passed"
+    }
+  ],
+  "ci_runs": {
+    "pull_request": {
+      "web_foundation": {
+        "id": 48297959378,
+        "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959378",
+        "conclusion": "success"
+      },
+      "contracts": {
+        "id": 48297959459,
+        "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959459",
+        "conclusion": "success"
+      },
+      "plan_consistency": {
+        "id": 48297959438,
+        "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959438",
+        "conclusion": "success"
+      },
+      "resource_lock": {
+        "id": 48297959387,
+        "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48297959387",
+        "conclusion": "success"
+      }
+    },
+    "artifacts": {
+      "web": {
+        "id": 16281631409,
+        "name": "web-bd54697b47a3856ae50aad937526e03652cb9af3"
+      },
+      "uv_lock": {
+        "id": 16280509014,
+        "name": "uv-lock-bd54697b47a3856ae50aad937526e03652cb9af3"
+      },
+      "resource_probe": {
+        "id": 16282295728,
+        "name": "resource-probes-bd54697b47a3856ae50aad937526e03652cb9af3"
+      }
+    }
+  },
+  "readiness": "ENGINE_RUNTIME_SMOKE",
+  "engine_status": "runtime-smoke-implemented; domain workflow not implemented",
+  "core_ready": false,
+  "next_task": "C04",
+  "limitations": [
+    "No CSV or Zeek parsing, batch ingestion, normalization, analytics, durable storage, recovery, workspace authorization or production workflow is implemented by C03.",
+    "The full engine runtime target is Linux x86_64 with glibc 2.28 or newer; other platforms are not certified.",
+    "The 2 vCPU, 4 GiB RAM and 20 GiB free-disk values remain unmeasured planning targets; C28 must verify or reduce them.",
+    "The generated web package is web-only and must not be represented as a complete engine distribution."
+  ]
+}

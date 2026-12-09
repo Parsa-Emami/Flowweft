@@ -1,28 +1,29 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-09",
-  "base_commit": "93c719d516ddf833a2f4398e015e819c958ac794",
-  "scope": "C01 verified: freeze the private local clone-to-value reference workflow, CC0 synthetic fixtures, stable flow identity, fixture validator and regression coverage. No domain engine/runtime acceptance is claimed.",
+  "base_commit": "050d74daaad4f2cfc7e115dca28e219d25938eec",
+  "scope": "C01, C02 and C03 are evidence-verified. C03 verifies the reproducible local Python runtime, provider readiness, loopback API, supervised lifecycle, cancellation, graceful shutdown, browser workflow and clean-clone setup. It does not implement flow parsing, ingestion, persistence or analysis.",
   "core_tasks_verified": [
-    "C01"
+    "C01",
+    "C02",
+    "C03"
   ],
   "commands": [
-    "npm run validate:plan",
-    "node scripts/verify-reference.mjs",
-    "npm run build",
-    "npm test",
+    "npm run setup",
+    "npm run check",
+    "npx --no-install playwright install --with-deps chromium",
     "npm run test:browser",
     "npm run test:clone",
     "npm run package:web",
-    "python3 scripts/validate_repo.py",
-    "python3 -m unittest discover -s tests/engineering -p 'test_*.py' -v",
-    "python3 scripts/verify_ci_source.py"
+    "npm run doctor",
+    "python3 scripts/source_identity.py",
+    "npm run plan -- next"
   ],
-  "validation_results": "docs/evidence/C01.json",
-  "final_source_identity": "sha256:d855c69466b5988bfa77ed57fb523cd4eaf4d26b9f8505a71efb16ae1c33760c",
+  "validation_results": "docs/evidence/C03.json",
+  "final_source_identity": "sha256:292d619fe6fcc2fa7ef39dbebca6c102d1f3ca66135112720778ca1333d3ea81",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C02",
+  "next_task": "C04",
   "next_command": "npm run plan -- next",
-  "continuation": "C01 is verified at the specification/fixture/validator layer only. Continue with C02 using npm run plan -- next. The domain engine remains unimplemented; C03 must not be treated as completed until its real runtime acceptance is recorded."
+  "continuation": "C03 is verified for local runtime only. Proceed with C04 typed, versioned flow-batch input/result contracts, stable error codes, bounded validation and browser/engine integration. Do not claim ingestion, persistence, analysis or product readiness."
 }

@@ -58,3 +58,17 @@ npm run package:web
 The lock is never regenerated during normal setup or verification. A dependency update must be reviewed, regenerated with the pinned uv version, committed and re-tested.
 
 The doctor command also verifies the committed Python lock with `uv lock --check` and probes the default loopback web/engine endpoints. For non-default local ports, set `FLOWWEFT_WEB_URL` and `FLOWWEFT_ENGINE_URL` to explicit `http://127.0.0.1:<port>` origins; arbitrary hosts are ignored. A stopped service is reported as `stopped` but does not fail an otherwise prepared development environment. A ready service is reported separately from the domain workflow, which remains `not_implemented`.
+
+
+## C03 acceptance result — 2026-12-09
+
+The measured acceptance record is [`docs/evidence/C03.json`](../evidence/C03.json). The exact tested source identity is `sha256:292d619fe6fcc2fa7ef39dbebca6c102d1f3ca66135112720778ca1333d3ea81`.
+
+- Node regression: **41/41 passed**.
+- Python engine tests: **13/13 passed**.
+- Playwright: **2/2 passed**.
+- Clean-clone setup, integrated startup and shutdown: **passed**.
+- `npm run setup`, `npm run check`, `npm run doctor` and web-only packaging: **passed**.
+- Repository contracts, plan consistency and resource-lock workflows: **passed**.
+
+The verified readiness level is `ENGINE_RUNTIME_SMOKE`, not product readiness. The domain workflow remains `not_implemented`, and `core_ready` remains `false`. C04 is the next task.
