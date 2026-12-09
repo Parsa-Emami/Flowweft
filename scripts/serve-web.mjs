@@ -134,6 +134,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   })));
   for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
     server.close(() => process.exit(0));
-    setTimeout(() => { server.closeAllConnections(); process.exit(1); }, 10000).unref();
+    server.closeAllConnections();
+    setTimeout(() => { server.closeAllConnections(); process.exit(1); }, 5000).unref();
   });
 }

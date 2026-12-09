@@ -35,7 +35,8 @@ def main(argv: list[str] | None = None) -> int:
         access_log=False,
         server_header=False,
         date_header=False,
-        timeout_keep_alive=5,
+        timeout_keep_alive=1,
+        timeout_graceful_shutdown=2,
         limit_concurrency=64,
         backlog=128,
     )

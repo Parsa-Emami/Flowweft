@@ -111,8 +111,10 @@ test('supervisor starts both services, proxies typed runtime status and supports
     assert.equal((await fetch('http://127.0.0.1:' + web.port + '/api/v1/health')).status, 200);
     assert.equal((await fetch('http://127.0.0.1:' + web.port + '/healthz')).status, 200);
     assert.equal((await fetch('http://127.0.0.1:' + web.port + '/readyz')).status, 200);
+    const shutdownStarted = Date.now();
     instance.child.kill('SIGTERM');
     assert.equal(await waitForExit(instance.child), 0);
+    assert.ok(Date.now() - shutdownStarted < 5000, 'normal shutdown must not fall back to forced termination');
     assert.equal(await closed(web.port), true);
     assert.equal(await closed(engine.port), true);
   }

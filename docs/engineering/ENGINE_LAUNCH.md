@@ -46,7 +46,7 @@ Only the two documented GET API routes are proxied. Unknown routes return 404; u
 - Engine process cannot start or fails provider readiness: stop startup and exit nonzero.
 - Web port occupied after engine startup: terminate the already-started engine and exit nonzero.
 - Child exits unexpectedly: mark supervisor failed, terminate sibling, exit nonzero.
-- SIGINT/SIGTERM: send SIGTERM to both children, wait up to eight seconds per child, then SIGKILL as bounded fallback.
+- SIGINT/SIGTERM: send SIGTERM to each isolated process group, wait up to three seconds per child, then SIGKILL with a one-second bounded fallback. A forced kill on a normal shutdown is treated as an operational failure.
 - Startup readiness deadline: fail and clean up started children.
 - Repeated start after clean shutdown: same versioned runtime contract, no state mutation.
 

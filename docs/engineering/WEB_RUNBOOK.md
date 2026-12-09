@@ -17,7 +17,7 @@ The supervisor starts:
 - Web process: 127.0.0.1:4173.
 - Engine process: 127.0.0.1:4174.
 
-The engine starts first. The supervisor waits for its provider readiness, starts the web server with a fixed loopback upstream, verifies web readiness and the same-origin engine version response, then emits a single `flowweft_ready` record. If either child exits unexpectedly, the sibling is terminated and the supervisor exits nonzero. An occupied engine port fails before child startup; an occupied web port after engine startup causes the engine to be cleaned up. SIGINT/SIGTERM stops both children gracefully, with bounded SIGKILL fallback.
+The engine starts first. The supervisor waits for its provider readiness, starts the web server with a fixed loopback upstream, verifies web readiness and the same-origin engine version response, then emits a single `flowweft_ready` record. If either child exits unexpectedly, the sibling is terminated and the supervisor exits nonzero. An occupied engine port fails before child startup; an occupied web port after engine startup causes the engine to be cleaned up. SIGINT/SIGTERM signals isolated child process groups; each child has a three-second graceful window and a one-second SIGKILL fallback. A forced kill during an otherwise normal shutdown fails the supervisor.
 
 Ports may be changed without changing the bind address:
 

@@ -64,16 +64,29 @@ function isChildExited(child) {
   return child.exitCode !== null || child.signalCode !== null;
 }
 
-async function terminateChild(child, graceMs = 8000) {
-  if (!child || child.pid === undefined || isChildExited(child)) return;
-  const exited = once(child, 'exit').catch(() => []);
-  child.kill('SIGTERM');
-  await Promise.race([exited, delay(graceMs)]);
-  if (!isChildExited(child)) {
-    const killed = once(child, 'exit').catch(() => []);
-    child.kill('SIGKILL');
-    await Promise.race([killed, delay(2000)]);
+function signalChildGroup(child, signal) {
+  if (!child || child.pid === undefined) return;
+  if (process.platform !== 'win32') {
+    try {
+      process.kill(-child.pid, signal);
+      return;
+    } catch (error) {
+      if (error.code === 'ESRCH') return;
+    }
   }
+  try { child.kill(signal); } catch {}
+}
+
+async function terminateChild(child, graceMs = 3000) {
+  if (!child || child.pid === undefined || isChildExited(child)) return false;
+  const exited = once(child, 'exit').catch(() => []);
+  signalChildGroup(child, 'SIGTERM');
+  const graceful = await Promise.race([exited.then(() => true), delay(graceMs).then(() => false)]);
+  if (graceful || isChildExited(child)) return false;
+  const killed = once(child, 'exit').catch(() => []);
+  signalChildGroup(child, 'SIGKILL');
+  await Promise.race([killed, delay(1000)]);
+  return true;
 }
 
 async function waitForJson(url, child, predicate, deadline, serviceName, getFailure, fetchImpl = fetch) {
@@ -137,6 +150,7 @@ export async function supervise(options, dependencies = {}) {
       cwd: root,
       env: { ...process.env, PYTHONUNBUFFERED: '1', PYTHONDONTWRITEBYTECODE: '1' },
       stdio: 'inherit',
+      detached: process.platform !== 'win32',
     });
     children.push(engine);
     attach('engine', engine);
@@ -163,6 +177,7 @@ export async function supervise(options, dependencies = {}) {
       cwd: root,
       env: process.env,
       stdio: 'inherit',
+      detached: process.platform !== 'win32',
     });
     children.push(web);
     attach('web', web);
@@ -200,10 +215,15 @@ export async function supervise(options, dependencies = {}) {
     stopping = true;
     process.removeListener('SIGINT', onSigInt);
     process.removeListener('SIGTERM', onSigTerm);
-    for (const child of children.reverse()) await terminateChild(child);
+    let forcedShutdowns = 0;
+    for (const child of children.reverse()) if (await terminateChild(child)) forcedShutdowns += 1;
+    if (forcedShutdowns > 0) {
+      console.error(JSON.stringify({ event: 'forced_shutdown', children: forcedShutdowns }));
+      if (!failure) failure = new Error('A child process required forced termination.');
+    }
   }
   if (failure) throw failure;
-  return { stopped: true, signal: requestedSignal };
+  return { stopped: true, signal: requestedSignal, forcedShutdowns: 0 };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
