@@ -1,0 +1,12 @@
+#separator \x09
+#set_separator ,
+#empty_field (empty)
+#unset_field -
+#path conn
+#open 2025-10-09-08-53-20
+#fields ts uid id.orig_h id.orig_p id.resp_h id.resp_p proto service duration orig_bytes resp_bytes conn_state local_orig local_resp missed_bytes history orig_pkts resp_pkts
+#types time string addr port addr port enum string interval count count string bool bool count string count count
+1760000000.125	C01-001	192.0.2.10	51514	198.51.100.20	443	tcp	ssl	0.125	512	2048	SF	T	F	0	ShADadf	6	8
+1760000001.250	C01-002	192.0.2.11	51515	198.51.100.20	443	tcp	ssl	0.050	256	1024	SF	T	F	0	ShADadf	4	5
+1760000002.500	C01-003	192.0.2.10	51514	203.0.113.53	53	udp	dns	0.010	64	128	SF	T	F	0	Dd	1	1
+#close 2025-10-09-08-53-23

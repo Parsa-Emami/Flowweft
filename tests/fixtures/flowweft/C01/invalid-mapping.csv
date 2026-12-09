@@ -1,0 +1,2 @@
+ts,uid,id.orig_h,id.orig_p,id.resp_h,proto,service,duration,orig_bytes,resp_bytes,conn_state,orig_pkts,resp_pkts
+1760000003.000,C01-BAD,192.0.2.12,51516,198.51.100.30,tcp,ssl,0.1,10,20,SF,1,1
