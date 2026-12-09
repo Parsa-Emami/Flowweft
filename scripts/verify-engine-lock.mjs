@@ -23,7 +23,7 @@ for (const block of blocks) {
   const version = /^version = "([^"]+)"/m.exec(block)?.[1];
   if (!name || !version) { errors.push('A uv.lock package entry is missing name/version.'); continue; }
   if (name === 'flowweft') {
-    if (version !== '0.0.1' || !block.includes('editable = "."')) errors.push('The local project entry must remain the expected non-published editable root.');
+    if (version !== '0.0.1' || !block.includes('source = { virtual = "." }')) errors.push('The local project entry must remain the expected non-published virtual root.');
     continue;
   }
   observed.set(name, version);

@@ -51,6 +51,12 @@ jobs:
           path: uv.lock
           retention-days: 14
           if-no-files-found: error
+      - name: Emit generated uv.lock for source commit
+        if: always()
+        run: |
+          echo "FLOWWEFT_UV_LOCK_BEGIN"
+          cat uv.lock
+          echo "FLOWWEFT_UV_LOCK_END"
       - run: npm run setup
       - run: npm run check
       - run: npx --no-install playwright install --with-deps chromium
