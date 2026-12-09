@@ -116,3 +116,15 @@ C02 verifies the Node, npm, Python, uv, FastAPI, DuckDB, PyArrow, CMake and Ninj
 - **CMake / Ninja / Rust:** these are build-host tools, not runtime bundle dependencies; if bundled in a future distribution, include their respective BSD/Apache/MIT license texts and notices.
 
 The approved SPDX expressions and per-component obligations are machine-checked in `docs/engineering/toolchain-lock.json`. Any unknown or unapproved required-resource license blocks acceptance. Full license texts and final SBOM remain C31 work.
+
+
+## C03 Python engine dependency pins
+
+The Python runtime dependency graph is locked by the committed `uv.lock` and installed with `uv sync --frozen`. The lock includes exact versions, registry source URLs, per-file SHA-256 hashes and upstream license metadata for the complete resolved graph. Direct C03 dependencies:
+
+| Resource | Version | License | Role |
+|---|---:|---|---|
+| Uvicorn | 0.56.0 | BSD-3-Clause | Loopback ASGI server |
+| pytest | 9.2.0 | MIT | Development/test-only dependency |
+
+FastAPI 0.166.0, DuckDB 2.0.1 and PyArrow 26.0.1 remain pinned by C02 and are now resolved in the C03 transitive lock. Uvicorn's BSD-3-Clause license and pytest's MIT license are linked to immutable upstream source revisions in `docs/engineering/toolchain-lock.json`. Transitive package licenses and hashes are recorded in `uv.lock`; unknown or unapproved licenses block acceptance. Complete distributed license texts and the final SBOM remain C31 work.

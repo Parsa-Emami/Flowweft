@@ -1,71 +1,76 @@
-# FlowWeft web runbook
+# FlowWeft web and local-engine runbook
 
-## Local checkout
+## Supported local profile
 
-Use Node 24.19.0 and npm 11.9.0 from the tested toolchain. From the repository root:
+The integrated C03 engine target is Linux x86_64 with glibc 2.28 or newer. Required tools: Node.js 24.19.0 or newer within Node 24, npm 11.17.0, CPython 3.15.3 and uv 0.13.13. A supported Linux distribution under WSL2 is acceptable. Native Windows, macOS and musl are not certified for the engine runtime yet.
+
+## Setup and integrated launch
 
 ```sh
-npm ci --ignore-scripts
+npm run setup
+npm start
+```
+
+Setup validates the exact tools and platform, installs web dependencies with lifecycle scripts disabled, installs the committed Python dependency graph using `uv sync --frozen`, verifies provider imports/versions and builds the browser workspace. The Python virtual environment is project-local at `.venv/`. No global runtime install, trust-store change or user-data deletion occurs.
+
+The supervisor starts:
+- Web process: 127.0.0.1:4173.
+- Engine process: 127.0.0.1:4174.
+
+The engine starts first. The supervisor waits for its provider readiness, starts the web server with a fixed loopback upstream, verifies web readiness and the same-origin engine version response, then emits a single `flowweft_ready` record. If either child exits unexpectedly, the sibling is terminated and the supervisor exits nonzero. An occupied engine port fails before child startup; an occupied web port after engine startup causes the engine to be cleaned up. SIGINT/SIGTERM stops both children gracefully, with bounded SIGKILL fallback.
+
+Ports may be changed without changing the bind address:
+
+```sh
+npm start -- --web-port 4301 --engine-port 4302
+npm run doctor
+```
+
+Do not expose the engine port through a public interface or bind it to 0.0.0.0. The web server accepts loopback Host values only and proxies exactly two read-only endpoints to a validated `http://127.0.0.1:<port>` target.
+
+## Endpoint contract
+
+| Service | Endpoint | Meaning |
+|---|---|---|
+| Web | `GET /healthz` | Web process liveness only |
+| Web | `GET /readyz` | Built web assets and configuration readiness only |
+| Web proxy | `GET /api/v1/health` | Provider-backed engine health |
+| Web proxy | `GET /api/v1/version` | Typed runtime/provider versions |
+| Engine | `GET /healthz` | Process liveness |
+| Engine | `GET /readyz` | FastAPI/Uvicorn/DuckDB/PyArrow version and provider probes |
+| Engine | `GET /api/v1/health` | Provider readiness |
+| Engine | `GET /api/v1/version` | Runtime and provider metadata |
+
+Only the two documented API routes are proxied. Unsupported API paths return 404, unavailable upstream returns 503, non-GET methods return 405 and query parameters are rejected. No CORS policy or arbitrary reverse-proxy path is enabled. FastAPI docs, ReDoc and OpenAPI routes are disabled. The engine Host allowlist is 127.0.0.1/localhost.
+
+The `engineEnabled` public config field remains false: it gates domain operations and cannot enable business behavior from the browser. Runtime health/version availability is not domain-engine readiness.
+
+## Development and packaging
+
+`npm run dev` runs only Vite on port 5173. It is frontend-only and does not start the Python engine. Use `npm start` for the integrated workflow.
+
+`npm run package:web` creates a web-only static artifact in `dist/release`. It does not bundle the Python engine and must not be deployed as a complete engine runtime. The existing `ops/web/service.systemd` unit is likewise a web-only serving unit until a separately reviewed private-engine deployment task adds an engine service and data lifecycle.
+
+## Verification
+
+```sh
 npm run check
 npx --no-install playwright install chromium
 npm run test:browser
-npm run dev
+npm run test:clone
+npm run doctor
 ```
 
-Browser checks may use an operator-provided Chromium executable through the `WEB_TEST_CHROMIUM` process variable. CI uses the Playwright-managed browser. This test override never changes application configuration.
+The checks include frozen dependency lock validation, Python unit/ASGI tests, Node regressions, actual child-process startup/shutdown, occupied ports, child crash cleanup, browser same-origin engine status and a real clean Git clone. They do not certify CSV/Zeek parsing, flow-batch semantics, analysis quality, durable storage, multi-user authorization, backup/restore or production deployment.
 
-Development URL: http://127.0.0.1:5173. To run the built shell separately:
+## Current product boundary
 
-```sh
-npm run build
-npm start -- --port 4308
-```
+C03 provides only local lifecycle, provider readiness and typed runtime metadata. The UI explicitly reports that domain flow analysis is not implemented. C04 defines typed flow-batch input/results. Later tasks implement parsing, domain operations, storage, isolation, bounded resource use, recovery and production operations.
 
-Built URL: http://127.0.0.1:4308. Browser routing uses hashes and hosting at the origin root. There is no subpath deployment in this release. Change the public nonsecret configuration in `ops/web/runtime-config.json`; `apps/web/public/runtime-config.json` must mirror it for static hosts/development. The Node server validates its config at startup and the browser validates its own project identity. Do not put credentials in either file.
+## Private hosting boundary
 
-## What is runnable
+Do not use the old web-only systemd unit as a complete engine deployment. A future private-engine deployment task must define the unprivileged engine service, managed data paths, TLS proxy, authentication/authorization, secrets, retention, backup/restore and rollback. No domain, host, certificate or credentials are provisioned by this source change.
 
-The responsive React workspace, forty-step product roadmap, local bounded JSON structure preview, Node static server and its health endpoints are implemented. Preview uses tab memory, does not persist files and does not send them to the server. Reload clears the preview. This is not a domain import or a security assessment. The PWA manifest supplies install metadata; there is no service worker or offline claim. Cache rules retain only fingerprinted static assets; HTML and runtime configuration are no-store.
+## Evidence
 
-`GET /healthz` covers the web process; `GET /readyz` covers web assets and valid startup configuration. Neither proves engine/provider/database health. `/api` and all `/api/` routes return 503 while the engine is unavailable. No upload endpoint or authentication service is created. Engine admission cannot be enabled by a public config flag.
-
-## Build an artifact
-
-```sh
-npm run package:web
-cd dist/release
-sha256sum -c SHA256SUMS.txt
-node scripts/serve-web.mjs --root web --port 4308 --config ops/web/runtime-config.json
-```
-
-Package after build. `release.json` records the source commit and whether the working tree was dirty; build from a clean commit for a releasable provenance record. Node production serving needs no installed npm dependencies. CI uploads the web package; it does not publish a host or modify repository settings. Copy the complete `dist/release` tree to the chosen immutable release directory.
-
-## Private Linux host
-
-Prerequisites: operator-owned domain/DNS, valid TLS certificate/key, installed Node 24.19.0, Nginx, systemd, and an unprivileged `flowweft-web` account. Reserve port 4308 for this project. Keep certificates outside the artifact and never commit a private key. Install releases under `/srv/flowweft/releases/<source-commit>` and point `/srv/flowweft/current` to the selected verified release. Ensure the service user has read/execute access to artifact directories. Match the actual Node binary path in the service file.
-
-Use `ops/web/service.systemd` and render `ops/web/nginx.conf.template` with the real owned domain, TLS paths and reviewed operator network ranges. The proxy passes the trusted local upstream authority in the `Host` header (`$proxy_host`), not an arbitrary external authority. The Node server rejects untrusted `Host` values, including on health endpoints, to reduce DNS-rebinding exposure. Keep the upstream on loopback; do not replace this with `$host` or publish its port. The proxy initially denies external traffic. Keep the deny-all default until private admission is configured and tested; do not treat an IP range as per-user authentication. Runtime APIs remain blocked until W06/W07. Validate the rendered Nginx configuration with `nginx -t` before reload. Install the service under `/etc/systemd/system/flowweft-web.service`, then run:
-
-```sh
-sudo systemctl daemon-reload
-sudo systemctl enable --now flowweft-web
-curl --fail http://127.0.0.1:4308/healthz
-curl --fail http://127.0.0.1:4308/readyz
-sudo journalctl -u flowweft-web --since '10 minutes ago'
-```
-
-Test HTTPS access from an allowed operator and rejection from a disallowed network. Test that `/api/v1/not-implemented` stays unavailable. No domain, certificate, host or credentials were provisioned by the source commit.
-
-## Update and rollback
-
-Build/test/package from a clean source commit; verify SHA256SUMS before switching the current symlink. Retain the previous artifact; switch the symlink and restart the service in a maintenance window. Check both web probes and browser navigation. If either fails, restore the previous symlink and restart. The shell has no durable user data, so it has no data restore operation. Once domain storage/providers are integrated, add backup/restore and schema-compatibility evidence before updates; a frontend rollback does not roll back engine data.
-
-## Engine integration and operations still required
-
-Profile: `private-web`. Retained engine choices: Python FastAPI service/CLI, DuckDB embedded analytics, Parquet immutable partitions, SQLite batch metadata, React UI. Implement the first vertical slice in IMPLEMENTATION_BLUEPRINT.md and W06, then authenticated negative tests in W07. Route only explicitly supported endpoints through a same-origin authenticated service. Keep secrets exclusively on the server/provider. Add real engine readiness, bounded jobs, cancellation, redacted audit, operational metrics, alerts and retention/restore proof alongside the domain implementation. Public marketing/static demonstrations must use synthetic data; they cannot admit arbitrary runtime work.
-
-For KeyHelix, no plaintext secrets may enter browser file preview; import only synthetic nonsecret metadata. For RiftRange/MirageMesh, orchestration/sensors stay on isolated private hosts. Existing RiskWeft Laravel source is preserved and has not been connected to this shell or certified by web tests.
-
-## Reproduce source evidence
-
-Run `python3 scripts/source_identity.py --check` against the committed checkout. The digest covers tracked and deliverable untracked files, excluding only the self-referential evidence JSON and SHA256SUMS.txt. Build/test output directories are ignored. Verification evidence records web-only checks and the exact tested runtime; it does not certify the domain engine.
+Run `python3 scripts/source_identity.py --check` for the historical OSS source proof. C03 runtime evidence is recorded separately in `docs/evidence/C03.json`; passing it does not change `core_ready: false`.

@@ -20,7 +20,9 @@
     "gcc": "15.2.0",
     "cmake": "4.5.1",
     "ninja": "1.13.2",
-    "rust_source_build": "1.100.1"
+    "rust_source_build": "1.100.1",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
   },
   "providers": [
     {
@@ -43,12 +45,22 @@
       "version": "0.166.0",
       "required": true,
       "license": "MIT"
+    },
+    {
+      "id": "uvicorn",
+      "kind": "loopback-asgi-server",
+      "version": "0.56.0",
+      "required": true,
+      "license": "BSD-3-Clause"
     }
   ],
   "current_shell_requires": [
     "Git",
     "Node 24.19.0",
-    "npm 11.17.0"
+    "npm 11.17.0",
+    "CPython 3.15.3",
+    "uv 0.13.13",
+    "Linux x86_64 with glibc >=2.28"
   ],
   "full_engine_platform_target": "Linux x86_64 with glibc >=2.28; CPython 3.15.3. Other engine platforms require separate artifact and runtime acceptance.",
   "paid_or_cloud_account_required": false,
@@ -69,5 +81,19 @@
     "arbitrary_shell_execution": false
   },
   "versions_source": "docs/engineering/toolchain-lock.json",
-  "engine_status": "not_implemented; C02 records exact prerequisites only"
+  "engine_status": "runtime-smoke-implemented; domain workflow not implemented",
+  "dev_tools": [
+    {
+      "id": "pytest",
+      "version": "9.2.0",
+      "required": true,
+      "license": "MIT",
+      "scope": "development and acceptance tests only"
+    }
+  ],
+  "engine_capabilities": [
+    "health",
+    "version"
+  ],
+  "domain_workflow": "not_implemented"
 }

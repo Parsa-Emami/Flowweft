@@ -1,35 +1,28 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-09",
-  "base_commit": "c3372f6b275812983ee94091e1286fcd162be6c9",
-  "scope": "C01 and C02 verified. C02 pins runtimes, providers and build tools; verifies official artifact digests, builds CPython from source, validates license/redistribution policy and proves local DuckDB/PyArrow Parquet interoperability. The FlowWeft domain engine remains unimplemented.",
+  "base_commit": "93c719d516ddf833a2f4398e015e819c958ac794",
+  "scope": "C01 verified: freeze the private local clone-to-value reference workflow, CC0 synthetic fixtures, stable flow identity, fixture validator and regression coverage. No domain engine/runtime acceptance is claimed.",
   "core_tasks_verified": [
-    "C01",
-    "C02"
+    "C01"
   ],
   "commands": [
-    "npm ci --ignore-scripts",
-    "npm run verify:resources",
     "npm run validate:plan",
     "node scripts/verify-reference.mjs",
     "npm run build",
     "npm test",
-    "npx --no-install playwright install --with-deps chromium",
     "npm run test:browser",
     "npm run test:clone",
     "npm run package:web",
-    "node scripts/verify-resources.mjs --download --probe",
     "python3 scripts/validate_repo.py",
     "python3 -m unittest discover -s tests/engineering -p 'test_*.py' -v",
-    "python3 scripts/verify_ci_source.py",
-    "plan-consistency workflow",
-    "OpenSSF Scorecard supply-chain security workflow"
+    "python3 scripts/verify_ci_source.py"
   ],
-  "validation_results": "docs/evidence/C02.json",
-  "final_source_identity": "sha256:97b272877957e308b85d39d1be686c2eecf47c2f09d07a59f5a0db0a16237b83",
+  "validation_results": "docs/evidence/C01.json",
+  "final_source_identity": "sha256:d855c69466b5988bfa77ed57fb523cd4eaf4d26b9f8505a71efb16ae1c33760c",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C03",
+  "next_task": "C02",
   "next_command": "npm run plan -- next",
-  "continuation": "C02 is verified and merged. Continue with C03: introduce the actual Python engine pyproject.toml and committed uv.lock, install in frozen mode, and define the engine package boundary. Do not claim domain runtime readiness until the engine acceptance tasks pass."
+  "continuation": "C01 is verified at the specification/fixture/validator layer only. Continue with C02 using npm run plan -- next. The domain engine remains unimplemented; C03 must not be treated as completed until its real runtime acceptance is recorded."
 }

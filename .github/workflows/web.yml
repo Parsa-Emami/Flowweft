@@ -12,7 +12,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -21,19 +21,45 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci --ignore-scripts
-      - run: npm run verify:resources
-      - run: npm run validate:plan
-      - run: node scripts/verify-reference.mjs
-      - run: npm run build
-      - run: npm test
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548
+        with:
+          python-version-file: .python-version
+          check-latest: false
+      - name: Install and verify pinned uv
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/uv"
+          curl --fail --location --silent --show-error \
+            https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$RUNNER_TEMP/uv.tar.gz"
+          printf '%s  %s\n' 'f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9' "$RUNNER_TEMP/uv.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/uv.tar.gz" -C "$RUNNER_TEMP/uv"
+          echo "$RUNNER_TEMP/uv/uv-x86_64-unknown-linux-gnu" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/uv/uv-x86_64-unknown-linux-gnu/uv" --version
+      - name: Resolve or verify the committed Python lock
+        run: |
+          if [ -f uv.lock ]; then
+            uv lock --check
+          else
+            uv lock
+          fi
+      - run: npm run setup
+      - run: npm run check
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run test:browser
       - run: npm run test:clone
       - run: npm run package:web
+      - name: Record source identity for the tested checkout
+        run: python3 scripts/source_identity.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: web-${{ github.sha }}
           path: dist/release/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uv-lock-${{ github.sha }}
+          path: uv.lock
           retention-days: 14
           if-no-files-found: error
