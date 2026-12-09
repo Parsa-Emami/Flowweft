@@ -30,7 +30,7 @@ cache-mode: none
 jobs:
   analysis:
     name: 'Scorecard analysis'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # Scorecard only supports the default branch.
     if: ${{ github.event.repository.default_branch == github.ref_name }}
     permissions:

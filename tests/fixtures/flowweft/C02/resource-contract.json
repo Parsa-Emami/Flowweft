@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "fixture_id": "flowweft-c02-resource-contract",
+  "license": "CC0-1.0",
+  "provenance": "Repository-authored synthetic metadata cases; no external package payloads or user data.",
+  "expected_outcomes": {
+    "valid_lock": "pass",
+    "floating_version": "fail",
+    "missing_license": "fail",
+    "missing_official_source": "fail",
+    "malformed_digest": "fail",
+    "checksum_mismatch": "fail",
+    "unsupported_required_platform": "fail",
+    "missing_npm_integrity": "fail",
+    "mandatory_paid_report_importer": "fail",
+    "optional_report_importer": "pass",
+    "unknown_license": "fail",
+    "missing_redistribution_obligations": "fail"
+  }
+}

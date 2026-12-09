@@ -1,6 +1,6 @@
 # Third-party inventory
 
-Updated 2026-10-16. These current web facts come from the committed npm lockfile. Complete distributed notices/license texts and SBOM are C31 work; this index is not compliance certification.
+Updated 2026-12-09. These current web facts come from the committed npm lockfile. Complete distributed notices/license texts and SBOM are C31 work; this index is not compliance certification.
 
 | Resource | Version | Declared license |
 |---|---|---|
@@ -82,3 +82,37 @@ Updated 2026-10-16. These current web facts come from the committed npm lockfile
 - https://parquet.apache.org/docs/
 
 Resolve exact pins and licenses at C02; upstream resources are not claimed installed by this document.
+
+
+## C02 pinned runtime and build-tool resources
+
+The following exact versions are recorded in `docs/engineering/toolchain-lock.json`. These are resource prerequisites, not evidence that the FlowWeft domain engine has been implemented. Complete distributed license texts and the final SBOM remain C31 work.
+
+| Resource | Version | License | Role / provenance |
+|---|---:|---|---|
+| Node.js | 24.19.0 | MIT | Web runtime; official Node release and signed SHASUMS |
+| npm | 11.17.0 | Artistic-2.0 | Bundled with the pinned Node.js release |
+| CPython | 3.15.3 | PSF-2.0 | Engine runtime; Python.org source release with SHA-256 and Sigstore metadata |
+| uv | 0.13.13 | MIT OR Apache-2.0 | Python dependency/toolchain manager; signed upstream release and artifact digest |
+| FastAPI | 0.166.0 | MIT | Local API framework; PyPI wheel and source distribution hashes recorded |
+| DuckDB | 2.0.1 | MIT | Embedded analytical database; PyPI wheel provenance and hash recorded |
+| PyArrow | 26.0.1 | Apache-2.0 | Local Arrow/Parquet runtime; CPython 3.15 Linux wheel hash and Apache source release recorded |
+| Parquet format spec | 2.14.0 | Apache-2.0 | Immutable upstream source revision; separate from the writer compatibility level |
+| Parquet writer compatibility | 2.6 | Apache-2.0 | PyArrow writer compatibility argument; not the Parquet specification release number |
+| GCC | 15.2.0 | GPL-3.0-or-later WITH GCC-exception-3.1 | Native source-build compiler; official GNU source digest recorded |
+| CMake | 4.5.1 | BSD-3-Clause | Native source-build system; official release binary digest recorded |
+| Ninja | 1.13.2 | Apache-2.0 | Native build executor; official release binary digest recorded |
+| Rust | 1.100.1 | MIT OR Apache-2.0 | Optional uv source-build compiler; immutable source revision recorded |
+
+C02 verifies the Node, npm, Python, uv, FastAPI, DuckDB, PyArrow, CMake and Ninja artifacts/probes on Linux x86_64. The GCC source digest and Rust source revision are recorded for source-build reproducibility; their toolchains are not redistributed by FlowWeft. Provider images, parser grammars and rule packs are explicitly not applicable at this stage. No paid or cloud account is required. See `docs/engineering/RESOURCE_BUILD.md` for source-build routes and platform limits.
+
+### C02 redistribution obligations
+
+- **MIT / BSD-3-Clause:** retain the applicable copyright and license notices when redistributing.
+- **Apache-2.0:** include LICENSE and NOTICE files, preserve notices, identify modified files and avoid implying endorsement.
+- **PSF-2.0 / Artistic-2.0:** include the corresponding license text and notices when redistributing the relevant runtime or package manager.
+- **MIT OR Apache-2.0:** select and record the licensing option for the distributed artifact, then include the corresponding license and notices.
+- **GCC:** the compiler is a build-host prerequisite and is not bundled by FlowWeft; if it is ever redistributed, the GPL-3.0-or-later terms and GCC Runtime Library Exception 3.1 must be reviewed together.
+- **CMake / Ninja / Rust:** these are build-host tools, not runtime bundle dependencies; if bundled in a future distribution, include their respective BSD/Apache/MIT license texts and notices.
+
+The approved SPDX expressions and per-component obligations are machine-checked in `docs/engineering/toolchain-lock.json`. Any unknown or unapproved required-resource license blocks acceptance. Full license texts and final SBOM remain C31 work.

@@ -1,0 +1,61 @@
+name: resource-lock
+on:
+  pull_request:
+    paths:
+      - '.nvmrc'
+      - '.python-version'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'docs/engineering/toolchain-lock.json'
+      - 'docs/engineering/RESOURCE_BUILD.md'
+      - 'scripts/verify-resources.mjs'
+      - 'ops/runtime-requirements.json'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'tests/fixtures/flowweft/C02/**'
+      - 'tests/web/resources.test.mjs'
+      - '.github/workflows/resource-lock.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.nvmrc'
+      - '.python-version'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'docs/engineering/toolchain-lock.json'
+      - 'docs/engineering/RESOURCE_BUILD.md'
+      - 'scripts/verify-resources.mjs'
+      - 'ops/runtime-requirements.json'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'tests/fixtures/flowweft/C02/**'
+      - 'tests/web/resources.test.mjs'
+      - '.github/workflows/resource-lock.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: resource-lock-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install CPython source-build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libffi-dev liblzma-dev libncurses-dev libgdbm-dev uuid-dev pkg-config unzip
+      - name: Verify pinned artifacts and execute runtime/provider probes
+        run: node scripts/verify-resources.mjs --download --probe
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resource-probes-${{ github.sha }}
+          path: dist/ci/resource-probes.json
+          retention-days: 14
+          if-no-files-found: error

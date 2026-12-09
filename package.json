@@ -8,7 +8,7 @@
   "engines": {
     "node": ">=24.19.0 <25"
   },
-  "packageManager": "npm@11.9.0",
+  "packageManager": "npm@11.17.0",
   "scripts": {
     "prepare:web": "node scripts/generate-web-data.mjs",
     "dev": "npm run prepare:web && vite --config apps/web/vite.config.ts",
@@ -19,12 +19,14 @@
     "test:browser": "playwright test",
     "package:web": "node scripts/package-web.mjs",
     "validate:plan": "node scripts/roadmap.mjs validate",
-    "check": "npm run validate:plan && npm run build && npm test",
+    "check": "npm run verify:resources && npm run validate:plan && npm run build && npm test",
     "setup": "node scripts/oss-bootstrap.mjs setup",
     "doctor": "node scripts/oss-bootstrap.mjs doctor",
     "plan": "node scripts/roadmap.mjs",
     "release:check": "node scripts/roadmap.mjs release-check",
-    "test:clone": "node scripts/clone-smoke.mjs"
+    "test:clone": "node scripts/clone-smoke.mjs",
+    "verify:resources": "node scripts/verify-resources.mjs",
+    "verify:resources:full": "node scripts/verify-resources.mjs --download --probe"
   },
   "dependencies": {
     "react": "19.3.1",
