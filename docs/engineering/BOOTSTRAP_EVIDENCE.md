@@ -56,3 +56,5 @@ npm run package:web
 ```
 
 The lock is never regenerated during normal setup or verification. A dependency update must be reviewed, regenerated with the pinned uv version, committed and re-tested.
+
+The doctor command also verifies the committed Python lock with `uv lock --check` and probes the default loopback web/engine endpoints. For non-default local ports, set `FLOWWEFT_WEB_URL` and `FLOWWEFT_ENGINE_URL` to explicit `http://127.0.0.1:<port>` origins; arbitrary hosts are ignored. A stopped service is reported as `stopped` but does not fail an otherwise prepared development environment. A ready service is reported separately from the domain workflow, which remains `not_implemented`.

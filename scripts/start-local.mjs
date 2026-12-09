@@ -96,6 +96,7 @@ async function waitForJson(url, child, predicate, deadline, serviceName, getFail
 export async function supervise(options, dependencies = {}) {
   const spawnProcess = dependencies.spawn ?? spawn;
   const fetchImpl = dependencies.fetch ?? fetch;
+  const startupTimeoutMs = Number.isInteger(dependencies.startupTimeoutMs) && dependencies.startupTimeoutMs >= 100 ? dependencies.startupTimeoutMs : 20000;
   const children = [];
   let stopping = false;
   let requestedSignal = null;
@@ -143,7 +144,7 @@ export async function supervise(options, dependencies = {}) {
       engineUrl + '/readyz',
       engine,
       value => value.status === 'ready' && value.service === 'flowweft-engine',
-      Date.now() + 20000,
+      Date.now() + startupTimeoutMs,
       'Engine',
       () => failure || (requestedSignal ? new Error('Startup cancelled by ' + requestedSignal + '.') : null),
       fetchImpl,
@@ -169,7 +170,7 @@ export async function supervise(options, dependencies = {}) {
       webUrl + '/readyz',
       web,
       value => value.status === 'ready' && value.scope === 'web-workspace',
-      Date.now() + 15000,
+      Date.now() + Math.min(startupTimeoutMs, 15000),
       'Web workspace',
       () => failure || (requestedSignal ? new Error('Startup cancelled by ' + requestedSignal + '.') : null),
       fetchImpl,
@@ -178,7 +179,7 @@ export async function supervise(options, dependencies = {}) {
       webUrl + '/api/v1/version',
       web,
       value => value.service === 'flowweft-engine' && value.api_version === 'v1' && value.domain_workflow === 'not_implemented',
-      Date.now() + 5000,
+      Date.now() + Math.min(startupTimeoutMs, 5000),
       'Same-origin engine route',
       () => failure || (requestedSignal ? new Error('Startup cancelled by ' + requestedSignal + '.') : null),
       fetchImpl,

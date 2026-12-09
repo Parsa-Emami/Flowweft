@@ -67,7 +67,18 @@ export function setup(args = [], run = spawnSync, version = process.version, env
   return { executed: true, steps, capability: 'local-engine-runtime-smoke', enginePrepared: true, domainWorkflow: 'not_implemented' };
 }
 
-function doctor() {
+async function probeService(url) {
+  try {
+    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(750) });
+    let payload = null;
+    try { payload = await response.json(); } catch {}
+    return { status: response.ok ? 'ready' : 'not_ready', httpStatus: response.status, payload };
+  } catch {
+    return { status: 'stopped' };
+  }
+}
+
+async function doctor() {
   let toolchain;
   let prerequisiteErrors = [];
   try {
@@ -79,16 +90,33 @@ function doctor() {
   const engine = existsSync(venvPython)
     ? probeEngineEnvironment(venvPython, spawnSync, root)
     : { ok: false, error: 'ENGINE_ENVIRONMENT_NOT_PREPARED' };
+  const lockCheck = spawnSync('uv', ['lock', '--check'], { cwd: root, encoding: 'utf8', timeout: 60000 });
+  const pythonLockValid = !lockCheck.error && lockCheck.status === 0;
   const webAssetsBuilt = existsSync(join(root, 'dist', 'web', 'index.html'));
   let projectState = {};
   try { projectState = JSON.parse(readFileSync(join(root, 'plans', 'project-state.json'), 'utf8')); } catch {}
+  const localOrigin = (value, fallback) => {
+    try {
+      const url = new URL(value);
+      if (url.protocol === 'http:' && url.hostname === '127.0.0.1' && url.port) return url.origin;
+    } catch {}
+    return fallback;
+  };
+  const webOrigin = localOrigin(process.env.FLOWWEFT_WEB_URL ?? '', 'http://127.0.0.1:4173');
+  const engineOrigin = localOrigin(process.env.FLOWWEFT_ENGINE_URL ?? '', 'http://127.0.0.1:4174');
+  const [webService, engineService, sameOriginApi] = await Promise.all([
+    probeService(webOrigin + '/readyz'),
+    probeService(engineOrigin + '/readyz'),
+    probeService(webOrigin + '/api/v1/version'),
+  ]);
   const report = {
     nodeSupported: supportedNode(process.version),
     prerequisites: { ok: prerequisiteErrors.length === 0, errors: prerequisiteErrors, observed: toolchain ?? null },
+    pythonLockValid,
     webAssetsBuilt,
     engineDependenciesReady: engine.ok,
     engineEnvironment: engine.observed ?? null,
-    engineProcess: 'not_checked; start npm start to supervise it',
+    services: { web: webService, engine: engineService, sameOriginEngineApi: sameOriginApi },
     domainWorkflow: 'not_implemented',
     readiness: projectState.readiness ?? 'unknown',
     coreReady: false,
@@ -96,12 +124,12 @@ function doctor() {
     next: 'npm run plan -- next',
   };
   console.log(JSON.stringify(report, null, 2));
-  if (!report.nodeSupported || prerequisiteErrors.length || !webAssetsBuilt || !engine.ok) process.exitCode = 1;
+  if (!report.nodeSupported || prerequisiteErrors.length || !pythonLockValid || !webAssetsBuilt || !engine.ok) process.exitCode = 1;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    if (process.argv[2] === 'doctor') doctor();
+    if (process.argv[2] === 'doctor') await doctor();
     else if (process.argv[2] === 'setup') {
       const result = setup(process.argv.slice(3));
       console.log(JSON.stringify({

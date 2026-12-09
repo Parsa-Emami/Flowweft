@@ -13,6 +13,20 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures" / "flowweft" / "C03"
 
 
+def parse_runtime_fixture(raw: str) -> dict:
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError("FLOWWEFT_RUNTIME_FIXTURE_INVALID") from exc
+    if not isinstance(value, dict) or value.get("schema_version") != 1 or value.get("license") != "CC0-1.0":
+        raise ValueError("FLOWWEFT_RUNTIME_FIXTURE_INVALID")
+    return value
+
+
+def read_runtime_fixture(path: Path) -> dict:
+    return parse_runtime_fixture(path.read_text())
+
+
 def asgi_get(path: str, host: str = "127.0.0.1", method: str = "GET") -> tuple[int, dict]:
     messages: list[dict] = []
 
@@ -46,7 +60,7 @@ def asgi_get(path: str, host: str = "127.0.0.1", method: str = "GET") -> tuple[i
 
 
 def test_runtime_contract_fixture_matches_real_engine_endpoints() -> None:
-    fixture = json.loads((FIXTURES / "runtime-contract.json").read_text())
+    fixture = read_runtime_fixture(FIXTURES / "runtime-contract.json")
     assert fixture["schema_version"] == 1
     assert fixture["license"] == "CC0-1.0"
     expected = fixture["expected"]
@@ -102,7 +116,7 @@ def test_host_and_route_boundaries_fail_closed() -> None:
 
 
 def test_negative_runtime_fixture_is_versioned_and_has_stable_expected_outcomes() -> None:
-    fixture = json.loads((FIXTURES / "negative-runtime-cases.json").read_text())
+    fixture = read_runtime_fixture(FIXTURES / "negative-runtime-cases.json")
     assert fixture["schema_version"] == 1
     assert fixture["license"] == "CC0-1.0"
     cases = {case["id"]: case["expected"] for case in fixture["cases"]}
@@ -122,3 +136,8 @@ def test_docs_and_openapi_are_not_exposed_by_the_local_engine() -> None:
     assert engine.app.docs_url is None
     assert engine.app.redoc_url is None
     assert engine.app.openapi_url is None
+
+
+def test_malformed_runtime_fixture_is_rejected_with_a_stable_error() -> None:
+    with pytest.raises(ValueError, match="FLOWWEFT_RUNTIME_FIXTURE_INVALID"):
+        parse_runtime_fixture('{"schema_version":')

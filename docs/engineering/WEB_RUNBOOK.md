@@ -26,6 +26,8 @@ npm start -- --web-port 4301 --engine-port 4302
 npm run doctor
 ```
 
+`npm run doctor` verifies the committed Python lock, exact toolchain and installed providers, then probes whether the web service, engine and same-origin version route are currently running. It accepts only loopback diagnostic overrides (`FLOWWEFT_WEB_URL`, `FLOWWEFT_ENGINE_URL`). Stopped services are reported as `stopped` without being confused with a broken installation; domain readiness remains `not_implemented` and `coreReady` remains false.
+
 Do not expose the engine port through a public interface or bind it to 0.0.0.0. The web server accepts loopback Host values only and proxies exactly two read-only endpoints to a validated `http://127.0.0.1:<port>` target.
 
 ## Endpoint contract

@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import net from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { parseStartOptions } from '../../scripts/start-local.mjs';
+import { parseStartOptions, supervise } from '../../scripts/start-local.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const supervisor = join(root, 'scripts', 'start-local.mjs');
@@ -82,6 +82,23 @@ test('supervisor starts both services, proxies typed runtime status and supports
     t.after(async () => { if (instance.child.exitCode === null) { instance.child.kill('SIGTERM'); await waitForExit(instance.child); } });
     const ready = await waitForReady(instance);
     assert.equal(ready.domainWorkflow, 'not_implemented');
+    const doctor = spawnSync(process.execPath, [join(root, 'scripts', 'oss-bootstrap.mjs'), 'doctor'], {
+      cwd: root,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        FLOWWEFT_WEB_URL: 'http://127.0.0.1:' + web.port,
+        FLOWWEFT_ENGINE_URL: 'http://127.0.0.1:' + engine.port,
+      },
+    });
+    assert.equal(doctor.status, 0, doctor.stderr);
+    const doctorReport = JSON.parse(doctor.stdout);
+    assert.equal(doctorReport.pythonLockValid, true);
+    assert.equal(doctorReport.engineDependenciesReady, true);
+    assert.equal(doctorReport.services.web.status, 'ready');
+    assert.equal(doctorReport.services.engine.status, 'ready');
+    assert.equal(doctorReport.services.sameOriginEngineApi.status, 'ready');
+    assert.equal(doctorReport.coreReady, false);
     const versionResponse = await fetch('http://127.0.0.1:' + web.port + '/api/v1/version');
     assert.equal(versionResponse.status, 200);
     const version = await versionResponse.json();
@@ -146,4 +163,20 @@ test('start option parser rejects invalid ports and identical service ports', ()
   assert.throws(() => parseStartOptions(['--web-port', '0']), /between 1 and 65535/);
   assert.throws(() => parseStartOptions(['--web-port', '4173', '--engine-port', '4173']), /different/);
   assert.throws(() => parseStartOptions(['--host', '0.0.0.0']), /Supported options/);
+});
+
+test('engine readiness startup timeout terminates the partially started engine', async () => {
+  const web = await listen();
+  const engine = await listen();
+  await new Promise(resolve => web.server.close(resolve));
+  await new Promise(resolve => engine.server.close(resolve));
+  await assert.rejects(
+    supervise(
+      { webPort: web.port, enginePort: engine.port },
+      { startupTimeoutMs: 300, fetch: async () => ({ ok: false, status: 503 }) },
+    ),
+    /Engine did not become ready before the startup deadline/,
+  );
+  assert.equal(await closed(engine.port), true);
+  assert.equal(await closed(web.port), true);
 });

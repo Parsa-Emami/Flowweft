@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { setup, supportedNode } from '../../scripts/oss-bootstrap.mjs';
 import { validateEngineToolchain } from '../../scripts/engine-preflight.mjs';
-import { parseStartOptions } from '../../scripts/start-local.mjs';
+import { parseStartOptions, validatePreparedRuntime } from '../../scripts/start-local.mjs';
 import { validate } from '../../scripts/roadmap.mjs';
 
 const validToolchain = {
@@ -25,11 +25,20 @@ test('setup validates the exact toolchain and stops at the first failed install'
   assert.ok(validateEngineToolchain({ ...validToolchain, pythonVersion: '3.14.9' }).some(error => error.includes('CPython 3.15.3')));
   assert.ok(validateEngineToolchain({ ...validToolchain, uvVersion: 'uv 0.10.0' }).some(error => error.includes('uv 0.13.13')));
   assert.ok(validateEngineToolchain({ ...validToolchain, platform: 'win32', arch: 'x64' }).some(error => error.includes('Linux x86_64')));
+  assert.ok(validateEngineToolchain({ ...validToolchain, npmVersion: undefined }).some(error => error.includes('npm 11.17.0')));
+  assert.ok(validateEngineToolchain(null).length > 0);
+  assert.throws(() => validatePreparedRuntime({ pythonPath: '/missing/.venv/bin/python', webPath: '/missing/dist/web/index.html' }), /not prepared/);
   assert.throws(() => setup(['--unknown']), /options/);
   const environment = { npm_execpath: '/pinned/npm/bin/npm-cli.js' };
-  let calls = 0;
-  assert.throws(() => setup([], () => { calls++; return { status: 1 }; }, 'v24.19.0', environment, validToolchain), /failed/);
-  assert.equal(calls, 1);
+  const calls = [];
+  const failAtUvSync = (command, args) => {
+    calls.push({ command, args });
+    return { status: command === 'uv' && args[0] === 'sync' ? 1 : 0 };
+  };
+  assert.throws(() => setup([], failAtUvSync, 'v24.19.0', environment, validToolchain), /failed/);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].command, process.execPath);
+  assert.equal(calls[1].command, 'uv');
   const checked = setup(['--check'], () => { throw new Error('must not execute'); }, 'v24.19.0', environment, validToolchain);
   assert.equal(checked.executed, false);
   assert.equal(checked.capability, 'local-engine-runtime-smoke');

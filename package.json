@@ -21,7 +21,7 @@
     "package:web": "node scripts/package-web.mjs",
     "validate:plan": "node scripts/roadmap.mjs validate",
     "verify:engine-lock": "node scripts/verify-engine-lock.mjs",
-    "check": "npm run verify:resources && npm run verify:engine-lock && npm run validate:plan && npm run build && npm test && npm run test:engine",
+    "check": "npm run verify:resources && npm run verify:engine-lock && npm run validate:plan && npm run build && npm test && npm run test:engine && npm run doctor",
     "setup": "node scripts/oss-bootstrap.mjs setup",
     "doctor": "node scripts/oss-bootstrap.mjs doctor",
     "plan": "node scripts/roadmap.mjs",
