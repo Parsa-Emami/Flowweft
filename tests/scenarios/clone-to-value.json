@@ -1,36 +1,382 @@
 {
-  "project": "FlowWeft",
-  "status": "planned acceptance contract; not executed domain proof",
-  "input": "repository-authored synthetic licensed fixtures",
-  "steps": [
-    "Map synthetic Zeek/CSV",
-    "import duplicate/reordered batch",
-    "verify lineage",
-    "run statistical baseline",
-    "inspect explanation",
-    "export",
-    "recover manifests/partitions after process kill."
+ "schema_version": 1,
+ "scenario_id": "flowweft.clone-to-value.v1",
+ "project": "FlowWeft",
+ "title": "Private local Zeek/CSV flow analysis from import to reproducible recovery",
+ "contract_status": "specification_only",
+ "execution": {
+  "status": "not_implemented",
+  "engine_available": false,
+  "domain_execution_verified": false,
+  "runtime_tests_executed": false,
+  "evidence_path": null,
+  "note": "C01 freezes the workflow and fixtures only. C03-C30 implement and verify the runtime. This document is not runtime proof."
+ },
+ "product_profile": "private-local-batch",
+ "scope": {
+  "included": [
+   "offline CSV flow and Zeek conn.log ingestion",
+   "explicit schema mapping and bounded batch import",
+   "normalization, row quarantine and stable observation identity",
+   "immutable source lineage and versioned feature provenance",
+   "deterministic statistical baseline with traceable explanations",
+   "reproducible report export and local recovery"
   ],
-  "expected_invariants": [
-    "Observed flows separate from inference",
-    "Feature schema and input provenance bound",
-    "No duplicate counting and no train/test temporal leakage"
-  ],
-  "negative_uat": [
-    "CSV fixture و Zeek را normalize کن و mapping نامعتبر را quarantine کن",
-    "duplicate/reordered batch شناسه‌های برابر و بدون double count بدهد",
-    "report از همان partition و feature schema دوباره تولید شود؛ anomaly explanation حاضر باشد"
-  ],
-  "clean_host_commands": [
-    "git clone https://github.com/Parsa-Emami/Flowweft.git",
-    "cd Flowweft",
-    "npm run setup",
-    "npm start"
-  ],
-  "requires_at_C30": [
-    "real engine and required local providers",
-    "the entire workflow",
-    "restart and restore",
-    "no paid/cloud account or sibling clone"
+  "excluded": [
+   "live packet capture or packet injection",
+   "active scanning or intrusion prevention",
+   "real-time distributed NDR/SIEM service",
+   "production ML before a deterministic baseline",
+   "mandatory hosted service, paid account or public domain"
   ]
+ },
+ "ownership": {
+  "workspace_id": "opaque local workspace identifier",
+  "owner_scope": "Every data source, batch, observation, partition, inference and export belongs to one local workspace.",
+  "authorization_rule": "Identifiers are not credentials. Every future API/service object read or mutation must re-check workspace ownership after lookup."
+ },
+ "fixtures": [
+ {
+   "id": "positive-csv",
+   "path": "tests/fixtures/flowweft/C01/flows.csv",
+   "format": "csv-flow",
+   "role": "positive",
+   "sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5",
+   "license": "CC0-1.0",
+   "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+  },
+  {
+   "id": "positive-zeek",
+   "path": "tests/fixtures/flowweft/C01/conn.log",
+   "format": "zeek-conn-log",
+   "role": "positive",
+   "sha256": "ea4ac72f367ed2e232fa7e5cafcb8266e3ae9db9b31186395e7859ba740cac8b",
+   "license": "CC0-1.0",
+   "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+  },
+  {
+   "id": "reordered-replay",
+   "path": "tests/fixtures/flowweft/C01/reordered-duplicate.csv",
+   "format": "csv-flow",
+   "role": "replay",
+   "sha256": "1eb1411ee845968acc65c4d94432b3900cab48cfbbb4542155094e473247ba8f",
+   "license": "CC0-1.0",
+   "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+  },
+  {
+   "id": "invalid-mapping",
+   "path": "tests/fixtures/flowweft/C01/invalid-mapping.csv",
+   "format": "csv-flow",
+   "role": "invalid",
+   "sha256": "469027667eb2f142d340e621f390f373d14528c7a87064a231da200252635530",
+   "license": "CC0-1.0",
+   "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+  },
+  {
+   "id": "invalid-row",
+   "path": "tests/fixtures/flowweft/C01/invalid-row.csv",
+   "format": "csv-flow",
+   "role": "invalid",
+   "sha256": "328298abd1543021e6d97fb57931a73e6fc4745baba4c308498af393034af946",
+   "license": "CC0-1.0",
+   "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+  },
+ {
+   "id": "expected-output",
+   "path": "tests/fixtures/flowweft/C01/expected-output.json",
+   "format": "flowweft-expected-output",
+   "role": "expected-output",
+   "sha256": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c",
+   "license": "CC0-1.0",
+   "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+  }
+ ],
+ "workflow": [
+ {
+   "id": "map-input",
+   "action": "map",
+   "input_fixture_ids": [
+    "positive-csv",
+    "positive-zeek",
+    "invalid-mapping"
+   ],
+   "expected_outputs": [
+    {
+     "name": "mapping_version",
+     "observable": "A named, versioned mapping from source columns to the FlowWeft flow contract."
+    },
+    {
+     "name": "required_field_report",
+     "observable": "Missing or ambiguous required fields are reported before a batch is accepted."
+    }
+   ],
+   "failure_behavior": "Reject an incomplete or ambiguous mapping with FLOW_SCHEMA_MAPPING_REQUIRED; do not infer missing field semantics or accept a partial batch.",
+   "invariant_ids": [
+    "OBSERVED_SEPARATE_FROM_INFERENCE",
+    "WORKSPACE_OWNERSHIP"
+   ]
+  },
+ {
+   "id": "ingest-batch",
+   "action": "ingest",
+   "input_fixture_ids": [
+    "positive-csv",
+    "reordered-replay"
+   ],
+   "expected_outputs": [
+    {
+     "name": "batch_manifest",
+     "observable": "An immutable batch identity bound to source digest, format, mapping and parser versions."
+    },
+    {
+      "name": "row_accounting",
+      "observable": "Received, accepted, duplicate and quarantined row counts reconcile to the input."
+    }
+   ],
+   "failure_behavior": "A failed or interrupted batch is not published as accepted; retry/replay must not double-count an already observed flow.",
+   "invariant_ids": [
+    "STABLE_OBSERVATION_IDENTITY",
+    "IMMUTABLE_PROVENANCE",
+    "WORKSPACE_OWNERSHIP"]
+  },
+  {
+   "id": "normalize-and-quarantine",
+   "action": "normalize",
+   "input_fixture_ids": [
+    "positive-csv",
+    "positive-zeek",
+    "invalid-row"
+   ],
+   "expected_outputs": [
+    {
+     "name": "normalized_observations",
+     "observable": "UTC timestamps, explicit units, normalized endpoints, protocol and counters."
+    },
+    {
+     "name": "quarantine_records",
+     "observable": "Invalid rows retain source row, source digest and stable rejection code without becoming observations."
+    }
+   ],
+   "failure_behavior": "Reject malformed records individually with explicit reason codes; never silently coerce invalid timestamps, ports, counters or durations.",
+   "invariant_ids": [
+    "OBSERVED_SEPARATE_FROM_INFERENCE",
+    "IMMUTABLE_PROVENANCE",
+    "STABLE_OBSERVATION_IDENTITY"
+   ]
+  },
+  {
+   "id": "verify-lineage",
+   "action": "verify-lineage",
+   "input_fixture_ids": [
+    "positive-csv",
+    "expected-output"
+   ],
+   "expected_outputs": [
+    {
+     "name": "source_to_observation_lineage",
+     "observable": "Every accepted observation resolves to its workspace, source, batch, input digest, mapping version and source row."
+    },
+    {
+     "name": "feature_provenance",
+     "observable": "Any derived feature is bound to an immutable feature-schema version and source partition."
+    }
+   ],
+   "failure_behavior": "Reject missing, mismatched or cross-workspace lineage; do not infer provenance from a filename or caller-supplied identifier.",
+   "invariant_ids": [
+    "IMMUTABLE_PROVENANCE",
+    "FEATURE_SCHEMA_BOUND",
+    "WORKSPACE_OWNERSHIP"
+   ]
+  },
+  {
+   "id": "run-statistical-baseline",
+   "action": "evaluate-baseline",
+   "input_fixture_ids": [
+    "expected-output"
+   ],
+   "expected_outputs": [
+    {
+     "name": "versioned_baseline_result",
+     "observable": "Detector version, feature-schema version, immutable input partitions, evaluation window, thresholds and findings."
+    }
+   ],
+   "failure_behavior": "A missing or incompatible feature schema, incomplete partition or invalid time window prevents evaluation and produces an explicit error.",
+   "invariant_ids": [
+    "FEATURE_SCHEMA_BOUND",
+    "NO_TEMPORAL_LEAKAGE",
+    "OBSERVED_SEPARATE_FROM_INFERENCE"
+   ]
+  },
+  {
+   "id": "inspect-explanation",
+   "action": "explain",
+   "input_fixture_ids": [
+    "expected-output"
+   ],
+   "expected_outputs": [
+    {
+     "name": "finding_explanation",
+     "observable": "Each finding links to observed flows and exposes its measurement, threshold, score, baseline window and detector version."
+    }
+   ],
+   "failure_behavior": "Do not label an anomaly as a confirmed attack; missing evidence or an approximate explanation must be explicitly identified.",
+   "invariant_ids": [
+    "OBSERVED_SEPARATE_FROM_INFERENCE",
+    "FEATURE_SCHEMA_BOUND"
+   ]
+  },
+  {
+   "id": "export-report",
+   "action": "export",
+   "input_fixture_ids": [
+    "expected-output"
+   ],
+   "expected_outputs": [
+    {
+     "name": "reproducible_report_bundle",
+     "observable": "Report, source digests, mapping, parser, partition hashes, feature/detector versions, coverage, quarantine and limitations."
+    }
+   ],
+   "failure_behavior": "Refuse to label an incomplete or mismatched report as reproducible; preserve an explicit export failure.",
+   "invariant_ids": [
+    "IMMUTABLE_PROVENANCE",
+    "FEATURE_SCHEMA_BOUND",
+    "WORKSPACE_OWNERSHIP"
+   ]
+  },
+ {
+   "id": "restart-and-restore",
+   "action": "recover",
+   "input_fixture_ids": [
+    "expected-output"
+   ],
+   "expected_outputs": [
+    {
+     "name": "recovered_authoritative_state",
+     "observable": "Only committed manifests are visible after restart; derived projections can be rebuilt and report hashes match."
+    }
+   ],
+   "failure_behavior": "Incomplete restore, corrupt partition or missing manifest fails closed and never reports analysis readiness.",
+   "invariant_ids": [
+    "IMMUTABLE_PROVENANCE",
+    "STABLE_OBSERVATION_IDENTITY"
+   ]
+  }
+ ],
+ "invariants": [
+  {
+   "id": "OBSERVED_SEPARATE_FROM_INFERENCE",
+   "description": "Observed source facts are immutable and separate from derived features, detector output, inference and analyst labels."
+  },
+ {
+   "id": "IMMUTABLE_PROVENANCE",
+   "description": "Every accepted observation and derived result is bound to source digest, batch, source row, mapping/parser version and owning workspace; corrections create a new batch/version."
+  },
+  {
+   "id": "STABLE_OBSERVATION_IDENTITY",
+   "description": "A canonical flow identity is independent of file name, row order and batch replay; duplicates do not create additional observations."
+  },
+  {
+   "id": "FEATURE_SCHEMA_BOUND",
+   "description": "Every feature vector, inference and explanation references an immutable feature-schema version and exact source partitions."
+  },
+  {
+   "id": "NO_TEMPORAL_LEAKAGE",
+   "description": "Evaluation and future model splits are time/session aware; future observations cannot influence past-window baseline/evaluation results."
+  },
+  {
+   "id": "WORKSPACE_OWNERSHIP",
+   "description": "Sources, batches, observations, partitions, findings and exports remain scoped to one local workspace; object identifiers never bypass authorization."
+  }
+ ],
+ "expected_output_fixture_id": "expected-output",
+ "expected_results": {
+  "positive_csv": {
+   "source_rows": 3,
+   "accepted_rows": 3,
+   "quarantined_rows": 0,
+   "unique_observations": 3
+  },
+  "positive_zeek": {
+   "source_rows": 3,
+   "accepted_rows": 3,
+   "quarantined_rows": 0,
+   "unique_observations": 3,
+   "semantic_flow_ids_match_csv": true
+  },
+  "reordered_duplicate_replay": {
+   "source_rows": 4,
+   "unique_observations_after_replay": 3,
+   "duplicate_rows_suppressed": 1,
+   "stable_flow_ids_match_original": true
+  },
+  "invalid_mapping": {
+   "batch_accepted": false,
+   "error_code": "FLOW_SCHEMA_MAPPING_REQUIRED",
+   "committed_observations": 0
+  },
+  "invalid_row": {
+   "source_rows": 1,
+   "accepted_rows": 0,
+   "quarantined_rows": 1,
+   "reason_code": "INVALID_DURATION"
+  }
+ },
+ "negative_cases": [
+  {
+   "id": "missing-required-mapping",
+   "fixture_id": "invalid-mapping",
+   "expected_error_code": "FLOW_SCHEMA_MAPPING_REQUIRED",
+   "expected_behavior": "Reject before batch publication; commit zero observations."
+  },
+  {
+   "id": "invalid-duration",
+   "fixture_id": "invalid-row",
+   "expected_error_code": "INVALID_DURATION",
+   "expected_behavior": "Quarantine the row with original source row and digest; do not create an observed flow."
+  },
+  {
+   "id": "duplicate-replay",
+   "fixture_id": "reordered-replay",
+   "expected_error_code": "NONE_DUPLICATE_SUPPRESSED",
+   "expected_behavior": "Suppress one duplicate while preserving the three stable observation identities."
+  }
+ ],
+ "identity": {
+  "algorithm": "SHA-256",
+  "canonical_format": "flowweft:flow:v1|<event_time_utc_milliseconds>|<src_ip>|<src_port>|<dst_ip>|<dst_port>|<lowercase_transport>",
+  "normalization": "UTC timestamp with exactly millisecond precision; IP address canonical text; integer ports; lowercase transport.",
+  "excludes": [
+   "input row number",
+   "batch ID",
+   "file name",
+   "row order",
+   "service",
+   "byte counters"
+  ],
+  "collision_policy": "If the same digest maps to different canonical identity bytes, fail the batch as an integrity error."
+ },
+ "recovery": {
+  "status": "required_at_C30_not_executed",
+  "kill_point": "After immutable partition bytes are staged and verified, but before the authoritative manifest is published.",
+  "expected_after_restart": "Only committed manifests are visible; incomplete staging is reconciled and never counted as an accepted batch.",
+  "restore": "Rebuild derived projections from committed manifests and immutable partition bytes, verify hashes and reproduce the same report content.",
+  "failure_rule": "Corruption, missing manifest or incomplete restore returns an explicit failure and cannot advertise analysis readiness."
+ },
+ "clean_host": {
+  "commands": [
+   "git clone https://github.com/Parsa-Emami/Flowweft.git",
+   "cd Flowweft",
+   "npm run setup",
+   "npm start"
+  ],
+  "full_workflow_gate": "C30",
+  "requirements": [
+   "local open-source engine and providers",
+   "synthetic input fixtures",
+   "full workflow",
+   "restart and restore",
+   "no paid/cloud account, public domain or sibling clone"
+  ]
+ }
 }

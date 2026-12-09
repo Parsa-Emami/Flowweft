@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "fixture_scope": "C01 specification-only expected output; not produced by an implemented engine",
+  "identity": {
+    "algorithm": "SHA-256 over UTF-8 canonical identity string",
+    "canonical_format": "flowweft:flow:v1|<event_time_utc_milliseconds>|<src_ip>|<src_port>|<dst_ip>|<dst_port>|<lowercase_transport>",
+    "identity_fields": [
+      "event_time_utc",
+      "src_ip",
+      "src_port",
+      "dst_ip",
+      "dst_port",
+      "transport"
+    ],
+    "excludes": [
+      "input_row_number",
+      "batch_id",
+      "file_name",
+      "row_order",
+      "service",
+      "byte_counters"
+    ],
+    "purpose": "stable observation identity across source-row reorder and duplicate replay; collisions are treated as integrity errors"
+  },
+  "workspace": {
+    "workspace_id": "ws-c01-synthetic",
+    "ownership": "all sources, batches, observations, partitions, inferences and exports are scoped to their owning local workspace",
+    "authorization_note": "an identifier is not an authorization credential; later API/service layers must re-check ownership after object lookup"
+  },
+  "positive_csv": {
+    "source_rows": 3,
+    "accepted_rows": 3,
+    "quarantined_rows": 0,
+    "unique_observations": 3,
+    "observations": [
+      {
+        "flow_id": "bd502e36b19c0dd4f071dcaa6b0e21ac844dab1b41edcaaae68c971440ec7098",
+        "event_time_utc": "2025-10-09T08:53:20.125Z",
+        "src_ip": "192.0.2.10",
+        "src_port": 51514,
+        "dst_ip": "198.51.100.20",
+        "dst_port": 443,
+        "transport": "tcp",
+        "service": "ssl",
+        "duration_ms": 125,
+        "orig_bytes": 512,
+        "resp_bytes": 2048,
+        "orig_packets": 6,
+        "resp_packets": 8
+      },
+      {
+        "flow_id": "5f394b371469153e521b64ddcd91997acd83d81ecf839fba3b3c44504d97870f",
+        "event_time_utc": "2025-10-09T08:53:21.250Z",
+        "src_ip": "192.0.2.11",
+        "src_port": 51515,
+        "dst_ip": "198.51.100.20",
+        "dst_port": 443,
+        "transport": "tcp",
+        "service": "ssl",
+        "duration_ms": 50,
+        "orig_bytes": 256,
+        "resp_bytes": 1024,
+        "orig_packets": 4,
+        "resp_packets": 5
+      },
+      {
+        "flow_id": "4b05f60ac315b2b688c817296768621b92fa50f939d42f61769ee512c853f81c",
+        "event_time_utc": "2025-10-09T08:53:22.500Z",
+        "src_ip": "192.0.2.10",
+        "src_port": 51514,
+        "dst_ip": "203.0.113.53",
+        "dst_port": 53,
+        "transport": "udp",
+        "service": "dns",
+        "duration_ms": 10,
+        "orig_bytes": 64,
+        "resp_bytes": 128,
+        "orig_packets": 1,
+        "resp_packets": 1
+      }
+    ]
+  },
+  "positive_zeek": {
+    "source_rows": 3,
+    "accepted_rows": 3,
+    "quarantined_rows": 0,
+    "unique_observations": 3,
+    "semantic_flow_ids_match_csv": true
+  },
+  "reordered_duplicate_replay": {
+    "source_rows": 4,
+    "accepted_rows": 4,
+    "unique_observations_after_replay": 3,
+    "duplicate_rows_suppressed": 1,
+    "stable_flow_ids_match_original": true,
+    "row_order_affects_identity": false
+  },
+  "invalid_mapping": {
+    "batch_accepted": false,
+    "error_code": "FLOW_SCHEMA_MAPPING_REQUIRED",
+    "committed_observations": 0,
+    "expected_behavior": "fail before publishing a batch; do not silently guess missing field semantics"
+  },
+  "invalid_row": {
+    "source_rows": 1,
+    "accepted_rows": 0,
+    "quarantined_rows": 1,
+    "reason_code": "INVALID_DURATION",
+    "expected_behavior": "preserve row provenance and rejection reason without committing it as an observed flow"
+  },
+  "lineage": {
+    "required_batch_fields": [
+      "workspace_id",
+      "data_source_id",
+      "batch_id",
+      "input_digest_sha256",
+      "source_format",
+      "mapping_version",
+      "parser_version",
+      "received_row_count",
+      "accepted_row_count",
+      "quarantined_row_count"
+    ],
+    "required_observation_fields": [
+      "flow_id",
+      "workspace_id",
+      "batch_id",
+      "source_row_number",
+      "input_digest_sha256",
+      "mapping_version",
+      "event_time_utc"
+    ],
+    "immutability": "accepted source bytes and committed observation provenance are immutable; corrections create a new batch/version"
+  },
+  "baseline": {
+    "status": "contract_only_not_executed",
+    "detector_id": "statistical-baseline",
+    "required_result_fields": [
+      "detector_id",
+      "detector_version",
+      "feature_schema_id",
+      "feature_schema_version",
+      "input_partition_ids",
+      "evaluation_window_utc",
+      "thresholds",
+      "findings"
+    ],
+    "required_finding_fields": [
+      "finding_id",
+      "observed_flow_id",
+      "measurement",
+      "threshold",
+      "score",
+      "explamation"
+    ],
+    "determinism": "identical immutable partitions and detector/feature versions yield identical finding content",
+    "algorithm_and_thresholds": "defined and calibrated in C15-C16; not claimed as implemented by C01"
+  },
+  "export": {
+    "status": "contract_only_not_executed",
+    "required_contents": [
+      "source_input_digests",
+      "mapping_version",
+      "parser_version",
+      "partition_hashes",
+      "feature_schema_version",
+      "detector_version",
+      "finding_explanations",
+      "coverage_and_quarantine_summary",
+      "limitations"
+    ],
+    "reproducibility": "the same immutable inputs and versioned processing definitions reproduce the same report content"
+  },
+  "recovery": {
+    "status": "acceptance_required_at_C30_not_executed",
+    "kill_point": "after partition bytes are staged but before the authoritative manifest is published",
+    "expected_after_restart": "uncommitted staging is not visible as an accepted batch; committed manifests remain readable and orphan staging is reconciled safely",
+    "restore": "rebuild derived query projections from immutable committed partitions and manifests; verify hashes and reproduce the report",
+    "no_false_success": "a failed or incomplete restore must return an explicit failure and must not advertise the analysis as ready"
+  }
+}
