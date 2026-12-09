@@ -185,7 +185,7 @@ async function fullProbe(lock) {
   const npmCli = join(nodeRoot, "lib", "node_modules", "npm", "bin", "npm-cli.js");
   const nodeVersion = run(nodeBinary, ["--version"]);
   const npmVersion = run(nodeBinary, [npmCli, "--version"]);
-  if ("v" + nodeVersion !== "v" + lock.components.find((item) => item.id === "node").version) throw new Error("Downloaded Node version mismatch: " + nodeVersion);
+  if (nodeVersion !== "v" + lock.components.find((item) => item.id === "node").version) throw new Error("Downloaded Node version mismatch: " + nodeVersion);
   if (npmVersion !== lock.components.find((item) => item.id === "npm").version) throw new Error("Downloaded npm version mismatch: " + npmVersion);
 
   const gccVersion = run("gcc", ["-dumpfullversion", "-dumpversion"]);
