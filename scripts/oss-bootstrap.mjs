@@ -78,7 +78,7 @@ async function probeService(url) {
   }
 }
 
-async async function probeService(url) {
+async function probeService(url) {
   try {
     const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(750) });
     let payload = null;
