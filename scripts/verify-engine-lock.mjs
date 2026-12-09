@@ -22,6 +22,10 @@ for (const block of blocks) {
   const name = /^name = "([^"]+)"/m.exec(block)?.[1];
   const version = /^version = "([^"]+)"/m.exec(block)?.[1];
   if (!name || !version) { errors.push('A uv.lock package entry is missing name/version.'); continue; }
+  if (name === 'flowweft') {
+    if (version !== '0.0.1' || !block.includes('editable = "."')) errors.push('The local project entry must remain the expected non-published editable root.');
+    continue;
+  }
   observed.set(name, version);
   if (!/^sha256:[a-f0-9]{64}$/.test([...block.matchAll(/hash = "(sha256:[a-f0-9]{64})"/g)][0]?.[1] ?? '')) {
     errors.push(name + ' ' + version + ' has no SHA-256 artifact hash.');

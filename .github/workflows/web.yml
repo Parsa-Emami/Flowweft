@@ -43,6 +43,14 @@ jobs:
           else
             uv lock
           fi
+      - name: Preserve the generated Python lock for review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uv-lock-${{ github.sha }}
+          path: uv.lock
+          retention-days: 14
+          if-no-files-found: error
       - run: npm run setup
       - run: npm run check
       - run: npx --no-install playwright install --with-deps chromium
@@ -55,11 +63,5 @@ jobs:
         with:
           name: web-${{ github.sha }}
           path: dist/release/
-          retention-days: 14
-          if-no-files-found: error
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: uv-lock-${{ github.sha }}
-          path: uv.lock
           retention-days: 14
           if-no-files-found: error
