@@ -81,7 +81,8 @@ try {
   let enginePort = await freePort();
   while (enginePort === webPort) enginePort = await freePort();
   supervisor = spawn(process.execPath, [
-    'scripts/start-local.mjs', '--web-port', String(webPort), '--engine-port', String(enginePort),
+    process.env.npm_execpath, 'start', '--',
+    '--web-port', String(webPort), '--engine-port', String(enginePort),
   ], { cwd: checkout, stdio: ['ignore', 'pipe', 'pipe'] });
   let stdout = '';
   let stderr = '';
