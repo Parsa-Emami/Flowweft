@@ -78,17 +78,6 @@ async function probeService(url) {
   }
 }
 
-async function probeService(url) {
-  try {
-    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(750) });
-    let payload = null;
-    try { payload = await response.json(); } catch {}
-    return { status: response.ok ? 'ready' : 'not_ready', httpStatus: response.status, payload };
-  } catch {
-    return { status: 'stopped' };
-  }
-}
-
 async function doctor() {
   let toolchain;
   let prerequisiteErrors = [];
