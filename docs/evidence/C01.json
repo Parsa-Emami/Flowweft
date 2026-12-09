@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-09",
+  "commit_id": "C01",
+  "passed": true,
+  "planning_template": false,
+  "scope": "C01 acceptance of the frozen clone-to-value reference workflow, synthetic fixture provenance/digests, deterministic identity contract, validator and regression tests. Contract-level evidence only.",
+  "implementation_commit": "48c7598f7a0bb200ed56c221ee0a976f36920da3",
+  "ci_merge_commit": "8bb878f6b9eda282d75ffeb11c65c62c6a938636",
+  "main_merge_commit": "93c719d516ddf833a2f4398e015e819c958ac794",
+  "git_tree": "1940710ad1dc6ad538d9406041eb83190d265b97",
+  "source_identity": "sha256:d855c69466b5988bfa77ed57fb523cd4eaf4d26b9f8505a71efb16ae1c33760c",
+  "source_identity_method": "scripts/source_identity.py; SHA-256 of the tested repository source tree, excluding docs/evidence and SHA256SUMS.txt.",
+  "core_tasks_verified": [
+    "C01"
+  ],
+  "core_ready": false,
+  "domain_runtime_verified": false,
+  "environment": {
+    "runner": "GitHub-hosted ubuntu-latest",
+    "operating_system": "Ubuntu 26.04.1 LTS",
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "browser": "Chrome for Testing 156.0.8078.4 (Playwright Chromium v1248)",
+    "hardware": "Runner hardware details were not captured; C01 makes no performance claim."
+  },
+  "fixtures": [
+    {
+      "id": "positive-csv",
+      "path": "tests/fixtures/flowweft/C01/flows.csv",
+      "role": "positive",
+      "format": "csv-flow",
+      "license": "CC0-1.0",
+      "sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5",
+      "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+    },
+    {
+      "id": "positive-zeek",
+      "path": "tests/fixtures/flowweft/C01/conn.log",
+      "role": "positive",
+      "format": "zeek-conn-log",
+      "license": "CC0-1.0",
+      "sha256": "382567b786c9eec05b7056fc51880ca2d741cdc3bad476af5a4e38ff6f23774e",
+      "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+    },
+    {
+      "id": "reordered-replay",
+      "path": "tests/fixtures/flowweft/C01/reordered-duplicate.csv",
+      "role": "replay",
+      "format": "csv-flow",
+      "license": "CC0-1.0",
+      "sha256": "1eb1411ee845968acc65c4d94432b3900cab48cfbbb4542155094e473247ba8f",
+      "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+    },
+    {
+      "id": "invalid-mapping",
+      "path": "tests/fixtures/flowweft/C01/invalid-mapping.csv",
+      "role": "invalid",
+      "format": "csv-flow",
+      "license": "CC0-1.0",
+      "sha256": "469027667eb2f142d340e621f390f373d14528c7a87064a231da200252635530",
+      "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+    },
+    {
+      "id": "invalid-row",
+      "path": "tests/fixtures/flowweft/C01/invalid-row.csv",
+      "role": "invalid",
+      "format": "csv-flow",
+      "license": "CC0-1.0",
+      "sha256": "328298abd1543021e6d97fb57931a73e6fc4745baba4c308498af393034af946",
+      "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+    },
+    {
+      "id": "expected-output",
+      "path": "tests/fixtures/flowweft/C01/expected-output.json",
+      "role": "expected-output",
+      "format": "flowweft-expected-output",
+      "license": "CC0-1.0",
+      "sha256": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c",
+      "provenance": "Repository-authored synthetic fixture created for FlowWeft C01; no user traffic, credentials, customer records or third-party corpus."
+    }
+  ],
+  "workflow": {
+    "reference_steps": [
+      "map-input",
+      "ingest-batch",
+      "normalize-and-quarantine",
+      "verify-lineage",
+      "run-statistical-baseline",
+      "inspect-explanation",
+      "export-report",
+      "restart-and-restore"
+    ],
+    "invariant_count": 6,
+    "negative_case_count": 3,
+    "checked_fixture_count": 6
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 48249497835,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497835"
+    },
+    {
+      "command": "node scripts/verify-reference.mjs",
+      "exit_code": 0,
+      "workflow_run_id": 48249497835,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497835",
+      "observed": "6 fixture digests and C01 contract validated; domain runtime not certified"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "workflow_run_id": 48249497835,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497835"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "workflow_run_id": 48249497835,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497835",
+      "observed": "15 passed, 0 failed; includes 9 C01 regression tests"
+    },
+    {
+      "command": "npx --no-install playwright install --with-deps chromium",
+      "exit_code": 0,
+      "workflow_run_id": 48249497835,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497835",
+      "observed": "Chromium 156.0.8078.4 installed"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 48249497835,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497835",
+      "observed": "2 passed, 0 failed"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 48249497835,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497835",
+      "observed": "clean git clone, setup and web startup passed"
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "workflow_run_id": 48249497835,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497835"
+    },
+    {
+      "command": "python3 scripts/validate_repo.py",
+      "exit_code": 0,
+      "workflow_run_id": 48249497612,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497612",
+      "observed": "41 JSON files and repository contract invariants passed"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/engineering -p 'test_*.py' -v",
+      "exit_code": 0,
+      "workflow_run_id": 48249497612,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497612",
+      "observed": "6 passed, 0 failed"
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "workflow_run_id": 48249497612,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497612",
+      "observed": "source integrity passed; no runtime certification inferred"
+    }
+  ],
+  "results": {
+    "reference_validator": "passed",
+    "fixture_digests": "6/6 passed",
+    "c01_regression_tests": "9/9 passed",
+    "full_web_unit_tests": "15/15 passed",
+    "browser_tests": "2/2 passed",
+    "clean_clone_smoke": "passed",
+    "web_package": "passed",
+    "repository_contracts": "passed",
+    "source_integrity": "passed",
+    "planning_consistency": "passed",
+    "domain_engine": "not implemented; not tested by C01",
+    "recovery_acceptance": "deferred to C30; not executed"
+  },
+  "limitations": [
+    "C01 does not implement or certify CSV/Zeek parsing, persistence, query execution or domain APIs.",
+    "Statistical baseline algorithm and calibrated thresholds are deferred to C15-C16.",
+    "Finding effectiveness and explanation quality require later runtime acceptance.",
+    "Export reproducibility and process-kill/restart recovery remain future acceptance work.",
+    "C01 does not change product readiness from WEB_FOUNDATION and does not set core_ready."
+  ],
+  "ci_runs": {
+    "web_foundation": {
+      "id": 48249497835,
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497835",
+      "conclusion": "success"
+    },
+    "contracts": {
+      "id": 48249497612,
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/48249497612",
+      "conclusion": "success"
+    }
+  }
+}

@@ -6,10 +6,12 @@
   "commits": [
     {
       "id": "C01",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C01.json"
+      ],
+      "source_identity": "sha256:d855c69466b5988bfa77ed57fb523cd4eaf4d26b9f8505a71efb16ae1c33760c",
+      "notes": "C01 contract, six synthetic fixture digests, validator and regression coverage verified by CI. Domain engine/runtime remains unimplemented; core_ready remains false."
     },
     {
       "id": "C02",
