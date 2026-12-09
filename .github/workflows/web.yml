@@ -51,13 +51,6 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run test:browser
       - run: npm run test:clone
-      - name: Inspect generated source state before packaging
-        run: |
-          git status --short
-          git diff -- apps/web/src/generated/project.json
-          echo "FLOWWEFT_PROJECT_JSON_BEGIN"
-          cat apps/web/src/generated/project.json
-          echo "FLOWWEFT_PROJECT_JSON_END"
       - run: npm run package:web
       - name: Record source identity for the tested checkout
         run: python3 scripts/source_identity.py

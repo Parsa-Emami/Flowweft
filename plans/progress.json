@@ -15,10 +15,12 @@
     },
     {
       "id": "C02",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C02.json"
+      ],
+      "source_identity": "sha256:97b272877957e308b85d39d1be686c2eecf47c2f09d07a59f5a0db0a16237b83",
+      "notes": "C02 resource pins, 8 official artifact digests, CPython source build, provider/Parquet interoperability, license/redistribution policy, web regression/browser/clone checks, repository contracts, plan and Scorecard verified on PR and main. Full Python dependency lock and engine implementation remain C03+ work."
     },
     {
       "id": "C03",
