@@ -1,7 +1,7 @@
 {
   "project": "FlowWeft",
-  "reviewed_commit": "c3372f6b275812983ee94091e1286fcd162be6c9",
-  "readiness": "WEB_FOUNDATION",
+  "reviewed_commit": "050d74daaad4f2cfc7e115dca28e219d25938eec",
+  "readiness": "ENGINE_RUNTIME_SMOKE",
   "core_ready": false,
   "implemented": [
     "responsive web shell",
@@ -9,14 +9,11 @@
     "local bounded JSON structure preview",
     "C01 frozen clone-to-value workflow contract and CC0 synthetic fixtures",
     "C01 SHA-256 fixture/path validator and regression coverage",
-    "C02 exact Node.js/npm and CPython/uv runtime pins",
-    "C02 FastAPI/DuckDB/PyArrow/Parquet provider versions and artifact digests",
-    "C02 GCC/CMake/Ninja/Rust build-toolchain pins and source-build routes",
-    "C02 license and redistribution policy with unknown-license rejection",
-    "C02 resource integrity validator and CI runtime/provider interoperability probes"
+    "C02 pinned Node/Python/uv runtime and provider resource locks with verified official artifacts",
+    "C03 one-command local engine setup, committed uv.lock, FastAPI/Uvicorn loopback runtime, DuckDB/PyArrow provider readiness, supervised startup/shutdown, browser and clean-clone smoke"
   ],
-  "engine": "not implemented",
-  "next_task": "C03",
+  "engine": "local runtime smoke implemented; domain workflow not implemented",
+  "next_task": "C04",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }

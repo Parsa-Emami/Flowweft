@@ -14,6 +14,7 @@ await cp('docs/engineering/WEB_RUNBOOK.md', output + '/README.md');
 let source;
 try { source = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { throw new Error('Package from a git checkout so provenance is explicit.'); }
 const dirty = execFileSync('git', ['status', '--porcelain', '--untracked-files=normal'], { encoding: 'utf8' }).trim() !== '';
+if (dirty) throw new Error('Refusing to package from a dirty source tree. Commit generated source artifacts and rerun the release check.');
 await writeFile(output + '/release.json', JSON.stringify({ sourceCommit: source, dirty, scope: 'web-foundation', engineReady: false }, null, 2) + '\n');
 const files = [];
 async function walk(path, prefix = '') {

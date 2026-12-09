@@ -4,16 +4,26 @@ import { mkdtemp, mkdir, writeFile, rm, symlink, readFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
-import { request as httpRequest } from 'node:http';
-import { createWebServer } from '../../scripts/serve-web.mjs';
+import { request as httpRequest, createServer as createHttpServer } from 'node:http';
+import { createWebServer, validateEngineBaseUrl } from '../../scripts/serve-web.mjs';
 import { validateRuntimeConfig } from '../../apps/web/src/lib/runtime-config.mjs';
 import { inspectJson } from '../../apps/web/src/lib/preview.mjs';
+
 const config = { projectId: 'test-project', apiBasePath: '/api', engineEnabled: false, maxPreviewBytes: 1048576 };
 
-test('public configuration fails closed on engine flags, external endpoints, unknown keys and project mismatch', () => {
+test('public configuration fails closed on domain flags, external endpoints, unknown keys and project mismatch', () => {
   assert.equal(validateRuntimeConfig(config, 'test-project').engineEnabled, false);
   for (const patch of [{ engineEnabled: true }, { apiBasePath: 'https://outside.invalid' }, { token: 'secret' }, { maxPreviewBytes: 0 }, { maxPreviewBytes: 1048577 }, { projectId: 'another-project' }]) assert.throws(() => validateRuntimeConfig({ ...config, ...patch }, 'test-project'));
 });
+
+test('engine proxy accepts only the configured loopback origin', () => {
+  assert.equal(validateEngineBaseUrl('http://127.0.0.1:4174').origin, 'http://127.0.0.1:4174');
+  assert.equal(validateEngineBaseUrl(null), null);
+  for (const value of ['https://127.0.0.1:4174', 'http://localhost:4174', 'http://0.0.0.0:4174', 'http://127.0.0.1:4174/private', 'http://user:pass@127.0.0.1:4174']) {
+    assert.throws(() => validateEngineBaseUrl(value));
+  }
+});
+
 test('preview rejects hostile structure, excessive UTF-8 size and excessive complexity', () => {
   for (const text of ['[]', 'null', '{', '{"__proto__":{}}', '{"deep":{"constructor":1}}']) assert.throws(() => inspectJson(text, 1024));
   assert.throws(() => inspectJson('{"x":"éé"}', 10), /limit/);
@@ -22,7 +32,8 @@ test('preview rejects hostile structure, excessive UTF-8 size and excessive comp
   assert.deepEqual(result.fields, ['safe']);
   assert.equal({}.polluted, undefined);
 });
-test('HTTP isolation, cache rules, health semantics, methods, traversal and symlink containment', async t => {
+
+test('HTTP isolation, cache rules, web-only health, method, traversal and symlink containment', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'web-foundation-'));
   const root = join(dir, 'public');
   await mkdir(join(root, 'assets'), { recursive: true });
@@ -32,7 +43,7 @@ test('HTTP isolation, cache rules, health semantics, methods, traversal and syml
   await symlink(join(dir, 'private.txt'), join(root, 'assets', 'leak.js'));
   const server = createWebServer({ root, config, projectId: 'test-project' });
   server.listen(0, '127.0.0.1'); await once(server, 'listening');
-  const base = `http://127.0.0.1:${server.address().port}`;
+  const base = 'http://127.0.0.1:' + server.address().port;
   t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); await rm(dir, { recursive: true }); });
   const withHost = host => new Promise((resolve, reject) => {
     const request = httpRequest(base + '/healthz', { headers: { Host: host } }, response => {
@@ -50,8 +61,9 @@ test('HTTP isolation, cache rules, health semantics, methods, traversal and syml
   assert.match(index.headers.get('content-security-policy'), /frame-ancestors 'none'/);
   assert.equal(index.headers.get('x-content-type-options'), 'nosniff');
   assert.equal((await fetch(base + '/assets/app-123.js')).headers.get('cache-control'), 'public, max-age=31536000, immutable');
-  assert.equal((await fetch(base + '/api/v1/anything')).status, 503);
-  const ready = await (await fetch(base + '/readyz')).json(); assert.equal(ready.engineReady, false);
+  assert.equal((await fetch(base + '/api/v1/anything')).status, 404);
+  assert.equal((await fetch(base + '/api/v1/version')).status, 503);
+  const ready = await (await fetch(base + '/readyz')).json(); assert.equal(ready.scope, 'web-workspace');
   assert.equal((await fetch(base + '/runtime-config.json')).headers.get('cache-control'), 'no-store');
   for (const path of ['/package.json', '/.env', '/assets/%2e%2e/private.txt', '/assets/leak.js', '/%ZZ', '/unknown', '/api']) {
     const response = await fetch(base + path);
@@ -62,6 +74,45 @@ test('HTTP isolation, cache rules, health semantics, methods, traversal and syml
   assert.equal(await (await fetch(base, { method: 'HEAD' })).text(), '');
   await rm(join(root, 'index.html')); assert.equal((await fetch(base + '/readyz')).status, 503);
 });
+
+test('same-origin proxy exposes only typed read-only engine endpoints', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'web-engine-proxy-'));
+  const root = join(dir, 'public');
+  await mkdir(root, { recursive: true });
+  await writeFile(join(root, 'index.html'), '<!doctype html><h1>workspace</h1>');
+  const engine = createHttpServer((req, res) => {
+    if (req.method !== 'GET') { res.writeHead(405).end(); return; }
+    if (req.url === '/api/v1/version') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ service: 'flowweft-engine', api_version: 'v1', domain_workflow: 'not_implemented' }));
+      return;
+    }
+    if (req.url === '/api/v1/health') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end('{"status":"ready"}');
+      return;
+    }
+    res.writeHead(404).end();
+  });
+  engine.listen(0, '127.0.0.1'); await once(engine, 'listening');
+  const engineUrl = 'http://127.0.0.1:' + engine.address().port;
+  const web = createWebServer({ root, config, projectId: 'test-project', engineBaseUrl: engineUrl });
+  web.listen(0, '127.0.0.1'); await once(web, 'listening');
+  const base = 'http://127.0.0.1:' + web.address().port;
+  t.after(async () => {
+    web.closeAllConnections(); engine.closeAllConnections();
+    await Promise.all([new Promise(resolve => web.close(resolve)), new Promise(resolve => engine.close(resolve))]);
+    await rm(dir, { recursive: true });
+  });
+  const version = await fetch(base + '/api/v1/version');
+  assert.equal(version.status, 200);
+  assert.equal((await version.json()).service, 'flowweft-engine');
+  assert.equal((await fetch(base + '/api/v1/health')).status, 200);
+  assert.equal((await fetch(base + '/api/v1/version?target=outside')).status, 400);
+  assert.equal((await fetch(base + '/api/v1/version', { method: 'POST' })).status, 405);
+  assert.equal((await fetch(base + '/api/v1/admin')).status, 404);
+});
+
 test('generated project and runtime identity agree with exactly forty original product tasks', async () => {
   const read = async path => JSON.parse(await readFile(new URL('../../' + path, import.meta.url), 'utf8'));
   const product = await read('apps/web/src/generated/project.json');

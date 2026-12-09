@@ -47,3 +47,9 @@ vendor/
 apps/control-plane/build/
 .local-data/
 .cache/
+
+# Python engine and test caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
