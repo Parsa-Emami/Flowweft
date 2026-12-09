@@ -33,6 +33,20 @@ test("floating versions and mutable tags are rejected", () => {
   assert.equal(fixture.expected_outcomes.floating_version, "fail");
 });
 
+test("unknown or restricted required licenses are rejected", () => {
+  const candidate = copy();
+  candidate.components.find((item) => item.id === "fastapi").license = "LicenseRef-Unknown";
+  assert.ok(errorsFor(candidate).some((item) => item.includes("license is not approved")));
+  assert.equal(fixture.expected_outcomes.unknown_license, "fail");
+});
+
+test("missing redistribution obligations are rejected", () => {
+  const candidate = copy();
+  delete candidate.components.find((item) => item.id === "fastapi").redistribution_obligations;
+  assert.ok(errorsFor(candidate).some((item) => item.includes("redistribution obligations are missing")));
+  assert.equal(fixture.expected_outcomes.missing_redistribution_obligations, "fail");
+});
+
 test("missing license evidence is rejected", () => {
   const candidate = copy();
   delete candidate.components.find((item) => item.id === "fastapi").license;

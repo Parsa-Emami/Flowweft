@@ -13,6 +13,8 @@
     "unsupported_required_platform": "fail",
     "missing_npm_integrity": "fail",
     "mandatory_paid_report_importer": "fail",
-    "optional_report_importer": "pass"
+    "optional_report_importer": "pass",
+    "unknown_license": "fail",
+    "missing_redistribution_obligations": "fail"
   }
 }

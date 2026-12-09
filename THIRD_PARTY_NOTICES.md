@@ -105,3 +105,14 @@ The following exact versions are recorded in `docs/engineering/toolchain-lock.js
 | Rust | 1.100.1 | MIT OR Apache-2.0 | Optional uv source-build compiler; immutable source revision recorded |
 
 C02 verifies the Node, npm, Python, uv, FastAPI, DuckDB, PyArrow, CMake and Ninja artifacts/probes on Linux x86_64. The GCC source digest and Rust source revision are recorded for source-build reproducibility; their toolchains are not redistributed by FlowWeft. Provider images, parser grammars and rule packs are explicitly not applicable at this stage. No paid or cloud account is required. See `docs/engineering/RESOURCE_BUILD.md` for source-build routes and platform limits.
+
+### C02 redistribution obligations
+
+- **MIT / BSD-3-Clause:** retain the applicable copyright and license notices when redistributing.
+- **Apache-2.0:** include LICENSE and NOTICE files, preserve notices, identify modified files and avoid implying endorsement.
+- **PSF-2.0 / Artistic-2.0:** include the corresponding license text and notices when redistributing the relevant runtime or package manager.
+- **MIT OR Apache-2.0:** select and record the licensing option for the distributed artifact, then include the corresponding license and notices.
+- **GCC:** the compiler is a build-host prerequisite and is not bundled by FlowWeft; if it is ever redistributed, the GPL-3.0-or-later terms and GCC Runtime Library Exception 3.1 must be reviewed together.
+- **CMake / Ninja / Rust:** these are build-host tools, not runtime bundle dependencies; if bundled in a future distribution, include their respective BSD/Apache/MIT license texts and notices.
+
+The approved SPDX expressions and per-component obligations are machine-checked in `docs/engineering/toolchain-lock.json`. Any unknown or unapproved required-resource license blocks acceptance. Full license texts and final SBOM remain C31 work.

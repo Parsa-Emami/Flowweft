@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LOCK_PATH = join(ROOT, "docs/engineering/toolchain-lock.json");
+const APPROVED_LICENSES = new Set(["MIT", "Artistic-2.0", "PSF-2.0", "MIT OR Apache-2.0", "Apache-2.0", "GPL-3.0-or-later WITH GCC-exception-3.1", "BSD-3-Clause"]);
 const OFFICIAL_HOSTS = new Set([
   "nodejs.org", "registry.npmjs.org", "www.python.org", "python.org", "docs.python.org",
   "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "files.pythonhosted.org", "pypi.org", "gcc.gnu.org",
@@ -77,6 +78,8 @@ export function validateResourceLock(lock, context) {
     componentIds.add(component?.id);
     if (!isExactVersion(component?.version)) fail("component version is missing or mutable: " + component?.id);
     if (typeof component?.license !== "string" || !component.license.trim()) fail("component license is missing: " + component?.id);
+    if (!APPROVED_LICENSES.has(component?.license)) fail("required component license is not approved: " + component?.id);
+    if (typeof component?.redistribution_obligations !== "string" || component.redistribution_obligations.length < 20) fail("component redistribution obligations are missing: " + component?.id);
     if (!isOfficialHttps(component?.license_source)) fail("component license source is missing or not official: " + component?.id);
     if (!isOfficialHttps(component?.source_url)) fail("component source URL is missing or not official: " + component?.id);
     if (component?.artifact_id && !artifactIds.has(component.artifact_id) && !artifacts.some((item) => item.id === component.artifact_id)) fail("component artifact is not declared: " + component?.id);
@@ -86,7 +89,8 @@ export function validateResourceLock(lock, context) {
   }
   for (const tool of lock?.build_tools ?? []) {
     if (!isExactVersion(tool?.version)) fail("build tool version is not exact: " + tool?.id);
-    if (!tool?.license || !isOfficialHttps(tool?.license_source) || !isOfficialHttps(tool?.source_url)) fail("build tool source/license evidence is incomplete: " + tool?.id);
+    if (!tool?.license || !APPROVED_LICENSES.has(tool.license) || !isOfficialHttps(tool?.license_source) || !isOfficialHttps(tool?.source_url)) fail("build tool source/license evidence is incomplete or unapproved: " + tool?.id);
+    if (typeof tool?.redistribution_obligations !== "string" || tool.redistribution_obligations.length < 20) fail("build tool redistribution obligations are missing: " + tool?.id);
     if (tool?.artifact_id && !artifacts.some((item) => item.id === tool.artifact_id)) fail("build tool artifact is not declared: " + tool?.id);
     if (!tool?.artifact_id && !(tool?.source_revision && digestIsValid(tool?.digest_algorithm, tool?.digest))) fail("build tool has no immutable source or artifact: " + tool?.id);
   }
@@ -109,6 +113,8 @@ export function validateResourceLock(lock, context) {
     if (tool.required !== false) fail("optional tool must not become a required dependency: " + tool.id);
     if (tool.paid_or_cloud_account_required !== false) fail("optional tool must not require paid/cloud access: " + tool.id);
   }
+  if (!Array.isArray(lock?.license_policy?.approved_spdx) || lock.license_policy.unknown_required_resources_block_release !== true) fail("unknown or restricted required-resource license policy is missing");
+  for (const license of APPROVED_LICENSES) if (!lock.license_policy.approved_spdx.includes(license)) fail("approved SPDX license is absent from the declared policy: " + license);
   if (!Array.isArray(lock?.policy?.supported_engine_platforms) || !lock.policy.supported_engine_platforms.includes("linux-x64-glibc-2.28+")) fail("required engine platform is not explicitly supported");
   if (lock?.engine_status !== "not_implemented; C02 locks prerequisites only") fail("C02 must not claim engine implementation");
 
@@ -164,7 +170,7 @@ async function downloadArtifact(artifact, directory) {
   const bytes = Buffer.from(await response.arrayBuffer());
   if (bytes.length > artifact.max_bytes) throw new Error("Artifact exceeds max_bytes: " + artifact.id);
   if (!verifyArtifactBytes(artifact, bytes)) throw new Error("SHA-256/SHA-512 mismatch for " + artifact.id);
-  const filePath = join(directory, artifact.id + "-" + artifact.url.split("/").at(-1).split("?")[0]);
+  const filePath = join(directory, artifact.url.split("/").at(-1).split("?")[0]);
   await writeFile(filePath, bytes, { mode: 0o600 });
   return { path: filePath, bytes: bytes.length, digest: artifact.digest };
 }
@@ -231,7 +237,7 @@ async function fullProbe(lock) {
   const site = join(temporary, "python-site");
   await mkdir(site, { recursive: true });
   for (const id of ["fastapi-wheel", "duckdb-wheel", "pyarrow-wheel"]) {
-    run(python, ["-m", "pip", "install", "--no-deps", "--no-compile", "--target", site, downloaded[id].path], { inherit: true, timeout: 5 * 60 * 1000 });
+    run(python, ["-m", "pip", "install", "--no-index", "--no-deps", "--no-compile", "--target", site, downloaded[id].path], { inherit: true, timeout: 5 * 60 * 1000 });
   }
   const probeCode = [
     "import importlib.metadata as md",

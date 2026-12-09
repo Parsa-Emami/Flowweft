@@ -49,3 +49,6 @@ Do not replace a pinned version with `latest`, a range, an unverified mirror or 
 The runtime remains local-first: DuckDB is embedded, Parquet is stored locally, and the local API is intended to bind to loopback. No cloud provider, managed database, paid report importer or container image is required. Filesystem/network privilege enforcement belongs to later runtime/security acceptance tasks. The 2 vCPU / 4 GiB RAM / 20 GiB free-disk values remain unmeasured planning targets until C28.
 
 The engine is not implemented by C02. C02 locks its prerequisites; engine execution, parser correctness, tenant/workspace isolation, resource limits and recovery are accepted by later tasks.
+
+
+The resource validator accepts only the SPDX expressions listed in the lock's approved-license policy and requires an explicit redistribution obligation for every runtime and build resource. Unknown or restricted required-resource licenses are blockers. C02 uses a real `package-lock.json`; the complete Python transitive lock (`pyproject.toml` and `uv.lock`) is introduced in C03 alongside the actual engine package manifest.

@@ -37,7 +37,8 @@
       "license_source": "https://github.com/nodejs/node/blob/v24.19.0/LICENSE",
       "source_url": "https://nodejs.org/en/blog/release/v24.19.0/",
       "artifact_id": "node-linux-x64",
-      "probe": "node --version"
+      "probe": "node --version",
+      "redistribution_obligations": "If redistributed, retain the MIT copyright and license notice; also retain applicable notices for bundled third-party components."
     },
     {
       "id": "npm",
@@ -50,7 +51,8 @@
       "source_url": "https://nodejs.org/en/blog/release/v24.19.0/",
       "artifact_id": "node-linux-x64",
       "bundled_with": "node",
-      "probe": "npm --version"
+      "probe": "npm --version",
+      "redistribution_obligations": "If redistributed, include the Artistic-2.0 license text and applicable notices for bundled dependencies."
     },
     {
       "id": "python",
@@ -62,7 +64,8 @@
       "license_source": "https://docs.python.org/3/license.html",
       "source_url": "https://www.python.org/downloads/release/python-3153/",
       "artifact_id": "python-source",
-      "probe": "python --version"
+      "probe": "python --version",
+      "redistribution_obligations": "If redistributed, include the PSF-2.0 license and notices; preserve the license terms for source modifications."
     },
     {
       "id": "uv",
@@ -74,7 +77,8 @@
       "license_source": "https://github.com/astral-sh/uv/tree/f213d1e48907decaf429002021f5f8a0c282c074",
       "source_url": "https://github.com/astral-sh/uv/releases/tag/0.13.13",
       "artifact_id": "uv-linux-x64",
-      "probe": "uv --version"
+      "probe": "uv --version",
+      "redistribution_obligations": "Select and record the MIT or Apache-2.0 licensing option; include the selected license text and applicable notices."
     },
     {
       "id": "fastapi",
@@ -86,7 +90,8 @@
       "license_source": "https://github.com/fastapi/fastapi/blob/0.166.0/LICENSE",
       "source_url": "https://pypi.org/project/fastapi/0.166.0/",
       "artifact_id": "fastapi-wheel",
-      "probe": "importlib.metadata.version('fastapi')"
+      "probe": "importlib.metadata.version('fastapi')",
+      "redistribution_obligations": "If redistributed, retain the MIT copyright and license notice."
     },
     {
       "id": "duckdb",
@@ -98,7 +103,8 @@
       "license_source": "https://github.com/duckdb/duckdb/blob/v2.0.1/LICENSE",
       "source_url": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1",
       "artifact_id": "duckdb-wheel",
-      "probe": "duckdb.__version__"
+      "probe": "duckdb.__version__",
+      "redistribution_obligations": "If redistributed, retain the MIT copyright and license notice."
     },
     {
       "id": "pyarrow",
@@ -110,7 +116,8 @@
       "license_source": "https://github.com/apache/arrow/blob/apache-arrow-26.0.1/LICENSE.txt",
       "source_url": "https://github.com/apache/arrow/releases/tag/apache-arrow-26.0.1",
       "artifact_id": "pyarrow-wheel",
-      "probe": "pyarrow.__version__"
+      "probe": "pyarrow.__version__",
+      "redistribution_obligations": "If redistributed, include Apache-2.0 LICENSE/NOTICE, mark modified files, preserve notices and do not imply endorsement."
     },
     {
       "id": "parquet-format",
@@ -124,7 +131,8 @@
       "source_revision": "04d56f291ff963e98bc37ab8100e2fc133ff583c",
       "digest_algorithm": "git-commit-sha1",
       "digest": "04d56f291ff963e98bc37ab8100e2fc133ff583c",
-      "probe": "source revision validation"
+      "probe": "source revision validation",
+      "redistribution_obligations": "If redistributed, include Apache-2.0 LICENSE/NOTICE, preserve notices and do not imply endorsement."
     },
     {
       "id": "parquet-writer-compatibility",
@@ -136,7 +144,8 @@
       "license_source": "https://github.com/apache/arrow/blob/apache-arrow-26.0.1/LICENSE.txt",
       "source_url": "https://arrow.apache.org/docs/python/generated/pyarrow.parquet.write_table.html",
       "artifact_id": "pyarrow-wheel",
-      "probe": "PyArrow write_table(version='2.6')"
+      "probe": "PyArrow write_table(version='2.6')",
+      "redistribution_obligations": "If redistributed, include the Apache-2.0 LICENSE/NOTICE for the PyArrow implementation and preserve notices."
     }
   ],
   "build_tools": [
@@ -153,7 +162,8 @@
       "digest_algorithm": "sha512",
       "digest": "89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de",
       "artifact_id": "gcc-source",
-      "probe": "gcc -dumpfullversion -dumpversion"
+      "probe": "gcc -dumpfullversion -dumpversion",
+      "redistribution_obligations": "Build-host compiler only; not bundled by FlowWeft. If redistributed, comply with GPL-3.0-or-later and GCC Runtime Library Exception 3.1, including applicable source and notice obligations."
     },
     {
       "id": "cmake",
@@ -166,7 +176,8 @@
       "source_url": "https://github.com/Kitware/CMake/releases/tag/v4.5.1",
       "source_revision": "2803b0fd98c2b0e000d36ef834cf5c2d4992e653",
       "artifact_id": "cmake-linux-x64",
-      "probe": "cmake --version"
+      "probe": "cmake --version",
+      "redistribution_obligations": "Build-host tool only; not bundled by FlowWeft. If redistributed, retain BSD-3-Clause copyright and license notices."
     },
     {
       "id": "ninja",
@@ -179,7 +190,8 @@
       "source_url": "https://github.com/ninja-build/ninja/releases/tag/v1.13.2",
       "source_revision": "3441b633c2fe2c494e958780ba0f4227b1327634",
       "artifact_id": "ninja-linux-x64",
-      "probe": "ninja --version"
+      "probe": "ninja --version",
+      "redistribution_obligations": "Build-host tool only; not bundled by FlowWeft. If redistributed, include Apache-2.0 LICENSE/NOTICE and preserve modification notices."
     },
     {
       "id": "rust",
@@ -193,7 +205,8 @@
       "source_revision": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
       "digest_algorithm": "git-commit-sha1",
       "digest": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
-      "probe": "rustc --version"
+      "probe": "rustc --version",
+      "redistribution_obligations": "Optional source-build compiler only; not bundled by FlowWeft. If redistributed, include the selected MIT or Apache-2.0 license and notices."
     }
   ],
   "artifacts": [
@@ -498,8 +511,21 @@
       },
       {
         "path": "tests/fixtures/flowweft/C02/resource-contract.json",
-        "sha256": "ff45bf0352e97d0952b1c16b73bcfb60f90d1f43173818d0b364ca6a38152bd9"
+        "sha256": "2cfcc9c3ef1ddc0ecee5f059a82b90dea5c2751771e47d58b0b5d19cc4ed09c9"
       }
     ]
+  },
+  "license_policy": {
+    "approved_spdx": [
+      "MIT",
+      "Artistic-2.0",
+      "PSF-2.0",
+      "MIT OR Apache-2.0",
+      "Apache-2.0",
+      "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "BSD-3-Clause"
+    ],
+    "unknown_required_resources_block_release": true,
+    "policy_source": "Repository C02 policy; full license texts and final SBOM remain C31 work."
   }
 }
