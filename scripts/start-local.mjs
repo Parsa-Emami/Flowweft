@@ -64,27 +64,14 @@ function isChildExited(child) {
   return child.exitCode !== null || child.signalCode !== null;
 }
 
-function signalChildGroup(child, signal) {
-  if (!child || child.pid === undefined) return;
-  if (process.platform !== 'win32') {
-    try {
-      process.kill(-child.pid, signal);
-      return;
-    } catch (error) {
-      if (error.code === 'ESRCH') return;
-    }
-  }
-  try { child.kill(signal); } catch {}
-}
-
 async function terminateChild(child, graceMs = 3000) {
   if (!child || child.pid === undefined || isChildExited(child)) return false;
   const exited = once(child, 'exit').catch(() => []);
-  signalChildGroup(child, 'SIGTERM');
+  child.kill('SIGTERM');
   const graceful = await Promise.race([exited.then(() => true), delay(graceMs).then(() => false)]);
   if (graceful || isChildExited(child)) return false;
   const killed = once(child, 'exit').catch(() => []);
-  signalChildGroup(child, 'SIGKILL');
+  child.kill('SIGKILL');
   await Promise.race([killed, delay(1000)]);
   return true;
 }
@@ -150,7 +137,6 @@ export async function supervise(options, dependencies = {}) {
       cwd: root,
       env: { ...process.env, PYTHONUNBUFFERED: '1', PYTHONDONTWRITEBYTECODE: '1' },
       stdio: 'inherit',
-      detached: process.platform !== 'win32',
     });
     children.push(engine);
     attach('engine', engine);
@@ -177,7 +163,6 @@ export async function supervise(options, dependencies = {}) {
       cwd: root,
       env: process.env,
       stdio: 'inherit',
-      detached: process.platform !== 'win32',
     });
     children.push(web);
     attach('web', web);
