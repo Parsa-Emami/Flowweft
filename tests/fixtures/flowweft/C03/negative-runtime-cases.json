@@ -5,55 +5,100 @@
   "cases": [
     {
       "id": "missing-python-or-venv",
-      "expected": {"process_exit": 1, "error_code": "ENGINE_NOT_PREPARED"}
+      "expected": {
+        "process_exit": 1,
+        "error_code": "ENGINE_NOT_PREPARED"
+      }
     },
     {
       "id": "python-version-mismatch",
-      "expected": {"setup": "fail-before-install", "error_code": "PYTHON_VERSION_MISMATCH"}
+      "expected": {
+        "setup": "fail-before-install",
+        "error_code": "PYTHON_VERSION_MISMATCH"
+      }
     },
     {
       "id": "uv-version-mismatch",
-      "expected": {"setup": "fail-before-install", "error_code": "UV_VERSION_MISMATCH"}
+      "expected": {
+        "setup": "fail-before-install",
+        "error_code": "UV_VERSION_MISMATCH"
+      }
     },
     {
       "id": "missing-provider",
-      "expected": {"http_status": 503, "error_code": "ENGINE_PROVIDER_UNAVAILABLE"}
+      "expected": {
+        "http_status": 503,
+        "error_code": "ENGINE_PROVIDER_UNAVAILABLE"
+      }
     },
     {
       "id": "provider-version-mismatch",
-      "expected": {"http_status": 503, "error_code": "ENGINE_PROVIDER_VERSION_MISMATCH"}
+      "expected": {
+        "http_status": 503,
+        "error_code": "ENGINE_PROVIDER_VERSION_MISMATCH"
+      }
     },
     {
       "id": "untrusted-host-header",
-      "expected": {"http_status": 400}
+      "expected": {
+        "http_status": 400
+      }
     },
     {
       "id": "unsupported-method",
-      "expected": {"http_status": 405}
+      "expected": {
+        "http_status": 405
+      }
     },
     {
       "id": "unsupported-api-route",
-      "expected": {"http_status": 404}
+      "expected": {
+        "http_status": 404
+      }
     },
     {
       "id": "occupied-engine-port",
-      "expected": {"supervisor_exit": 1, "web_process_started": false}
+      "expected": {
+        "supervisor_exit": 1,
+        "web_process_started": false
+      }
     },
     {
       "id": "occupied-web-port",
-      "expected": {"supervisor_exit": 1, "engine_process_terminated": true}
+      "expected": {
+        "supervisor_exit": 1,
+        "engine_process_terminated": true
+      }
     },
     {
       "id": "engine-child-crash",
-      "expected": {"supervisor_exit": 1, "web_process_terminated": true}
+      "expected": {
+        "supervisor_exit": 1,
+        "web_process_terminated": true
+      }
+    },
+    {
+      "id": "startup-cancelled",
+      "expected": {
+        "supervisor_exit": 0,
+        "signal": "SIGTERM",
+        "web_process_started": false,
+        "engine_process_terminated": true
+      }
     },
     {
       "id": "sigterm",
-      "expected": {"supervisor_exit": 0, "all_children_terminated": true}
+      "expected": {
+        "supervisor_exit": 0,
+        "all_children_terminated": true
+      }
     },
     {
       "id": "restart",
-      "expected": {"second_start": "ready", "domain_workflow": "not_implemented"}
+      "expected": {
+        "second_start": "ready",
+        "domain_workflow": "not_implemented"
+      }
     }
   ]
-}
+}\n

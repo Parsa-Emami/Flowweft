@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import net from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { parseStartOptions, supervise } from '../../scripts/start-local.mjs';
 
@@ -179,6 +179,38 @@ test('engine readiness startup timeout terminates the partially started engine',
     ),
     /Engine did not become ready before the startup deadline/,
   );
+  assert.equal(await closed(engine.port), true);
+  assert.equal(await closed(web.port), true);
+});
+
+test('SIGTERM during engine startup cancels launch and cleans the partial runtime', async () => {
+  const web = await listen();
+  const engine = await listen();
+  await new Promise(resolve => web.server.close(resolve));
+  await new Promise(resolve => engine.server.close(resolve));
+  const moduleUrl = pathToFileURL(supervisor).href;
+  const source = [
+    `import { supervise } from ${JSON.stringify(moduleUrl)};`,
+    'let sent = false;',
+    `const result = await supervise({ webPort: ${web.port}, enginePort: ${engine.port} }, {`,
+    '  startupTimeoutMs: 3000,',
+    '  fetch: async () => {',
+    "    if (!sent) { sent = true; process.kill(process.pid, 'SIGTERM'); }",
+    '    return { ok: false, status: 503 };',
+    '  },',
+    '});',
+    'console.log(JSON.stringify(result));',
+  ].join('\n');
+  const child = spawnSync(process.execPath, ['--input-type=module', '-e', source], {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 10000,
+  });
+  assert.equal(child.status, 0, child.stderr || child.stdout);
+  const result = JSON.parse(child.stdout.trim().split(/\r?\n/).at(-1));
+  assert.equal(result.stopped, true);
+  assert.equal(result.signal, 'SIGTERM');
+  assert.equal(result.forcedShutdowns, 0);
   assert.equal(await closed(engine.port), true);
   assert.equal(await closed(web.port), true);
 });

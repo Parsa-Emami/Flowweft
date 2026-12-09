@@ -129,6 +129,8 @@ def test_negative_runtime_fixture_is_versioned_and_has_stable_expected_outcomes(
     assert cases["occupied-web-port"]["engine_process_terminated"] is True
     assert cases["engine-child-crash"]["web_process_terminated"] is True
     assert cases["sigterm"]["all_children_terminated"] is True
+    assert cases["startup-cancelled"]["supervisor_exit"] == 0
+    assert cases["startup-cancelled"]["engine_process_terminated"] is True
     assert cases["restart"]["second_start"] == "ready"
 
 
