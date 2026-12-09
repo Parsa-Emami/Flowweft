@@ -151,7 +151,7 @@
       "measurement",
       "threshold",
       "score",
-      "explamation"
+      "explanation"
     ],
     "determinism": "identical immutable partitions and detector/feature versions yield identical finding content",
     "algorithm_and_thresholds": "defined and calibrated in C15-C16; not claimed as implemented by C01"
