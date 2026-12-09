@@ -7,22 +7,67 @@
     "measurement": "Unmeasured planning target; C28 must verify or reduce it."
   },
   "engine_language": "Python",
-  "providers": [
-    "embedded DuckDB and Parquet"
-  ],
-  "capacity_limits": {
-    "batch_max_mib": 100,
-    "rows_per_batch": 1000000,
-    "job_concurrency": 1,
-    "upload_retention_days": 7,
-    "query_deadline_seconds": 10
+  "versions": {
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "fastapi": "0.166.0",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "parquet_format_spec": "2.14.0",
+    "parquet_writer_compatibility": "2.6",
+    "gcc": "15.2.0",
+    "cmake": "4.5.1",
+    "ninja": "1.13.2",
+    "rust_source_build": "1.100.1"
   },
+  "providers": [
+    {
+      "id": "duckdb",
+      "kind": "embedded-local",
+      "version": "2.0.1",
+      "required": true,
+      "license": "MIT"
+    },
+    {
+      "id": "pyarrow",
+      "kind": "embedded-local-parquet",
+      "version": "26.0.1",
+      "required": true,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "fastapi",
+      "kind": "local-api-framework",
+      "version": "0.166.0",
+      "required": true,
+      "license": "MIT"
+    }
+  ],
   "current_shell_requires": [
     "Git",
-    "Node 24.19+ within Node 24 (npm included)"
+    "Node 24.19.0",
+    "npm 11.17.0"
   ],
-  "full_engine_platform_target": "Linux x86_64; other platforms need their own installed evidence",
+  "full_engine_platform_target": "Linux x86_64 with glibc >=2.28; CPython 3.15.3. Other engine platforms require separate artifact and runtime acceptance.",
   "paid_or_cloud_account_required": false,
   "owned_domain_required": false,
-  "versions": "Web versions are locked now; resolve exact engine/provider pins from official sources at C02."
+  "optional_tools": [
+    {
+      "id": "report-importer",
+      "required": false,
+      "paid_or_cloud_account_required": false
+    }
+  ],
+  "runtime_privileges": {
+    "status": "target-policy-not-yet-enforced",
+    "runtime_user": "unprivileged local user",
+    "filesystem": "managed workspace only; enforcement deferred to runtime/security acceptance",
+    "network": "loopback-only local API target",
+    "privileged_os_access": false,
+    "arbitrary_shell_execution": false
+  },
+  "versions_source": "docs/engineering/toolchain-lock.json",
+  "engine_status": "not_implemented; C02 records exact prerequisites only"
 }

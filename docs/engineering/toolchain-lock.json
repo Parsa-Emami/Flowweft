@@ -1,28 +1,505 @@
 {
-  "verified_on": "2026-10-15",
-  "scope": "web foundation only",
-  "runtime": {
-    "node": "24.19.0",
-    "npm": "11.9.0"
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "verified_on": "2026-12-09",
+  "status": "locked-prerequisites-only",
+  "scope": "C02 reproducible toolchain and resource pins. This lock does not claim that the FlowWeft domain engine is implemented.",
+  "policy": {
+    "web_lockfile": "package-lock.json",
+    "web_lockfile_version": 3,
+    "web_install_command": "npm ci --ignore-scripts",
+    "node_version_file": ".nvmrc",
+    "python_version_file": ".python-version",
+    "exact_version_policy": "No ranges, wildcards, latest tags or mutable branches are accepted for required resources.",
+    "supported_engine_platforms": [
+      "linux-x64-glibc-2.28+"
+    ],
+    "verified_ci_platform": "ubuntu-26.04 / linux-x64",
+    "web_runtime_platform_probe": [
+      "linux-x64"
+    ],
+    "hardware": {
+      "vcpu": 2,
+      "ram_mib": 4096,
+      "free_disk_mib": 20480,
+      "measurement": "Unmeasured planning target; C28 must verify or reduce it."
+    },
+    "package_manager": "npm@11.17.0"
   },
-  "dependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "vite": "8.3.4",
-    "typescript": "7.0.2",
-    "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0",
-    "@playwright/test": "1.64.1"
-  },
-  "registry_source": "https://registry.npmjs.org/",
-  "official_sources": [
-    "https://nodejs.org/api/http.html",
-    "https://vite.dev/guide/",
-    "https://react.dev/",
-    "https://playwright.dev/docs/intro"
+  "components": [
+    {
+      "id": "node",
+      "version": "24.19.0",
+      "role": "web-runtime",
+      "required": true,
+      "platform": "linux-x64",
+      "license": "MIT",
+      "license_source": "https://github.com/nodejs/node/blob/v24.19.0/LICENSE",
+      "source_url": "https://nodejs.org/en/blog/release/v24.19.0/",
+      "artifact_id": "node-linux-x64",
+      "probe": "node --version"
+    },
+    {
+      "id": "npm",
+      "version": "11.17.0",
+      "role": "web-package-manager",
+      "required": true,
+      "platform": "bundled-with-node",
+      "license": "Artistic-2.0",
+      "license_source": "https://github.com/npm/cli/blob/v11.17.0/LICENSE",
+      "source_url": "https://nodejs.org/en/blog/release/v24.19.0/",
+      "artifact_id": "node-linux-x64",
+      "bundled_with": "node",
+      "probe": "npm --version"
+    },
+    {
+      "id": "python",
+      "version": "3.15.3",
+      "role": "engine-runtime",
+      "required": true,
+      "platform": "linux-x64-glibc-2.28+",
+      "license": "PSF-2.0",
+      "license_source": "https://docs.python.org/3/license.html",
+      "source_url": "https://www.python.org/downloads/release/python-3153/",
+      "artifact_id": "python-source",
+      "probe": "python --version"
+    },
+    {
+      "id": "uv",
+      "version": "0.13.13",
+      "role": "python-toolchain",
+      "required": true,
+      "platform": "linux-x64",
+      "license": "MIT OR Apache-2.0",
+      "license_source": "https://github.com/astral-sh/uv/tree/f213d1e48907decaf429002021f5f8a0c282c074",
+      "source_url": "https://github.com/astral-sh/uv/releases/tag/0.13.13",
+      "artifact_id": "uv-linux-x64",
+      "probe": "uv --version"
+    },
+    {
+      "id": "fastapi",
+      "version": "0.166.0",
+      "role": "local-api-framework",
+      "required": true,
+      "platform": "any",
+      "license": "MIT",
+      "license_source": "https://github.com/fastapi/fastapi/blob/0.166.0/LICENSE",
+      "source_url": "https://pypi.org/project/fastapi/0.166.0/",
+      "artifact_id": "fastapi-wheel",
+      "probe": "importlib.metadata.version('fastapi')"
+    },
+    {
+      "id": "duckdb",
+      "version": "2.0.1",
+      "role": "embedded-analytical-database",
+      "required": true,
+      "platform": "linux-x64-glibc-2.27+",
+      "license": "MIT",
+      "license_source": "https://github.com/duckdb/duckdb/blob/v2.0.1/LICENSE",
+      "source_url": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1",
+      "artifact_id": "duckdb-wheel",
+      "probe": "duckdb.__version__"
+    },
+    {
+      "id": "pyarrow",
+      "version": "26.0.1",
+      "role": "parquet-and-arrow-runtime",
+      "required": true,
+      "platform": "linux-x64-glibc-2.28+",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/apache/arrow/blob/apache-arrow-26.0.1/LICENSE.txt",
+      "source_url": "https://github.com/apache/arrow/releases/tag/apache-arrow-26.0.1",
+      "artifact_id": "pyarrow-wheel",
+      "probe": "pyarrow.__version__"
+    },
+    {
+      "id": "parquet-format",
+      "version": "2.14.0",
+      "role": "parquet-format-specification",
+      "required": true,
+      "platform": "all",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/apache/parquet-format/blob/apache-parquet-format-2.14.0/LICENSE",
+      "source_url": "https://github.com/apache/parquet-format/tree/04d56f291ff963e98bc37ab8100e2fc133ff583c",
+      "source_revision": "04d56f291ff963e98bc37ab8100e2fc133ff583c",
+      "digest_algorithm": "git-commit-sha1",
+      "digest": "04d56f291ff963e98bc37ab8100e2fc133ff583c",
+      "probe": "source revision validation"
+    },
+    {
+      "id": "parquet-writer-compatibility",
+      "version": "2.6",
+      "role": "writer-compatibility-level",
+      "required": true,
+      "platform": "all",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/apache/arrow/blob/apache-arrow-26.0.1/LICENSE.txt",
+      "source_url": "https://arrow.apache.org/docs/python/generated/pyarrow.parquet.write_table.html",
+      "artifact_id": "pyarrow-wheel",
+      "probe": "PyArrow write_table(version='2.6')"
+    }
   ],
-  "lockfile": "package-lock.json",
-  "engine_toolchain": "pending project-specific C02 evidence"
+  "build_tools": [
+    {
+      "id": "gcc",
+      "version": "15.2.0",
+      "role": "native-c-cpp-compiler",
+      "required_for_source_build": true,
+      "platform": "linux-x64",
+      "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "license_source": "https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Copying.html",
+      "source_url": "https://gcc.gnu.org/gcc-15/",
+      "source_revision": "5115c7e447fc07457443df874bf57840e8316d5f",
+      "digest_algorithm": "sha512",
+      "digest": "89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de",
+      "artifact_id": "gcc-source",
+      "probe": "gcc -dumpfullversion -dumpversion"
+    },
+    {
+      "id": "cmake",
+      "version": "4.5.1",
+      "role": "native-build-system",
+      "required_for_source_build": true,
+      "platform": "linux-x64",
+      "license": "BSD-3-Clause",
+      "license_source": "https://github.com/Kitware/CMake/blob/v4.5.1/Copyright.txt",
+      "source_url": "https://github.com/Kitware/CMake/releases/tag/v4.5.1",
+      "source_revision": "2803b0fd98c2b0e000d36ef834cf5c2d4992e653",
+      "artifact_id": "cmake-linux-x64",
+      "probe": "cmake --version"
+    },
+    {
+      "id": "ninja",
+      "version": "1.13.2",
+      "role": "native-build-executor",
+      "required_for_source_build": true,
+      "platform": "linux-x64",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/ninja-build/ninja/blob/v1.13.2/COPYING",
+      "source_url": "https://github.com/ninja-build/ninja/releases/tag/v1.13.2",
+      "source_revision": "3441b633c2fe2c494e958780ba0f4227b1327634",
+      "artifact_id": "ninja-linux-x64",
+      "probe": "ninja --version"
+    },
+    {
+      "id": "rust",
+      "version": "1.100.1",
+      "role": "uv-source-build-compiler",
+      "required_for_source_build": false,
+      "platform": "linux-x64",
+      "license": "MIT OR Apache-2.0",
+      "license_source": "https://github.com/rust-lang/rust/tree/1.100.1",
+      "source_url": "https://blog.rust-lang.org/releases/",
+      "source_revision": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "digest_algorithm": "git-commit-sha1",
+      "digest": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "probe": "rustc --version"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "node-linux-x64",
+      "kind": "runtime-binary",
+      "url": "https://nodejs.org/dist/v24.19.0/node-v24.19.0-linux-x64.tar.xz",
+      "digest_algorithm": "sha256",
+      "digest": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647",
+      "digest_source_url": "https://nodejs.org/en/blog/release/v24.19.0/",
+      "platform": "linux-x64",
+      "max_bytes": 60000000,
+      "verify_in_ci": true,
+      "provenance": "Node.js publishes this checksum in its PGP-signed SHASUMS256 release manifest."
+    },
+    {
+      "id": "node-source",
+      "kind": "source-archive",
+      "url": "https://nodejs.org/dist/v24.19.0/node-v24.19.0.tar.gz",
+      "digest_algorithm": "sha256",
+      "digest": "16fe258006a6e86844fbe05b3b5e1e5623ca8d3da54e32d98d9e83234bf25b01",
+      "digest_source_url": "https://nodejs.org/en/blog/release/v24.19.0/",
+      "platform": "source",
+      "max_bytes": 100000000,
+      "verify_in_ci": false,
+      "provenance": "Node.js publishes this checksum in its PGP-signed SHASUMS256 release manifest."
+    },
+    {
+      "id": "python-source",
+      "kind": "source-archive",
+      "url": "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tar.xz",
+      "digest_algorithm": "sha256",
+      "digest": "56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8",
+      "digest_source_url": "https://www.python.org/downloads/release/python-3153/",
+      "platform": "source",
+      "max_bytes": 50000000,
+      "verify_in_ci": true,
+      "provenance": "Python.org publishes the SHA-256 and a Sigstore bundle for this source archive; C02 verifies SHA-256 and records the Sigstore availability."
+    },
+    {
+      "id": "uv-linux-x64",
+      "kind": "tool-binary",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "digest_algorithm": "sha256",
+      "digest": "f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9",
+      "digest_source_url": "https://github.com/astral-sh/uv/releases/tag/0.13.13",
+      "platform": "linux-x64",
+      "max_bytes": 40000000,
+      "verify_in_ci": true,
+      "provenance": "GitHub release asset SHA-256 metadata; the upstream uv release tag/source revision is pinned."
+    },
+    {
+      "id": "uv-source",
+      "kind": "source-archive",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.13/source.tar.gz",
+      "digest_algorithm": "sha256",
+      "digest": "4c1260c6f912878a9bf7433ae359925b5707f3108bcd36abc80f074a7429d3e8",
+      "digest_source_url": "https://github.com/astral-sh/uv/releases/tag/0.13.13",
+      "platform": "source",
+      "max_bytes": 30000000,
+      "verify_in_ci": false,
+      "provenance": "GitHub release asset SHA-256 metadata."
+    },
+    {
+      "id": "fastapi-wheel",
+      "kind": "python-wheel",
+      "url": "https://files.pythonhosted.org/packages/df/48/610571d52434f658a11439e19273e8231c3de266533137153d998c017670/fastapi-0.166.0-py3-none-any.whl",
+      "digest_algorithm": "sha256",
+      "digest": "1fe7c83e328de6931066ac4c46eb442a5591ea4aa7232373d61cc61e606b0011",
+      "digest_source_url": "https://pypi.org/project/fastapi/0.166.0/",
+      "platform": "any",
+      "max_bytes": 1000000,
+      "verify_in_ci": true,
+      "provenance": "PyPI reports no provenance attestation for this file; SHA-256 is pinned from the PyPI release file metadata."
+    },
+    {
+      "id": "fastapi-source",
+      "kind": "python-sdist",
+      "url": "https://files.pythonhosted.org/packages/f5/63/f2aeefc037d4057c2c8d81fe7f1062c62e62a33b3e04339a2b5f5e036e65/fastapi-0.166.0.tar.gz",
+      "digest_algorithm": "sha256",
+      "digest": "187beb3fa5a749e0644fe90fd4b4cd9f0569e67dc04901b04da9a941a19c2db7",
+      "digest_source_url": "https://pypi.org/project/fastapi/0.166.0/",
+      "platform": "source",
+      "max_bytes": 2000000,
+      "verify_in_ci": false,
+      "provenance": "PyPI reports no provenance attestation for this file; SHA-256 is pinned from the PyPI release file metadata."
+    },
+    {
+      "id": "duckdb-wheel",
+      "kind": "python-wheel",
+      "url": "https://files.pythonhosted.org/packages/0d/3e/da0560077b09e964a42c9e4ec735610aaf24e8f010aa46d33c3ef62760e1/duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "digest_algorithm": "sha256",
+      "digest": "39ffeb136abed770a496e5592a464f18a07b1543e7ddb1ff6453215e179f1647",
+      "digest_source_url": "https://pypi.org/project/duckdb/2.0.1/",
+      "platform": "linux-x64-glibc-2.27+",
+      "max_bytes": 40000000,
+      "verify_in_ci": true,
+      "provenance": "PyPI Trusted Publishing provenance is present; publishing repository duckdb/duckdb-python at de8eed775826e6c515af3656a6a88e00559a903b."
+    },
+    {
+      "id": "duckdb-source",
+      "kind": "python-sdist",
+      "url": "https://files.pythonhosted.org/packages/49/d8/ebb8ff07c617d1a8c25e7f7718a6955d2d5f7e539ec5219be1da478c0a42/duckdb-2.0.1.tar.gz",
+      "digest_algorithm": "sha256",
+      "digest": "5b3f493140e35b75298ee0fc606d98e3065e8601e64fe81b09326de7a6fd68e0",
+      "digest_source_url": "https://pypi.org/project/duckdb/2.0.1/",
+      "platform": "source",
+      "max_bytes": 30000000,
+      "verify_in_ci": false,
+      "provenance": "PyPI Trusted Publishing provenance is present; publishing repository duckdb/duckdb-python at de8eed775826e6c515af3656a6a88e00559a903b."
+    },
+    {
+      "id": "pyarrow-wheel",
+      "kind": "python-wheel",
+      "url": "https://files.pythonhosted.org/packages/5e/87/f768a458cf975c17c73912fb25a1e0693ceef8d76d78cf83ffdf1f63ec70/pyarrow-26.0.1-cp315-cp315-manylinux_2_28_x86_64.whl",
+      "digest_algorithm": "sha256",
+      "digest": "8cb5bcfe627ee6b910fbec27871d38cf4f28f331ea6328902ce6a6272851ac70",
+      "digest_source_url": "https://pypi.org/project/pyarrow/26.0.1/",
+      "platform": "linux-x64-glibc-2.28+",
+      "max_bytes": 80000000,
+      "verify_in_ci": true,
+      "provenance": "PyPI reports no provenance attestation for this file; SHA-256 is pinned from the PyPI release file metadata."
+    },
+    {
+      "id": "arrow-source",
+      "kind": "source-archive",
+      "url": "https://github.com/apache/arrow/releases/download/apache-arrow-26.0.1/apache-arrow-26.0.1.tar.gz",
+      "digest_algorithm": "sha256",
+      "digest": "1dd1b6701d9de58a4ed82b107539682f46ef6b9e22747e18e03204125c05a987",
+      "digest_source_url": "https://github.com/apache/arrow/releases/tag/apache-arrow-26.0.1",
+      "platform": "source",
+      "max_bytes": 40000000,
+      "verify_in_ci": false,
+      "provenance": "GitHub Apache Arrow release asset SHA-256 metadata."
+    },
+    {
+      "id": "gcc-source",
+      "kind": "source-archive",
+      "url": "https://gcc.gnu.org/pub/gcc/releases/gcc-15.2.0/gcc-15.2.0.tar.xz",
+      "digest_algorithm": "sha512",
+      "digest": "89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de",
+      "digest_source_url": "https://gcc.gnu.org/pub/gcc/releases/gcc-15.2.0/sha512.sum",
+      "platform": "source",
+      "max_bytes": 150000000,
+      "verify_in_ci": false,
+      "provenance": "GNU publishes the SHA-512 digest in the official gcc-15.2.0 sha512.sum file."
+    },
+    {
+      "id": "cmake-linux-x64",
+      "kind": "build-tool-binary",
+      "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.tar.gz",
+      "digest_algorithm": "sha256",
+      "digest": "83b71181fb62b4fe8f26067a9321448572e7a43bd04ff6c7f54a24c33698f16d",
+      "digest_source_url": "https://github.com/Kitware/CMake/releases/tag/v4.5.1",
+      "platform": "linux-x64",
+      "max_bytes": 80000000,
+      "verify_in_ci": true,
+      "provenance": "GitHub Kitware release asset SHA-256 metadata."
+    },
+    {
+      "id": "cmake-source",
+      "kind": "source-archive",
+      "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1.tar.gz",
+      "digest_algorithm": "sha256",
+      "digest": "a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e",
+      "digest_source_url": "https://github.com/Kitware/CMake/releases/tag/v4.5.1",
+      "platform": "source",
+      "max_bytes": 30000000,
+      "verify_in_ci": false,
+      "provenance": "GitHub Kitware release asset SHA-256 metadata."
+    },
+    {
+      "id": "ninja-linux-x64",
+      "kind": "build-tool-binary",
+      "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip",
+      "digest_algorithm": "sha256",
+      "digest": "5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6",
+      "digest_source_url": "https://github.com/ninja-build/ninja/releases/tag/v1.13.2",
+      "platform": "linux-x64",
+      "max_bytes": 1000000,
+      "verify_in_ci": true,
+      "provenance": "GitHub Ninja release asset SHA-256 metadata."
+    }
+  ],
+  "parquet": {
+    "specification_release": "2.14.0",
+    "specification_source_revision": "04d56f291ff963e98bc37ab8100e2fc133ff583c",
+    "writer_compatibility_level": "2.6",
+    "writer_compatibility_owner": "pyarrow 26.0.1",
+    "note": "Parquet format release numbering (2.14.0) is independent of the PyArrow writer compatibility argument (2.6). Do not conflate them."
+  },
+  "source_build_routes": [
+    {
+      "component": "node",
+      "source_artifact_id": "node-source",
+      "steps": [
+        "verify the pinned SHA-256 before extraction",
+        "./configure",
+        "make -j2"
+      ],
+      "tested_in_c02_ci": false,
+      "notes": "Official Node.js source-build prerequisites apply; the CI probe uses the verified official Linux binary."
+    },
+    {
+      "component": "python",
+      "source_artifact_id": "python-source",
+      "steps": [
+        "verify the pinned SHA-256 before extraction",
+        "./configure --prefix=<prefix> --with-ensurepip=install",
+        "make -j2",
+        "make install"
+      ],
+      "tested_in_c02_ci": true,
+      "notes": "The C02 resource workflow builds this exact CPython source release."
+    },
+    {
+      "component": "uv",
+      "source_artifact_id": "uv-source",
+      "steps": [
+        "verify the pinned SHA-256 before extraction",
+        "use Rust 1.100.1",
+        "cargo build --release --locked"
+      ],
+      "tested_in_c02_ci": false,
+      "notes": "Prebuilt uv binary is independently verified and version-probed in CI."
+    },
+    {
+      "component": "duckdb",
+      "source_artifact_id": "duckdb-source",
+      "steps": [
+        "verify the pinned SHA-256 before build",
+        "python -m pip wheel --no-deps --no-binary=duckdb duckdb==2.0.1"
+      ],
+      "tested_in_c02_ci": false,
+      "notes": "Native build uses the pinned GCC/CMake/Ninja toolchain."
+    },
+    {
+      "component": "pyarrow",
+      "source_artifact_id": "arrow-source",
+      "steps": [
+        "verify the pinned Apache Arrow source archive SHA-256",
+        "follow the official Arrow Python build instructions",
+        "build Arrow C++ and PyArrow with the pinned GCC/CMake/Ninja toolchain"
+      ],
+      "tested_in_c02_ci": false,
+      "notes": "Source route is documented; C02 runtime probe verifies the official CPython 3.15 wheel."
+    },
+    {
+      "component": "fastapi",
+      "source_artifact_id": "fastapi-source",
+      "steps": [
+        "verify the pinned PyPI source archive SHA-256",
+        "python -m pip wheel --no-deps --no-binary=fastapi fastapi==0.166.0"
+      ],
+      "tested_in_c02_ci": false,
+      "notes": "Pure-Python source distribution; no compiler required."
+    }
+  ],
+  "not_applicable": [
+    {
+      "id": "container-image",
+      "reason": "The selected architecture uses local embedded DuckDB and local Parquet files; no Dockerfile, container image or hosted database provider is required or introduced."
+    },
+    {
+      "id": "external-provider-image",
+      "reason": "C02 does not introduce any cloud database, analytics provider, or provider container image."
+    },
+    {
+      "id": "parser-grammar",
+      "reason": "No third-party grammar package is required by the web foundation or the C02 toolchain; CSV/Zeek parser implementation belongs to later engine tasks."
+    },
+    {
+      "id": "rule-pack",
+      "reason": "No rule engine or external rule pack is implemented in C02; a third-party rule dependency would be premature."
+    }
+  ],
+  "optional_tools": [
+    {
+      "id": "report-importer",
+      "required": false,
+      "paid_or_cloud_account_required": false,
+      "reason": "Optional user-supplied report import tooling must not become a mandatory dependency or paid/cloud prerequisite."
+    }
+  ],
+  "runtime_privileges": {
+    "status": "target-policy-not-yet-enforced",
+    "runtime_user": "unprivileged local user",
+    "filesystem": "future engine access is limited to the managed local workspace; enforcement is verified in later runtime/security tasks",
+    "network": "local API target is loopback-only; no cloud account or public ingress is required",
+    "database": "embedded DuckDB; no database server process or network listener",
+    "privileged_os_access": false,
+    "arbitrary_shell_execution": false
+  },
+  "engine_status": "not_implemented; C02 locks prerequisites only",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "provenance": "Repository-authored synthetic C02 contract fixtures; no external package payloads or user data.",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C02/README.md",
+        "sha256": "70389498456bd056c86c7a724a0936782040331544b141161033a63b501c1038"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C02/resource-contract.json",
+        "sha256": "ff45bf0352e97d0952b1c16b73bcfb60f90d1f43173818d0b364ca6a38152bd9"
+      }
+    ]
+  }
 }
