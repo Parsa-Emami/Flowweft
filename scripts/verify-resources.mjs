@@ -52,7 +52,7 @@ export function validateResourceLock(lock, context) {
   if (!context?.packageJson || !context?.packageLock) fail("package.json and package-lock.json are required");
   if (!isExactVersion(lock?.policy?.package_manager?.replace(/^npm@/, ""))) fail("policy.package_manager must be an exact npm version");
   if (lock?.policy?.web_lockfile !== "package-lock.json" || lock?.policy?.web_lockfile_version !== 3) fail("web lockfile contract must remain package-lock.json v3");
-  if (lock?.policy?.npm_install_command !== "npm ci --ignore-scripts") fail("web install must use npm ci --ignore-scripts");
+  if (lock?.policy?.web_install_command !== "npm ci --ignore-scripts") fail("web install must use npm ci --ignore-scripts");
   if (context?.nodeVersion?.trim() !== lock?.components?.find((item) => item.id === "node")?.version) fail(".nvmrc does not match the locked Node version");
   if (context?.pythonVersion?.trim() !== lock?.components?.find((item) => item.id === "python")?.version) fail(".python-version does not match the locked Python version");
   const packageManager = context?.packageJson?.packageManager;
