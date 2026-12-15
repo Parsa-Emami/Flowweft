@@ -955,7 +955,7 @@
       "id": "C11",
       "stage": "domain",
       "title": "feat(quarantine): record invalid row reasons and coverage",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C10"
       ],

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "cases": [
+    {
+      "id": "valid",
+      "received": 3,
+      "unique": 3,
+      "duplicate": 0,
+      "rejected": 0,
+      "status": "all_rows_valid",
+      "reasons": {}
+    },
+    {
+      "id": "reordered",
+      "received": 4,
+      "unique": 3,
+      "duplicate": 1,
+      "rejected": 0,
+      "status": "all_rows_valid",
+      "reasons": {}
+    },
+    {
+      "id": "mixed",
+      "received": 4,
+      "unique": 1,
+      "duplicate": 1,
+      "rejected": 2,
+      "status": "partial",
+      "reasons": {
+        "INVALID_DURATION": 1,
+        "INVALID_PORT": 1
+      }
+    },
+    {
+      "id": "all-rejected",
+      "received": 1,
+      "unique": 0,
+      "duplicate": 0,
+      "rejected": 1,
+      "status": "no_valid_rows",
+      "reasons": {
+        "INVALID_DURATION": 1
+      }
+    }
+  ],
+  "negative": [
+    "INVALID_CONTRACT",
+    "SOURCE_DIGEST_MISMATCH",
+    "SOURCE_RESULT_MISMATCH",
+    "BATCH_NOT_FOUND",
+    "ACCESS_DENIED",
+    "IDENTITY_UNAVAILABLE",
+    "STORAGE_CORRUPT",
+    "CANCELLED"
+  ]
+}

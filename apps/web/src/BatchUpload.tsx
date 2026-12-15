@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { parseCoverage, type CoverageView } from './lib/coverage';
 
 const maximum = 16 * 1024 * 1024;
 type PreviewRow = { source_row_number: number; original: Record<string, string>; normalized: Record<string, string | number> | null; reason_code: string | null; invalid_field: string | null; timezone_ambiguous: boolean; timestamp_unit: string; duration_unit: string };
@@ -6,7 +7,7 @@ export function BatchUpload({ available }: { available: boolean }) {
   const [source, setSource] = useState<File | null>(null);
   const [descriptor, setDescriptor] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ ok: boolean; text: string; rows?: PreviewRow[]; ids?: string[] } | null>(null);
+  const [result, setResult] = useState<{ ok: boolean; text: string; rows?: PreviewRow[]; ids?: string[]; coverage?: CoverageView } | null>(null);
   const current = useRef<AbortController | null>(null);
   const generation = useRef(0);
   useEffect(() => () => { generation.current++; current.current?.abort(); }, []);
@@ -45,9 +46,11 @@ export function BatchUpload({ available }: { available: boolean }) {
           value.unique_count + value.duplicate_count + value.rejected_count === value.row_count &&
           Array.isArray(value.flow_id_examples) && value.flow_id_examples.length <= 3 &&
           value.flow_id_examples.every((id: unknown) => typeof id === 'string' && /^[a-f0-9]{64}$/.test(id))) {
+        const coverage = parseCoverage(value.coverage, value);
+        if (!coverage) throw new Error('ENGINE_UNAVAILABLE');
         setResult({ ok: true, text: 'Unique observations: ' + value.unique_count + '; duplicates: ' +
           value.duplicate_count + '; rejected: ' + value.rejected_count +
-          '. Preview only; no batch committed.', ids: value.flow_id_examples });
+          '. Preview only; no batch committed.', ids: value.flow_id_examples, coverage });
       } else if (normalize && response.ok && value.kind === 'normalization-receipt' &&
           value.status === 'preview_complete' && value.source_bytes === source.size &&
           [value.row_count, value.normalized_count, value.rejected_count, value.timezone_ambiguous_count].every(
@@ -98,6 +101,17 @@ export function BatchUpload({ available }: { available: boolean }) {
     {busy && <p role="status">Receiving and checking source…</p>}
     {result && <p role={result.ok ? 'status' : 'alert'} className={result.ok ? 'preview' : 'error'}>{result.text}</p>}
     {result?.ids && <section aria-label="Flow identity examples"><h3>Stable flow IDs (up to 3)</h3><ul>{result.ids.map(id => <li key={id}><code style={{ overflowWrap: 'anywhere' }}>{id}</code></li>)}</ul></section>}
+    {result?.coverage && <section aria-label="Source coverage">
+      <h3>Declared source coverage</h3>
+      <p>{result.coverage.status === 'all_rows_valid' ? 'All supplied rows valid' :
+          result.coverage.status === 'partial' ? 'Partial source coverage — rejected rows present' : 'No valid rows — analysis unavailable'}</p>
+      <p>Rejected rows: {result.coverage.rejected}/{result.coverage.received} ({(100 * result.coverage.rejected / result.coverage.received).toFixed(2)}%)</p>
+      <p>Network capture coverage: unknown. A supplied file cannot establish complete capture.</p>
+      {result.coverage.reasons.length > 0 && <ul aria-label="Rejection reason counts">{result.coverage.reasons.map(([reason, count]) =>
+        <li key={reason}>{reason}: {count}</li>)}</ul>}
+      {result.coverage.examples.length > 0 && <ul aria-label="Quarantined row examples">{result.coverage.examples.map(row =>
+        <li key={row.source_row_number}>Row {row.source_row_number}: {row.reason_code}</li>)}</ul>}
+    </section>}
     {result?.rows && <section aria-label="Normalization examples"><h3>Original and normalized values (up to 3 per outcome)</h3>{result.rows.map(row => <details key={row.source_row_number}><summary>Row {row.source_row_number}: {row.reason_code ?? 'normalized'}{row.timezone_ambiguous ? ' · timezone ambiguous' : ''}</summary><p>Original timestamp unit: {row.timestamp_unit}; duration unit: {row.duration_unit}</p><pre style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{JSON.stringify({ original: row.original, normalized: row.normalized, invalid_field: row.invalid_field }, null, 2)}</pre></details>)}</section>}
   </section>;
 }

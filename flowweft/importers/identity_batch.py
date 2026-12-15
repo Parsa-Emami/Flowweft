@@ -64,18 +64,23 @@ def build_batch(source: bytes, descriptor: object, budget: Budget | None = None)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("commit", "summary"))
+    parser.add_argument("action", choices=("commit", "summary", "coverage"))
     parser.add_argument("--store", type=Path, required=True, help="Existing private 0700 store")
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--input-root", type=Path)
     parser.add_argument("--source")
     parser.add_argument("--descriptor")
+    parser.add_argument("--batch", help="Committed batch ID for coverage")
     args = parser.parse_args()
     try:
         authority = LocalAuthority()
         store = MetadataStore(args.store, args.workspace, authority)
         if args.action == "summary":
             receipt = store.identity_summary(authority.issue(args.workspace, "recover", "recover"))
+        elif args.action == "coverage":
+            if not args.batch:
+                raise UploadError("MISSING_INPUT")
+            receipt = store.batch_coverage(authority.issue(args.workspace, args.batch, "coverage"), args.batch)
         else:
             if args.input_root is None or not args.source or not args.descriptor:
                 raise UploadError("MISSING_INPUT")

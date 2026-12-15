@@ -84,10 +84,10 @@
     },
     {
       "id": "C11",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent quarantine/coverage candidate with exact source fractions, stable reason counts, browser preview, scoped local committed report and source recheck. C05-C10 formal acceptance and exact C11 CI pending."
     },
     {
       "id": "C12",

@@ -142,7 +142,7 @@
       "id": "C11",
       "title": "feat(quarantine): record invalid row reasons and coverage",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Report states rejected-row fraction and cannot present partial input as full coverage."
       ],

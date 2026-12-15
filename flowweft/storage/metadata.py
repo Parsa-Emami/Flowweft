@@ -116,7 +116,7 @@ class LocalAuthority:
     def issue(self, workspace: str, operation: str, action: str, *, ttl: float = 30) -> str:
         if not self.available or os.geteuid() != self._uid:
             raise StorageError("IDENTITY_UNAVAILABLE")
-        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover"):
+        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover", "coverage"):
             raise StorageError("ACCESS_DENIED")
         if not 0 < ttl <= 60:
             raise StorageError("ACCESS_DENIED")
@@ -365,6 +365,43 @@ class MetadataStore:
                     "within_batch_duplicates": within_batch,
                     "cross_batch_duplicates": index.duplicates,
                     "flow_id_examples": index.ids()[:3]}
+
+    def batch_coverage(self, token: str | None, batch_id: str) -> dict:
+        """Authorized per-batch report rebuilt from the original committed bytes.
+
+        The C05 port historically accepted a typed proposed result; C11 must
+        not present such a result as source-derived without checking it.
+        """
+        self.authority.consume(token, self.workspace, batch_id, "coverage")
+        from flowweft.core.identity import IdentityError
+        from flowweft.core.normalize import RowError
+        from flowweft.core.quarantine import coverage_report
+        from flowweft.http.upload import UploadError
+        from flowweft.importers.identity_batch import build_batch
+        from flowweft.importers.schema import SchemaError
+        with self._locked() as fd:
+            if MANIFEST not in os.listdir(fd):
+                raise StorageError("BATCH_NOT_FOUND")
+            state = self._manifest(fd)
+            record = next((item for item in state["operations"].values()
+                           if item["batch_id"] == batch_id), None)
+            if record is None:
+                raise StorageError("BATCH_NOT_FOUND")
+            envelope = _decode(self._read(fd, "blob-" + record["result_sha256"], record["result_size"]))
+            source = self._read(fd, "blob-" + record["source_sha256"], record["source_size"])
+            descriptor = envelope["descriptor"]
+            try:
+                rebuilt = build_batch(source, descriptor)
+                if canonical(rebuilt) != canonical(envelope["result"]):
+                    raise StorageError("SOURCE_RESULT_MISMATCH")
+                report = coverage_report(rebuilt, descriptor)
+            except (ContractError, IdentityError, RowError, UploadError, SchemaError) as error:
+                raise StorageError(error.code) from None
+            return {"schema_version": 1, "kind": "committed-batch-coverage",
+                    "workspace_id": self.workspace, "batch_id": batch_id,
+                    "revision": record["revision"], "source_sha256": record["source_sha256"],
+                    "result_sha256": record["result_sha256"], "committed": True,
+                    "source_rechecked": True, "coverage": report}
 
     def commit(self, token: str | None, operation_id: str, descriptor: object,
                result: object, source: bytes) -> Receipt:

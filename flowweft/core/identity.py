@@ -14,6 +14,7 @@ from typing import Literal, TypedDict
 
 from flowweft.contracts import Budget, IDENTITY_FIELDS, validate_input, validate_batch_result
 from flowweft.core.normalize import normalize_row, MAX_INTEGER, TRANSPORTS, MAX_PREVIEW
+from flowweft.core.quarantine import Coverage, coverage_report
 
 KEY_FIELDS = ("event_time_utc", "src_ip", "src_port", "dst_ip", "dst_port", "transport")
 VALUE_FIELDS = ("duration_ms", "orig_bytes", "resp_bytes", "orig_packets", "resp_packets")
@@ -129,6 +130,7 @@ class IdentityReceipt(TypedDict):
     rejected_count: int
     flow_id_examples: list[str]
     duplicate_row_examples: list[int]
+    coverage: Coverage
 
 
 class BatchIdentity:
@@ -190,4 +192,5 @@ class BatchIdentity:
             "duplicate_count": result["duplicate_row_count"], "rejected_count": result["quarantined_row_count"],
             "flow_id_examples": self.index.ids()[:MAX_PREVIEW],
             "duplicate_row_examples": self.duplicates[:MAX_PREVIEW],
+            "coverage": coverage_report(result, self.descriptor, budget),
         }
