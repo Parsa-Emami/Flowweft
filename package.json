@@ -29,7 +29,9 @@
     "test:clone": "node scripts/clone-smoke.mjs",
     "verify:resources": "node scripts/verify-resources.mjs",
     "verify:resources:full": "node scripts/verify-resources.mjs --download --probe",
-    "test:contracts": "node --test tests/contracts/*.test.mjs"
+    "test:contracts": "node --test tests/contracts/*.test.mjs",
+    "test:runtime": "uv run --frozen python scripts/run_engine_tests.py",
+    "test:runtime-evidence": "node --test tests/contracts/runtime-evidence.test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

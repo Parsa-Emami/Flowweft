@@ -1,30 +1,21 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "3a995ec1449050d79dbb1f6f98cf32f81e28df19",
-  "scope": "Verified C05 synthetic browser-to-storage only; historical runtime evidence binds its tested tree.",
+  "base_commit": "17ce0a55337fb1aae62f833324795696c93ab59e",
+  "scope": "C06 exact integrated engine acceptance evidence recorded",
   "core_tasks_verified": [
     "C01",
     "C02",
     "C03",
     "C04",
-    "C05"
+    "C05",
+    "C06"
   ],
-  "commands": [
-    "npm run setup",
-    "npm run check",
-    "uv run --frozen python scripts/probe_storage_enospc.py <isolated-tmpfs>",
-    "npm run test:browser",
-    "npm run test:clone",
-    "npm run package:web",
-    "python3 scripts/source_identity.py",
-    "plan consistency",
-    "repository contracts"
-  ],
-  "validation_results": "C05 prior implementation head: 3/3 exact workflows, 56 Python and 4 browser tests, isolated kernel ENOSPC and clean clone passed.",
+  "commands": [],
+  "validation_results": "C06 5/5 CI, 62 Python, 4 browser, clean clone PASS; evidence metadata commit needs fresh CI before merge.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C06",
-  "next_command": "npm run validate:plan",
-  "continuation": "Retry exact combined CI for this evidence commit; after C05 merges retarget and reconcile C06 from updated main without force-push. Do not promote C06 or start C12 yet."
+  "next_task": "C07",
+  "next_command": "Reconcile C07 with verified C06 and run exact CI",
+  "continuation": "Do not merge C06 until evidence head CI passes; C07-C11 must be synchronized and verified sequentially."
 }
