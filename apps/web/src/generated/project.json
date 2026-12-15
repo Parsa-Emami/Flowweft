@@ -94,7 +94,7 @@
       "id": "C07",
       "title": "feat(import): define csv and zeek schema mapping",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Unknown field meanings and packet-versus-flow mismatch require explicit mapping."
       ],

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source_format": "csv-flow",
+  "record_kind": "flow",
+  "mapping_version": "mapping-v1",
+  "timestamp_unit": "unix_seconds",
+  "duration_unit": "seconds",
+  "mapping": {
+    "event_time": "ts",
+    "src_ip": "id.orig_h",
+    "src_port": "id.orig_p",
+    "dst_ip": "id.resp_h",
+    "dst_port": "id.resp_p",
+    "transport": "proto",
+    "duration": "duration",
+    "orig_bytes": "orig_bytes",
+    "resp_bytes": "resp_bytes",
+    "orig_packets": "orig_pkts",
+    "resp_packets": "resp_pkts",
+    "service": "service"
+  }
+}

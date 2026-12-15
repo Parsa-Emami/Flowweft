@@ -56,10 +56,10 @@
     },
     {
       "id": "C07",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent schema-only CSV/Zeek mapping candidate; C05/C06 acceptance pending. No ingestion or authoritative write. Exact candidate CI required."
     },
     {
       "id": "C08",

@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict
 
 from flowweft import __version__
 from flowweft.contracts import ContractError, MAX_DESCRIPTOR_BYTES, rejected, validate_descriptor
+from flowweft.importers.schema import SchemaError, map_wire, rejected as mapping_rejected
 
 EXPECTED_PROVIDERS = {
     "fastapi": "0.166.0",
@@ -201,3 +202,39 @@ async def validate_flow_contract(request: Request) -> JSONResponse:
         status = {"SIZE_LIMIT_EXCEEDED": 413, "TIME_LIMIT_EXCEEDED": 408,
                   "CANCELLED": 408, "MALFORMED_JSON": 400}.get(error.code, 422)
         return fail(error.code, status)
+
+
+@app.post("/api/v1/import/schema")
+async def map_flow_schema(request: Request) -> JSONResponse:
+    """Bounded schema-only preview; never accepts file paths or publishes a batch."""
+    def fail(code, status, fields=()):
+        return JSONResponse(mapping_rejected(code, fields), status_code=status)
+
+    if request.url.query:
+        return fail("INVALID_MAPPING_REQUEST", 400)
+    if request.headers.get("content-type", "").split(";")[0].strip().lower() != "application/json":
+        return fail("INVALID_MEDIA_TYPE", 415)
+    length = request.headers.get("content-length")
+    if length is not None:
+        if not length.isascii() or not length.isdecimal() or len(length) > 10:
+            return fail("INVALID_MAPPING_REQUEST", 400)
+        if int(length) > MAX_DESCRIPTOR_BYTES:
+            return fail("SIZE_LIMIT_EXCEEDED", 413)
+    raw = bytearray()
+    try:
+        async with asyncio.timeout(2):
+            async for chunk in request.stream():
+                if len(raw) + len(chunk) > MAX_DESCRIPTOR_BYTES:
+                    return fail("SIZE_LIMIT_EXCEEDED", 413)
+                raw.extend(chunk)
+            if await request.is_disconnected():
+                return fail("CANCELLED", 408)
+        return JSONResponse(map_wire(bytes(raw)))
+    except ClientDisconnect:
+        return fail("CANCELLED", 408)
+    except TimeoutError:
+        return fail("TIME_LIMIT_EXCEEDED", 408)
+    except (ContractError, SchemaError) as error:
+        status = {"SIZE_LIMIT_EXCEEDED": 413, "TIME_LIMIT_EXCEEDED": 408,
+                  "CANCELLED": 408, "MALFORMED_JSON": 400}.get(error.code, 422)
+        return fail(error.code, status, getattr(error, "fields", ()))

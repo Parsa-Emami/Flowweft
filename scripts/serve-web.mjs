@@ -7,6 +7,8 @@ import { validateRuntimeConfig } from '../apps/web/src/lib/runtime-config.mjs';
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
 const contractRoute = '/api/v1/contracts/validate';
+const mappingRoute = '/api/v1/import/schema';
+const postRoutes = new Set([contractRoute, mappingRoute]);
 const maxContractBytes = 65536;
 const engineRoutes = new Set(['/api/v1/health', '/api/v1/version']);
 
@@ -74,7 +76,7 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
     };
     const localAuthority = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::([0-9]{1,5}))?$/i.exec(req.headers.host ?? '');
     if (!localAuthority || (localAuthority[1] && (Number(localAuthority[1]) < 1 || Number(localAuthority[1]) > 65535))) { send(403, '{"error":"invalid_host"}'); return; }
-    if (!['GET', 'HEAD'].includes(req.method ?? '') && !(req.method === 'POST' && (req.url ?? '').split('?')[0] === contractRoute)) { res.setHeader('Allow', 'GET, HEAD'); send(405, '{"error":"method_not_allowed"}'); return; }
+    if (!['GET', 'HEAD'].includes(req.method ?? '') && !(req.method === 'POST' && postRoutes.has((req.url ?? '').split('?')[0]))) { res.setHeader('Allow', 'GET, HEAD'); send(405, '{"error":"method_not_allowed"}'); return; }
     let path;
     try {
       path = decodeURIComponent((req.url ?? '/').split('?')[0]);
@@ -86,10 +88,11 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
       catch { send(503, '{"status":"not_ready","scope":"web-workspace"}'); }
       return;
     }
-    if (path === contractRoute) {
+    if (postRoutes.has(path)) {
       const reject = (status, error_code) => send(status, JSON.stringify({
-        schema_version: 1, kind: 'validation-error', status: 'rejected', error_code,
-        scope: 'contract-only', committed: false,
+        schema_version: 1, kind: path === mappingRoute ? 'mapping-error' : 'validation-error', status: 'rejected', error_code,
+        scope: path === mappingRoute ? 'schema-only' : 'contract-only', committed: false,
+        ...(path === mappingRoute ? { fields: [] } : {}),
       }));
       if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); reject(405, 'INVALID_CONTRACT'); return; }
       if ((req.url ?? '').includes('?')) { reject(400, 'INVALID_CONTRACT'); return; }
