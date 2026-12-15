@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "commit_id": "C05",
+  "date": "2026-12-15",
+  "passed": false,
+  "scope": "Candidate evidence only; not formal acceptance",
+  "source_identity": "sha256:becc89abe816a73d718ada9370803bd94d2fa215ca25f096694f7a958e49cf9b",
+  "implementation_commit": "dd89a13a172a40a5d50e7213d082f713a671815c",
+  "source_tree": "58c86166d8760f6157a985feb9428eeae610e898",
+  "pr": 21,
+  "environment": {
+    "platform": "Linux x86_64, ubuntu-26.04",
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "pytest": "9.2.0",
+    "physical_device_power_loss_tested": false
+  },
+  "fixtures": {
+    "license": "CC0-1.0",
+    "sha256": {
+      "tests/fixtures/flowweft/C05/README.md": "658accffc7cde5a9649d704d81aeda91024c9cb965a4ffa1244e77a80a7a828a",
+      "tests/fixtures/flowweft/C05/storage-cases.json": "4ab5899e89b21c0438b4da654cb476a6643948c1df88f9f222be491b9793fce9",
+      "tests/fixtures/flowweft/C04/positive.json": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92",
+      "tests/fixtures/flowweft/C01/flows.csv": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5",
+      "tests/fixtures/flowweft/C01/expected-output.json": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c"
+    }
+  },
+  "c05_observations": {
+    "workflow_job": 152329713247,
+    "commands": [
+      {
+        "command": "npm run check",
+        "exit_code": 0,
+        "python_tests": 45
+      },
+      {
+        "command": "npm run test:browser",
+        "exit_code": 0,
+        "browser_tests": 3,
+        "scope": "No authenticated storage write covered"
+      },
+      {
+        "command": "npm run test:clone",
+        "exit_code": 0,
+        "domain_workflow": "not_implemented",
+        "core_ready": false
+      },
+      {
+        "command": "uv run --frozen python scripts/probe_storage_enospc.py <isolated-tmpfs>",
+        "exit_code": 0
+      }
+    ],
+    "enospc": {
+      "capacity_bytes": 2097152,
+      "filled_bytes": 2084864,
+      "kernel_errno": "ENOSPC",
+      "failed_commit": "STORAGE_FULL",
+      "prior_revision": 1,
+      "recovered_revision": 1,
+      "retry_revision": 2,
+      "replay_revision": 2
+    }
+  },
+  "exact_head_workflows": [
+    {
+      "pr": 21,
+      "head": "dd89a13a172a40a5d50e7213d082f713a671815c",
+      "base_at_review": "61a7f200c674017ca422364d650a0672be5c2a51",
+      "checks": [
+        {
+          "workflow": "plan-consistency",
+          "run_id": 49482654165,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "contracts",
+          "run_id": 49482654199,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "web-foundation",
+          "run_id": 49482654179,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 22,
+      "head": "8612dc5cf06a50b9a8bda5997a19b5370798d69d",
+      "base_at_review": "0669e991eb4e4c4d7fdd12adc36aa3c1389f2dec",
+      "checks": [
+        {
+          "workflow": "plan-consistency",
+          "run_id": 49478200108,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "contracts",
+          "run_id": 49478200135,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "resource-lock",
+          "run_id": 49478200243,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "web-foundation",
+          "run_id": 49478200202,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "engine-runtime",
+          "run_id": 49478200084,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 23,
+      "head": "2049ce8b4147a108f8f06fd069f5b919ba079b65",
+      "base_at_review": "8612dc5cf06a50b9a8bda5997a19b5370798d69d",
+      "checks": [
+        {
+          "workflow": "web-foundation",
+          "run_id": 49478448914,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "plan-consistency",
+          "run_id": 49478448907,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "contracts",
+          "run_id": 49478448997,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "engine-runtime",
+          "run_id": 49478448916,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 24,
+      "head": "1822f8468d5f534ffc68162bba5fa283e41bf1f9",
+      "base_at_review": "2049ce8b4147a108f8f06fd069f5b919ba079b65",
+      "checks": [
+        {
+          "workflow": "plan-consistency",
+          "run_id": 49478783826,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "contracts",
+          "run_id": 49478783824,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "engine-runtime",
+          "run_id": 49478783706,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "web-foundation",
+          "run_id": 49478783800,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 25,
+      "head": "15676a0689ef0e31f670ba340904300996db8c0e",
+      "base_at_review": "1822f8468d5f534ffc68162bba5fa283e41bf1f9",
+      "checks": [
+        {
+          "workflow": "contracts",
+          "run_id": 49479305864,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "plan-consistency",
+          "run_id": 49479305913,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "engine-runtime",
+          "run_id": 49479305863,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "web-foundation",
+          "run_id": 49479305956,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 26,
+      "head": "f0796b244759634f486cad43960a156196acf481",
+      "base_at_review": "15676a0689ef0e31f670ba340904300996db8c0e",
+      "checks": [
+        {
+          "workflow": "plan-consistency",
+          "run_id": 49481530779,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "contracts",
+          "run_id": 49481530911,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "engine-runtime",
+          "run_id": 49481530765,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "web-foundation",
+          "run_id": 49481530753,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "pr": 27,
+      "head": "8c1c5ec29a33f80824c1cd283a83fa90d54f33d1",
+      "base_at_review": "f0796b244759634f486cad43960a156196acf481",
+      "checks": [
+        {
+          "workflow": "plan-consistency",
+          "run_id": 49482871844,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "contracts",
+          "run_id": 49482871914,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "engine-runtime",
+          "run_id": 49482871707,
+          "conclusion": "success"
+        },
+        {
+          "workflow": "web-foundation",
+          "run_id": 49482871903,
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "remaining": [
+    {
+      "phase": "C05",
+      "reason": "Authenticated product path for browser-to-engine storage writes has not been demonstrated. Existing CLI checks exercise trusted local owner authority; browser is validation-only. Do not equate these two boundaries."
+    },
+    {
+      "phase": "C06-C11",
+      "reason": "Stacked branches have not integrated the new C05 probe commit; branch-head workflow success is not merged dependency acceptance. Update each stack base, validate declared scope and run fresh exact-tree gates sequentially."
+    },
+    {
+      "phase": "C12",
+      "reason": "Entry requires verified C11. Not started."
+    }
+  ]
+}
