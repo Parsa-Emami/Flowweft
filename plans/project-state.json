@@ -12,7 +12,8 @@
     "C02 pinned Node/Python/uv runtime and provider resource locks with verified official artifacts",
     "C03 one-command local engine setup, committed uv.lock, FastAPI/Uvicorn loopback runtime, DuckDB/PyArrow provider readiness, supervised startup/shutdown, browser and clean-clone smoke",
     "C04 evidence-verified typed versioned input/result contracts and stateless local browser validation",
-    "C05 candidate: bounded local immutable-file metadata store with atomic publication and replay/recovery; no remote mutation and acceptance pending"
+    "C05 candidate: bounded local immutable-file metadata store with atomic publication and replay/recovery; no remote mutation and acceptance pending",
+    "C06 candidate: dedicated clean-checkout runtime CI, enforced test discovery, provider-backed recovery integration and synthetic signed-evidence tests; prerequisite and CI acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
   "next_task": "C05",

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provider_versions": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1"
+  },
+  "expected": {
+    "observations": 3,
+    "total_orig_bytes": 832,
+    "total_resp_bytes": 3200,
+    "revision": 1,
+    "parquet_version": "2.6"
+  },
+  "negative_cases": [
+    "modified_parquet",
+    "modified_authoritative_blob",
+    "missing_authoritative_blob",
+    "untrusted_signer",
+    "modified_evidence",
+    "missing_evidence",
+    "expired_revision",
+    "stale_revision",
+    "replayed_revision",
+    "inferred_label_in_observations"
+  ]
+}

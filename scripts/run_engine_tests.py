@@ -1,0 +1,70 @@
+"""Run full pytest discovery and reject absent or skipped core engine coverage."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+REQUIRED = {
+    "tests/test_engine_runtime.py",
+    "tests/test_domain_contracts.py",
+    "tests/test_storage.py",
+    "tests/integration/test_provider_recovery.py",
+}
+MINIMUM = {
+    "tests/test_engine_runtime.py": 7,
+    "tests/test_domain_contracts.py": 16,
+    "tests/test_storage.py": 15,
+    "tests/integration/test_provider_recovery.py": 5,
+}
+
+
+class CoverageGate:
+    def __init__(self):
+        self.counts = {name: 0 for name in REQUIRED}
+        self.outcomes = {}
+        self.invalid = []
+
+    def pytest_collection_finish(self, session):
+        for item in session.items:
+            name = item.path.resolve().relative_to(ROOT).as_posix()
+            if name in REQUIRED:
+                self.counts[name] += 1
+        missing = [name for name in sorted(REQUIRED) if self.counts[name] < MINIMUM[name]]
+        if missing:
+            self.invalid.append("Missing required collected tests: " + ", ".join(missing))
+
+    def pytest_runtest_logreport(self, report):
+        name = report.nodeid.split("::", 1)[0]
+        if name in REQUIRED:
+            if report.skipped or getattr(report, "wasxfail", None):
+                self.invalid.append("Required test skipped or xfailed: " + report.nodeid)
+            if report.when == "call":
+                self.outcomes[report.nodeid] = report.outcome
+
+    def pytest_sessionfinish(self, session, exitstatus):
+        if sum(self.counts.values()) != len(self.outcomes):
+            self.invalid.append("Required test collection/execution counts differ")
+        if any(value != "passed" for value in self.outcomes.values()):
+            self.invalid.append("Required test did not pass")
+        if self.invalid:
+            session.exitstatus = pytest.ExitCode.TESTS_FAILED
+        output = ROOT / "dist/ci/engine-tests.json"
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps({
+            "schema_version": 1,
+            "passed": not self.invalid and int(session.exitstatus) == 0,
+            "counts": self.counts,
+            "outcomes": self.outcomes,
+            "errors": self.invalid,
+            "exit_code": int(session.exitstatus),
+        }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        for message in self.invalid:
+            print(message, file=sys.stderr)
+
+
+if __name__ == "__main__":
+    sys.exit(pytest.main(["-ra", "--strict-config", "--strict-markers", "tests"], plugins=[CoverageGate()]))

@@ -49,10 +49,10 @@
     },
     {
       "id": "C06",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent CI and provider integration candidate committed on C05 branch. C05 acceptance is still pending; C06 cannot be verified until C05 and exact-commit runtime CI pass. Signed evidence tests use ephemeral keys only."
     },
     {
       "id": "C07",

@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "cc59576207608d5f53cedb3395ed48b5c240aa23",
-  "scope": "C05 private local authoritative storage candidate; C04 verified on its exact historical CI tree.",
+  "base_commit": "0669e991eb4e4c4d7fdd12adc36aa3c1389f2dec",
+  "scope": "Independent C06 runtime CI/integration candidate; C05 verification still pending.",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -10,10 +10,10 @@
     "C04"
   ],
   "commands": [],
-  "validation_results": "C05 exact candidate tests pending; see docs/architecture/STORAGE_PROOF.md. C04 proof in docs/evidence/C04.json.",
+  "validation_results": "Pending C05 and exact C06 CI; do not certify C06 from test source alone.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C05",
   "next_command": "uv run --frozen python -m pytest tests/test_storage.py",
-  "continuation": "Verify real process-kill recovery, idempotency, file integrity and capability negative tests. Physical disk exhaustion, authenticated browser write boundary and full restore are not claimed. Stacked C03 and C04 PRs remain open; do not merge C05 before prerequisites."
+  "continuation": "Complete C05 acceptance first. Then verify the dedicated C06 runtime workflow and exact source-bound evidence; do not represent test-only signer or projection as production. Stacked PRs must merge in dependency order."
 }
