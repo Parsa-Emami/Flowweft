@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+import fcntl
+import os
 import json
 from pathlib import Path
 
@@ -116,3 +118,16 @@ def test_private_grant_provider_and_size(roots):
     (grants / GRANT).symlink_to(external)
     assert invoke({"grant": token})[0] >= 400
     assert external.read_text() == "do not touch" and not list(root.iterdir())
+
+def test_grant_contention_returns_busy_without_consuming(roots):
+    root, grants = roots
+    token = issue(root, grants)
+    fd = os.open(grants, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        status, result = invoke({"grant": token})
+        assert status == 409 and result["error_code"] == "STORAGE_BUSY"
+        assert (grants / GRANT).exists() and not list(root.iterdir())
+    finally:
+        os.close(fd)
+    assert invoke({"grant": token})[0] == 200

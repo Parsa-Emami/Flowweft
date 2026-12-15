@@ -46,6 +46,14 @@ def private_dir(path: Path):
             os.close(fd)
 
 
+def _lock_grants(directory: int) -> None:
+    # Never block the engine event loop on a competing owner process.
+    try:
+        fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise StorageError("STORAGE_BUSY") from None
+
+
 def _store_binding(root: Path) -> list[int]:
     with private_dir(root) as (_, info):
         return [info.st_dev, info.st_ino]
@@ -62,7 +70,7 @@ def issue(root: Path, grants: Path, *, clock=time.time) -> str:
     with private_dir(grants) as (directory, info):
         if [info.st_dev, info.st_ino] == binding:
             raise StorageError("UNSAFE_STORAGE_PATH")
-        fcntl.flock(directory, fcntl.LOCK_EX)
+        _lock_grants(directory)
         try:
             # Existing grant must be explicitly revoked before minting another.
             fd = os.open(GRANT, os.O_WRONLY | os.O_CREAT | os.O_EXCL | FLAGS,
@@ -83,7 +91,7 @@ def issue(root: Path, grants: Path, *, clock=time.time) -> str:
 
 def revoke(grants: Path) -> None:
     with private_dir(grants) as (directory, _):
-        fcntl.flock(directory, fcntl.LOCK_EX)
+        _lock_grants(directory)
         try:
             os.unlink(GRANT, dir_fd=directory)
         except FileNotFoundError:
@@ -98,7 +106,7 @@ def consume(root: Path, grants: Path, token: object, *, clock=time.time) -> None
     with private_dir(grants) as (directory, info):
         if [info.st_dev, info.st_ino] == binding:
             raise StorageError("UNSAFE_STORAGE_PATH")
-        fcntl.flock(directory, fcntl.LOCK_EX)
+        _lock_grants(directory)
         try:
             fd = os.open(GRANT, os.O_RDONLY | os.O_NONBLOCK | FLAGS, dir_fd=directory)
         except FileNotFoundError:
