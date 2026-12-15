@@ -1,19 +1,30 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "aa64a6f6dd4057294337ca30c9d24f66012ee4a9",
-  "scope": "C05 remaining browser authorization acceptance candidate; real ENOSPC verified on previous exact checkout.",
+  "base_commit": "3a995ec1449050d79dbb1f6f98cf32f81e28df19",
+  "scope": "Verified C05 synthetic browser-to-storage only; historical runtime evidence binds its tested tree.",
   "core_tasks_verified": [
     "C01",
     "C02",
     "C03",
-    "C04"
+    "C04",
+    "C05"
   ],
-  "commands": [],
-  "validation_results": "Previous head 3/3 CI passed, isolated tmpfs kernel ENOSPC PASS. New browser authorization tests pending CI.",
+  "commands": [
+    "npm run setup",
+    "npm run check",
+    "uv run --frozen python scripts/probe_storage_enospc.py <isolated-tmpfs>",
+    "npm run test:browser",
+    "npm run test:clone",
+    "npm run package:web",
+    "python3 scripts/source_identity.py",
+    "plan consistency",
+    "repository contracts"
+  ],
+  "validation_results": "C05 prior implementation head: 3/3 exact workflows, 56 Python and 4 browser tests, isolated kernel ENOSPC and clean clone passed.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C05",
-  "next_command": "npm run check && npm run test:browser",
-  "continuation": "Review exact updated CI and record C05 evidence before merge, then reconcile C06–C11; C12 remains blocked by dependency acceptance."
+  "next_task": "C06",
+  "next_command": "npm run validate:plan",
+  "continuation": "Retry exact combined CI for this evidence commit; after C05 merges retarget and reconcile C06 from updated main without force-push. Do not promote C06 or start C12 yet."
 }
