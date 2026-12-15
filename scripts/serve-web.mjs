@@ -10,8 +10,9 @@ const contractRoute = '/api/v1/contracts/validate';
 const mappingRoute = '/api/v1/import/schema';
 const uploadRoute = '/api/v1/import/upload';
 const normalizeRoute = '/api/v1/import/normalize';
+const identityRoute = '/api/v1/import/identity';
 const maxUploadBytes = 16 * 1024 * 1024;
-const postRoutes = new Set([contractRoute, mappingRoute, uploadRoute, normalizeRoute]);
+const postRoutes = new Set([contractRoute, mappingRoute, uploadRoute, normalizeRoute, identityRoute]);
 const maxContractBytes = 65536;
 const engineRoutes = new Set(['/api/v1/health', '/api/v1/version']);
 
@@ -146,16 +147,16 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
     }
     if (postRoutes.has(path)) {
       const reject = (status, error_code) => send(status, JSON.stringify({
-        schema_version: 1, kind: path === normalizeRoute ? 'normalization-error' : path === uploadRoute ? 'upload-error' : path === mappingRoute ? 'mapping-error' : 'validation-error', status: 'rejected', error_code,
-        scope: path === normalizeRoute ? 'normalization-only' : path === uploadRoute ? 'upload-only' : path === mappingRoute ? 'schema-only' : 'contract-only', committed: false,
-        ...([uploadRoute, normalizeRoute].includes(path) ? { retained: false } : {}),
+        schema_version: 1, kind: path === identityRoute ? 'identity-error' : path === normalizeRoute ? 'normalization-error' : path === uploadRoute ? 'upload-error' : path === mappingRoute ? 'mapping-error' : 'validation-error', status: 'rejected', error_code,
+        scope: path === identityRoute ? 'identity-only' : path === normalizeRoute ? 'normalization-only' : path === uploadRoute ? 'upload-only' : path === mappingRoute ? 'schema-only' : 'contract-only', committed: false,
+        ...([uploadRoute, normalizeRoute, identityRoute].includes(path) ? { retained: false } : {}),
         ...(path === mappingRoute ? { fields: [] } : {}),
       }));
       if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); reject(405, 'INVALID_CONTRACT'); return; }
       if ((req.url ?? '').includes('?')) { reject(400, 'INVALID_CONTRACT'); return; }
       const origin = req.headers.origin;
       if (origin !== undefined && origin !== 'http://' + req.headers.host) { reject(403, 'INVALID_ORIGIN'); return; }
-      if ([uploadRoute, normalizeRoute].includes(path)) {
+      if ([uploadRoute, normalizeRoute, identityRoute].includes(path)) {
         if (!engineTarget) { reject(503, 'ENGINE_UNAVAILABLE'); return; }
         proxyUpload(req, res, engineTarget, reject, path); return;
       }

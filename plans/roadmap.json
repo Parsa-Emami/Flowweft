@@ -863,7 +863,7 @@
       "id": "C10",
       "stage": "domain",
       "title": "feat(identity): compute stable observed flow identifiers",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C09"
       ],

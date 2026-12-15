@@ -338,6 +338,34 @@ class MetadataStore:
                     "revision": state["revision"], "committed_operations": len(state["operations"]),
                     "status": "recovered"}
 
+    def _identity_index(self, fd: int, state: dict):
+        """Rebuild from hash-checked committed results under the same writer lock."""
+        from flowweft.core.identity import FlowIndex, IdentityError
+        index = FlowIndex()
+        within_batch_duplicates = 0
+        try:
+            for record in sorted(state["operations"].values(), key=lambda value: value["revision"]):
+                envelope = _decode(self._read(fd, "blob-" + record["result_sha256"], record["result_size"]))
+                result = envelope["result"]
+                within_batch_duplicates += result["duplicate_row_count"]
+                for observation in result["observations"]:
+                    index.add_observation(observation)
+        except IdentityError as error:
+            raise StorageError(error.code) from None
+        return index, within_batch_duplicates
+
+    def identity_summary(self, token: str | None) -> dict:
+        """Authorized local read, rebuilt after restart; never trust a cache."""
+        self.authority.consume(token, self.workspace, "recover", "recover")
+        with self._locked() as fd:
+            state = self._manifest(fd)
+            index, within_batch = self._identity_index(fd, state)
+            return {"schema_version": 1, "workspace_id": self.workspace, "revision": state["revision"],
+                    "unique_observations": index.count,
+                    "within_batch_duplicates": within_batch,
+                    "cross_batch_duplicates": index.duplicates,
+                    "flow_id_examples": index.ids()[:3]}
+
     def commit(self, token: str | None, operation_id: str, descriptor: object,
                result: object, source: bytes) -> Receipt:
         self.authority.consume(token, self.workspace, operation_id, "commit")
@@ -375,6 +403,14 @@ class MetadataStore:
             sizes.update({source_sha: len(source), result_sha: len(envelope)})
             if sum(sizes.values()) > MAX_TOTAL:
                 raise StorageError("STORAGE_LIMIT")
+            # A new batch must not introduce conflicting observed facts under an existing ID.
+            from flowweft.core.identity import IdentityError
+            index, _ = self._identity_index(fd, state)
+            try:
+                for observation in result["observations"]:
+                    index.add_observation(observation)
+            except IdentityError as error:
+                raise StorageError(error.code) from None
             self._ensure_blob(fd, source)
             self._ensure_blob(fd, envelope)
             self.checkpoint("after_blobs_sync")

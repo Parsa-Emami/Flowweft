@@ -1,0 +1,99 @@
+"""Trusted local owner workflow: exact source -> normalized identity -> C05 commit.
+
+No HTTP write route, no automatic import, no arbitrary external filesystem access.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import stat
+import sys
+from time import monotonic
+
+from flowweft.contracts import Budget, ContractError, MAX_DESCRIPTOR_BYTES, decode_descriptor, validate_input
+from flowweft.core.identity import BatchIdentity, IdentityError
+from flowweft.core.normalize import RowError
+from flowweft.http.upload import MAX_UPLOAD_BYTES, UploadError, inspect_staged
+from flowweft.importers.schema import SAFE_NAME, SchemaError
+from flowweft.storage.metadata import LocalAuthority, MetadataStore, StorageError, canonical
+
+
+def read_private_input(root: Path, name: str, maximum: int) -> bytes:
+    if not isinstance(name, str) or not SAFE_NAME.fullmatch(name):
+        raise UploadError("UNSAFE_SOURCE_PATH")
+    directory = fd = None
+    try:
+        directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC, dir_fd=directory)
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise UploadError("UNSAFE_SOURCE_PATH")
+        if not 1 <= info.st_size <= maximum:
+            raise UploadError("SIZE_LIMIT_EXCEEDED")
+        with os.fdopen(os.dup(fd), "rb") as stream:
+            data = stream.read(maximum + 1)
+        if len(data) != info.st_size or len(data) > maximum:
+            raise UploadError("SOURCE_SIZE_MISMATCH")
+        return data
+    except OSError:
+        raise UploadError("UNSAFE_SOURCE_PATH") from None
+    finally:
+        if fd is not None:
+            os.close(fd)
+        if directory is not None:
+            os.close(directory)
+
+
+def build_batch(source: bytes, descriptor: object, budget: Budget | None = None) -> dict:
+    budget = budget or Budget(monotonic() + 12)
+    batch = validate_input(descriptor, budget)
+    if type(source) is not bytes or not 1 <= len(source) <= MAX_UPLOAD_BYTES:
+        raise UploadError("SIZE_LIMIT_EXCEEDED")
+    if len(source) != batch["source_bytes"]:
+        raise UploadError("SOURCE_SIZE_MISMATCH")
+    if hashlib.sha256(source).hexdigest() != batch["input_digest_sha256"]:
+        raise UploadError("SOURCE_DIGEST_MISMATCH")
+    collector = BatchIdentity(batch)
+    count = inspect_staged(io.BytesIO(source), batch, budget, collector)
+    return collector.batch_result(count, budget)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("commit", "summary"))
+    parser.add_argument("--store", type=Path, required=True, help="Existing private 0700 store")
+    parser.add_argument("--workspace", required=True)
+    parser.add_argument("--input-root", type=Path)
+    parser.add_argument("--source")
+    parser.add_argument("--descriptor")
+    args = parser.parse_args()
+    try:
+        authority = LocalAuthority()
+        store = MetadataStore(args.store, args.workspace, authority)
+        if args.action == "summary":
+            receipt = store.identity_summary(authority.issue(args.workspace, "recover", "recover"))
+        else:
+            if args.input_root is None or not args.source or not args.descriptor:
+                raise UploadError("MISSING_INPUT")
+            raw_descriptor = read_private_input(args.input_root, args.descriptor, MAX_DESCRIPTOR_BYTES)
+            descriptor = validate_input(decode_descriptor(raw_descriptor, Budget.start()))
+            if descriptor["workspace_id"] != args.workspace:
+                raise StorageError("ACCESS_DENIED")
+            source = read_private_input(args.input_root, args.source, MAX_UPLOAD_BYTES)
+            result = build_batch(source, descriptor)
+            operation = "identity-" + hashlib.sha256(canonical(descriptor)).hexdigest()
+            receipt = store.commit(authority.issue(args.workspace, operation, "commit"), operation,
+                                   descriptor, result, source)
+        print(json.dumps(receipt, sort_keys=True))
+        return 0
+    except (ContractError, IdentityError, RowError, UploadError, SchemaError, StorageError) as error:
+        print(json.dumps({"schema_version": 1, "status": "rejected", "error_code": error.code}))
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

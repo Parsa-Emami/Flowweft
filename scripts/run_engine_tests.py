@@ -18,6 +18,7 @@ REQUIRED = {
     "tests/test_schema.py",
     "tests/test_upload.py",
     "tests/test_normalize.py",
+    "tests/test_identity.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
@@ -27,6 +28,7 @@ MINIMUM = {
     "tests/test_schema.py": 15,
     "tests/test_upload.py": 15,
     "tests/test_normalize.py": 20,
+    "tests/test_identity.py": 11,
 }
 
 

@@ -24,6 +24,7 @@ from starlette.requests import ClientDisconnect
 
 from flowweft.contracts import Budget, ContractError, decode_descriptor, validate_input
 from flowweft.core.normalize import NormalizationPreview
+from flowweft.core.identity import BatchIdentity, IdentityError
 from flowweft.importers.schema import MAX_LINE_BYTES, MAX_SAMPLE_BYTES, SchemaError, map_schema
 
 MAX_UPLOAD_BYTES = 16 * 1024 * 1024
@@ -92,7 +93,7 @@ def _lines(source: BinaryIO, budget: Budget):
 
 
 def inspect_staged(source: BinaryIO, descriptor: dict, budget: Budget,
-                   preview: NormalizationPreview | None = None) -> int:
+                   preview: NormalizationPreview | BatchIdentity | None = None) -> int:
     """Check complete file shape and mapping, not the semantics of cell values."""
     config = {
         "schema_version": 1, "source_format": descriptor["source_format"],
@@ -165,9 +166,9 @@ def inspect_staged(source: BinaryIO, descriptor: dict, budget: Budget,
     return count
 
 
-async def receive_upload(request: Request, descriptor: dict, *, normalize: bool = False) -> UploadReceipt | dict:
+async def receive_upload(request: Request, descriptor: dict, *, normalize: bool = False, identify: bool = False) -> UploadReceipt | dict:
     """Stream to a private anonymous/unlinked temporary file on Linux."""
-    preview = NormalizationPreview(descriptor) if normalize else None
+    preview = BatchIdentity(descriptor) if identify else NormalizationPreview(descriptor) if normalize else None
     total = 0
     digest = hashlib.sha256()
     deadline = monotonic() + MAX_UPLOAD_SECONDS
@@ -193,6 +194,8 @@ async def receive_upload(request: Request, descriptor: dict, *, normalize: bool 
                     raise UploadError("SOURCE_DIGEST_MISMATCH")
                 staged.flush()
                 count = inspect_staged(staged, descriptor, Budget(deadline), preview)
+                # Complete identity result validation before the final deadline/disconnect check.
+                identity_receipt = preview.receipt(count, Budget(deadline)) if isinstance(preview, BatchIdentity) else None
                 if await request.is_disconnected():
                     raise UploadError("CANCELLED")
                 if monotonic() >= deadline:
@@ -204,6 +207,8 @@ async def receive_upload(request: Request, descriptor: dict, *, normalize: bool 
     except OSError as error:
         code = "STORAGE_FULL" if error.errno in (errno.ENOSPC, errno.EDQUOT, errno.EFBIG) else "STORAGE_IO_FAILURE"
         raise UploadError(code) from None
+    if identity_receipt is not None:
+        return identity_receipt
     if preview is not None:
         return preview.receipt(count)
     return {
@@ -214,15 +219,19 @@ async def receive_upload(request: Request, descriptor: dict, *, normalize: bool 
     }
 
 
+@router.post("/api/v1/import/identity")
 @router.post("/api/v1/import/normalize")
 @router.post("/api/v1/import/upload")
 async def upload(request: Request) -> JSONResponse:
     global _active
     normalize = request.url.path == "/api/v1/import/normalize"
+    identify = request.url.path == "/api/v1/import/identity"
 
     def fail(code, status):
         result = rejection(code)
-        if normalize:
+        if identify:
+            result.update(kind="identity-error", scope="identity-only")
+        elif normalize:
             result.update(kind="normalization-error", scope="normalization-only")
         return JSONResponse(result, status_code=status,
                             headers={"Cache-Control": "no-store"})
@@ -252,9 +261,9 @@ async def upload(request: Request) -> JSONResponse:
     # No await between check and increment; one Uvicorn worker is the C03 profile.
     _active += 1
     try:
-        receipt = await receive_upload(request, descriptor, normalize=normalize)
+        receipt = await receive_upload(request, descriptor, normalize=normalize, identify=identify)
         return JSONResponse(receipt, headers={"Cache-Control": "no-store"})
-    except (UploadError, SchemaError, ContractError) as error:
+    except (UploadError, SchemaError, ContractError, IdentityError) as error:
         status = {
             "SIZE_LIMIT_EXCEEDED": 413, "TIME_LIMIT_EXCEEDED": 408,
             "CANCELLED": 408, "INCOMPLETE_UPLOAD": 422, "STORAGE_FULL": 507,

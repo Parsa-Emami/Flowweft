@@ -16,7 +16,8 @@
     "C06 candidate: dedicated clean-checkout runtime CI, enforced test discovery, provider-backed recovery integration and synthetic signed-evidence tests; prerequisite and CI acceptance pending",
     "C07 candidate: explicit bounded CSV and Zeek schema mapping, loopback browser preview and negative tests; no ingestion or persistence; prerequisite acceptance pending",
     "C08 candidate: bounded private source streaming, anonymous temporary file, source integrity and shape checks, browser receipt with no persistence; prerequisite acceptance pending",
-    "C09 candidate: deterministic normalized flow preview with original values and units, rejected row reasons and timezone ambiguity, no persistence or identity; acceptance pending"
+    "C09 candidate: deterministic normalized flow preview with original values and units, rejected row reasons and timezone ambiguity, no persistence or identity; acceptance pending",
+    "C10 candidate: frozen stable identity, duplicate/conflict checks, actual trusted local commit and workspace restart summary; browser preview remains nonpersistent; acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
   "next_task": "C05",

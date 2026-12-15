@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "1822f8468d5f534ffc68162bba5fa283e41bf1f9",
-  "scope": "C09 independent normalization candidate; C05-C08 acceptance pending.",
+  "base_commit": "15676a0689ef0e31f670ba340904300996db8c0e",
+  "scope": "C10 independent stable identity candidate; C05-C09 formal acceptance pending.",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -10,10 +10,10 @@
     "C04"
   ],
   "commands": [],
-  "validation_results": "C08 four workflows passed. C09 exact CI pending; no durable ingestion, quarantine or identity claim.",
+  "validation_results": "C09 four workflows passed; exact C10 CI pending. Trusted local owner CLI only; no browser commit.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C05",
   "next_command": "npm run test:runtime",
-  "continuation": "Close prerequisite acceptance and C09 exact engine/browser/source checks. C10 owns stable identity and deduplication. No merge out of dependency order."
+  "continuation": "Close C05-C09 formal acceptance and exact C10 runtime/browser/source checks. Verify local commit/replay and conflict tests. C11 owns quarantine coverage. Stacked PRs must merge in dependency order."
 }
