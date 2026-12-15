@@ -130,7 +130,7 @@
       "id": "C10",
       "title": "feat(identity): compute stable observed flow identifiers",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Reordered rows and repeated same batch do not double count observations."
       ],

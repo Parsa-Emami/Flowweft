@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "d32105b68c16cdb4df341b3d7f651d3b27fd2bd7",
-  "scope": "C09 synchronized with C08, verified C05/C06 and owner-authorized storage",
+  "base_commit": "64ca52a1a5100f1acd7f70ee69962a779713f48d",
+  "scope": "C10 synchronized with C09, verified C05/C06 and owner-authorized storage",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -12,10 +12,10 @@
     "C06"
   ],
   "commands": [],
-  "validation_results": "Historical C09 CI passed; fresh integrated CI and formal C07-C09 acceptance pending.",
+  "validation_results": "Historical C10 CI passed; fresh integrated CI and formal C07-C10 acceptance pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C07",
   "next_command": "Review exact CI, record evidence and merge in order",
-  "continuation": "No C07-C09 acceptance inferred from historical CI."
+  "continuation": "No C07-C10 acceptance inferred from historical CI."
 }

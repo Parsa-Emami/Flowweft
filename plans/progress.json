@@ -81,10 +81,10 @@
     },
     {
       "id": "C10",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent stable identity candidate: real normalized batch results, exact per-batch duplicate suppression, local C05 commit/replay and workspace dedup summary, browser preview. C05-C09 formal acceptance and exact C10 CI pending."
     },
     {
       "id": "C11",
