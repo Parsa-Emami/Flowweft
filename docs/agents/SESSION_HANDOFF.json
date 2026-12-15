@@ -1,20 +1,21 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "d63eb1d18cb750a9b0bd79758efc0cc674b810d1",
-  "scope": "C06 integration candidate synchronized with C05 verified evidence and browser workflow.",
+  "base_commit": "17ce0a55337fb1aae62f833324795696c93ab59e",
+  "scope": "C06 exact integrated engine acceptance evidence recorded",
   "core_tasks_verified": [
     "C01",
     "C02",
     "C03",
     "C04",
-    "C05"
+    "C05",
+    "C06"
   ],
   "commands": [],
-  "validation_results": "Plan validation and merge review do not verify C06. Await exact integrated runtime, browser, provider, lock and clean clone CI.",
+  "validation_results": "C06 5/5 CI, 62 Python, 4 browser, clean clone PASS; evidence metadata commit needs fresh CI before merge.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C05",
-  "next_command": "uv run --frozen python -m pytest tests/test_storage.py",
-  "continuation": "Retain formal C05 evidence. Do not merge C06 before C05 is on main and the retargeted exact checks pass; then reconcile and verify the next phase."
+  "next_task": "C07",
+  "next_command": "Reconcile C07 with verified C06 and run exact CI",
+  "continuation": "Do not merge C06 until evidence head CI passes; C07-C11 must be synchronized and verified sequentially."
 }

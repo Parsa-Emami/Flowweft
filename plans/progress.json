@@ -51,10 +51,12 @@
     },
     {
       "id": "C06",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Independent CI and provider integration candidate committed on C05 branch. C05 acceptance is still pending; C06 cannot be verified until C05 and exact-commit runtime CI pass. Signed evidence tests use ephemeral keys only."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C06.json"
+      ],
+      "source_identity": "sha256:2db5f45b7fbf36557d62fa066e41a747d2092a2bc855772d701362cc8593cf5c",
+      "notes": "Integrated C05 dependency; five workflows passed, 62 Python, six provider integration tests, four browser tests, clean clone, signed synthetic negative cases. Evidence recorded for exact tested tree."
     },
     {
       "id": "C07",
