@@ -494,7 +494,7 @@
       "id": "C06",
       "stage": "foundation",
       "title": "ci(engine): verify the actual engine from a clean checkout",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C05"
       ],

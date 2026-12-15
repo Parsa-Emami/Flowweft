@@ -42,17 +42,21 @@
     },
     {
       "id": "C05",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Implemented bounded private manifest/blob storage, one-use local capability, atomic fsync publication, replay and recovery tests. Exact-commit CI, physical disk exhaustion and authenticated browser write integration pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C05.json"
+      ],
+      "source_identity": "sha256:a605840deff35c6e4c44a73a33c4c18dc29269bdf089fbe84d64181e44de5753",
+      "notes": "Exact local synthetic owner workflow verified: 56 Python tests, four browser tests, durable one-use grant, restart/replay, kernel ENOSPC and clean clone. No user uploads, hosted auth or core readiness claimed."
     },
     {
       "id": "C06",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Independent CI and provider integration candidate committed on C05 branch. C05 acceptance is still pending; C06 cannot be verified until C05 and exact-commit runtime CI pass. Signed evidence tests use ephemeral keys only."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C06.json"
+      ],
+      "source_identity": "sha256:2db5f45b7fbf36557d62fa066e41a747d2092a2bc855772d701362cc8593cf5c",
+      "notes": "Integrated C05 dependency; five workflows passed, 62 Python, six provider integration tests, four browser tests, clean clone, signed synthetic negative cases. Evidence recorded for exact tested tree."
     },
     {
       "id": "C07",

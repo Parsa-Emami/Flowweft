@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-15",
+  "commit_id": "C06",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Pinned clean-checkout engine CI and provider-backed recovery; C05 owner synthetic browser boundary preserved. Synthetic signer tests are not production signing.",
+  "implementation_commit": "17ce0a55337fb1aae62f833324795696c93ab59e",
+  "tested_merge_commit": "d562dd3fbf447788e21e8eaa5b7a7ae0d7e8fdde",
+  "source_tree": "b7e3953329870b323acbccdca5d419d72778e0c9",
+  "source_identity": "sha256:2db5f45b7fbf36557d62fa066e41a747d2092a2bc855772d701362cc8593cf5c",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "GitHub Ubuntu Linux x86_64 runner; C28 hardware target not independently measured",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C06/README.md",
+        "bytes": 323,
+        "sha256": "3a93b4991973ddf89d4bac94ec861c1130faddf5348370bde6fe8b8f940e7319"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C06/runtime-cases.json",
+        "bytes": 579,
+        "sha256": "ec9a48a6b36bfd1353f12771a57bbcbf24495fc8d1ede64d35fc5ddce6ef6e75"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49495158218,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158218"
+    },
+    {
+      "command": "unchanged C03–C05 engine tests",
+      "exit_code": 0,
+      "workflow_run_id": 49495158218,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158218"
+    },
+    {
+      "command": "actual Python contract validator from Node",
+      "exit_code": 0,
+      "workflow_run_id": 49495158218,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158218"
+    },
+    {
+      "command": "signed synthetic evidence negative cases",
+      "exit_code": 0,
+      "workflow_run_id": 49495158218,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158218"
+    },
+    {
+      "command": "uv run --frozen python scripts/run_engine_tests.py",
+      "exit_code": 0,
+      "workflow_run_id": 49495158218,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158218"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49495158218,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158218"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49495158218,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158218"
+    },
+    {
+      "command": "record exact runtime evidence",
+      "exit_code": 0,
+      "workflow_run_id": 49495158218,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158218"
+    }
+  ],
+  "results": {
+    "unchanged_engine_tests": 50,
+    "full_python_tests": 62,
+    "provider_integration_tests": 6,
+    "browser_tests": 4,
+    "clean_clone": "PASS",
+    "signed_evidence_negative_cases": "PASS: modified/missing/wrong-signer/expired/stale/replay",
+    "runtime_artifact": {
+      "id": 16856414312,
+      "digest": "sha256:bb15a648ef8fafb6c638291eda36f865e81f03fa6fa423033af9d07c33d70387"
+    },
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49495158178,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158178"
+    },
+    {
+      "id": 49495158182,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158182"
+    },
+    {
+      "id": 49495158218,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158218"
+    },
+    {
+      "id": 49495158202,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158202"
+    },
+    {
+      "id": 49495158175,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49495158175"
+    }
+  ],
+  "limitations": [
+    "Historical exact tested tree; evidence metadata commit requires fresh CI.",
+    "No production release signature or whole-engine readiness."
+  ],
+  "next_task": "C07"
+}
