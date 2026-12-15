@@ -14,12 +14,14 @@ REQUIRED = {
     "tests/test_engine_runtime.py",
     "tests/test_domain_contracts.py",
     "tests/test_storage.py",
+    "tests/test_storage_browser.py",
     "tests/integration/test_provider_recovery.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
     "tests/test_domain_contracts.py": 16,
     "tests/test_storage.py": 15,
+    "tests/test_storage_browser.py": 11,
     "tests/integration/test_provider_recovery.py": 5,
 }
 

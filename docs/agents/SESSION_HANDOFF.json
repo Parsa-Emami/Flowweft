@@ -1,19 +1,20 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "0669e991eb4e4c4d7fdd12adc36aa3c1389f2dec",
-  "scope": "Independent C06 runtime CI/integration candidate; C05 verification still pending.",
+  "base_commit": "d63eb1d18cb750a9b0bd79758efc0cc674b810d1",
+  "scope": "C06 integration candidate synchronized with C05 verified evidence and browser workflow.",
   "core_tasks_verified": [
     "C01",
     "C02",
     "C03",
-    "C04"
+    "C04",
+    "C05"
   ],
   "commands": [],
-  "validation_results": "Pending C05 and exact C06 CI; do not certify C06 from test source alone.",
+  "validation_results": "Plan validation and merge review do not verify C06. Await exact integrated runtime, browser, provider, lock and clean clone CI.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C05",
   "next_command": "uv run --frozen python -m pytest tests/test_storage.py",
-  "continuation": "Complete C05 acceptance first. Then verify the dedicated C06 runtime workflow and exact source-bound evidence; do not represent test-only signer or projection as production. Stacked PRs must merge in dependency order."
+  "continuation": "Retain formal C05 evidence. Do not merge C06 before C05 is on main and the retargeted exact checks pass; then reconcile and verify the next phase."
 }
