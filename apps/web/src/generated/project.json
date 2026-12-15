@@ -106,7 +106,7 @@
       "id": "C08",
       "title": "feat(upload): stream bounded private batch uploads",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Size limit and interrupted uploads do not commit a visible batch."
       ],

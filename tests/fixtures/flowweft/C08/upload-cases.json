@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "max_source_bytes": 16777216,
+  "max_active_uploads": 2,
+  "expected": {
+    "rows": 3,
+    "status": "received_verified",
+    "committed": false,
+    "retained": false
+  },
+  "negative": [
+    "INVALID_UPLOAD_DESCRIPTOR",
+    "SOURCE_SIZE_MISMATCH",
+    "SOURCE_DIGEST_MISMATCH",
+    "INCOMPLETE_UPLOAD",
+    "ROW_COUNT_MISMATCH",
+    "MALFORMED_SOURCE_SCHEMA",
+    "UNSUPPORTED_SCHEMA_VERSION",
+    "PACKET_FLOW_MISMATCH",
+    "INVALID_UPLOAD_REQUEST",
+    "SIZE_LIMIT_EXCEEDED",
+    "CANCELLED",
+    "UPLOAD_BUSY"
+  ]
+}
