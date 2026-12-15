@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "workspace": "ws-c04-synthetic",
+  "operation": "op-c05-synthetic",
+  "cases": [
+    {
+      "id": "first-write",
+      "status": "committed",
+      "revision": 1
+    },
+    {
+      "id": "retry-new-grant",
+      "status": "replayed",
+      "revision": 1
+    },
+    {
+      "id": "pre-publication-kill",
+      "visible_revision": 0
+    },
+    {
+      "id": "post-publication-kill",
+      "visible_revision": 1
+    },
+    {
+      "id": "disk-full",
+      "error": "STORAGE_FULL",
+      "visible_revision": 0
+    },
+    {
+      "id": "lock-contention",
+      "error": "STORAGE_BUSY"
+    },
+    {
+      "id": "modified-blob",
+      "error": "STORAGE_CORRUPT"
+    },
+    {
+      "id": "missing-blob",
+      "error": "STORAGE_CORRUPT"
+    },
+    {
+      "id": "missing-expired-replayed-or-forged-grant",
+      "error": "ACCESS_DENIED"
+    },
+    {
+      "id": "identity-unavailable",
+      "error": "IDENTITY_UNAVAILABLE"
+    },
+    {
+      "id": "cross-workspace",
+      "error": "ACCESS_DENIED"
+    },
+    {
+      "id": "source-mismatch",
+      "error": "SOURCE_DIGEST_MISMATCH"
+    },
+    {
+      "id": "inference-in-observation",
+      "error": "INVALID_CONTRACT"
+    }
+  ]
+}

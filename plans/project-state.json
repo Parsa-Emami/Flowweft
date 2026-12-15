@@ -11,7 +11,8 @@
     "C01 SHA-256 fixture/path validator and regression coverage",
     "C02 pinned Node/Python/uv runtime and provider resource locks with verified official artifacts",
     "C03 one-command local engine setup, committed uv.lock, FastAPI/Uvicorn loopback runtime, DuckDB/PyArrow provider readiness, supervised startup/shutdown, browser and clean-clone smoke",
-    "C04 evidence-verified typed versioned input/result contracts and stateless local browser validation"
+    "C04 evidence-verified typed versioned input/result contracts and stateless local browser validation",
+    "C05 candidate: bounded local immutable-file metadata store with atomic publication and replay/recovery; no remote mutation and acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
   "next_task": "C05",

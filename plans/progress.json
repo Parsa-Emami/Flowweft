@@ -42,10 +42,10 @@
     },
     {
       "id": "C05",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Implemented bounded private manifest/blob storage, one-use local capability, atomic fsync publication, replay and recovery tests. Exact-commit CI, physical disk exhaustion and authenticated browser write integration pending."
     },
     {
       "id": "C06",
