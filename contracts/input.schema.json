@@ -1,47 +1,179 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:parsa:flowweft:input:0",
-  "title": "flow-batch planning draft",
+  "$id": "urn:parsa:flowweft:input:1",
+  "title": "FlowWeft input contract v1",
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "kind": {
+      "type": "string",
+      "const": "flow-batch"
+    },
+    "workspace_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "data_source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
     "batch_id": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 128
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
     },
-    "input_digest": {
+    "input_digest_sha256": {
       "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
       "pattern": "^[a-f0-9]{64}$"
-    },
-    "source_format": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 4096
     },
     "mapping_version": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 4096
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "parser_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "source_format": {
+      "type": "string",
+      "enum": [
+        "csv-flow",
+        "zeek-conn-log"
+      ]
+    },
+    "source_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216
     },
     "row_count": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 1,
+      "maximum": 10000
     },
-    "partitions": {
-      "type": "array",
-      "maxItems": 100000,
-      "items": {
-        "type": "object"
-      }
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_time": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "src_ip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "src_port": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dst_ip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dst_port": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "transport": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "orig_bytes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "resp_bytes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "orig_packets": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "resp_packets": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "service": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "event_time",
+        "src_ip",
+        "src_port",
+        "dst_ip",
+        "dst_port",
+        "transport",
+        "duration",
+        "orig_bytes",
+        "resp_bytes",
+        "orig_packets",
+        "resp_packets"
+      ]
+    },
+    "timestamp_unit": {
+      "type": "string",
+      "enum": [
+        "unix_seconds",
+        "utc_milliseconds"
+      ]
+    },
+    "duration_unit": {
+      "type": "string",
+      "enum": [
+        "seconds",
+        "milliseconds"
+      ]
     }
   },
   "required": [
+    "schema_version",
+    "kind",
+    "workspace_id",
+    "data_source_id",
     "batch_id",
-    "input_digest",
-    "source_format",
+    "input_digest_sha256",
     "mapping_version",
+    "parser_version",
+    "source_format",
+    "source_bytes",
     "row_count",
-    "partitions"
+    "mapping",
+    "timestamp_unit",
+    "duration_unit"
   ]
 }

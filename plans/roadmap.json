@@ -306,7 +306,7 @@
       "id": "C04",
       "stage": "foundation",
       "title": "feat(contracts): define typed versioned domain inputs and results",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C03"
       ],

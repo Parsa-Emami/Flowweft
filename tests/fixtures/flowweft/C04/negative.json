@@ -1,0 +1,117 @@
+[
+  {
+    "name": "old version",
+    "patch": {
+      "schema_version": 0
+    },
+    "expected": "UNSUPPORTED_SCHEMA_VERSION"
+  },
+  {
+    "name": "future version",
+    "patch": {
+      "schema_version": 2
+    },
+    "expected": "UNSUPPORTED_SCHEMA_VERSION"
+  },
+  {
+    "name": "string version",
+    "patch": {
+      "schema_version": "1"
+    },
+    "expected": "UNSUPPORTED_SCHEMA_VERSION"
+  },
+  {
+    "name": "boolean version",
+    "patch": {
+      "schema_version": true
+    },
+    "expected": "UNSUPPORTED_SCHEMA_VERSION"
+  },
+  {
+    "name": "invalid digest",
+    "patch": {
+      "input_digest_sha256": "bad"
+    },
+    "expected": "INVALID_CONTRACT"
+  },
+  {
+    "name": "unsupported source",
+    "patch": {
+      "source_format": "pcap"
+    },
+    "expected": "INVALID_CONTRACT"
+  },
+  {
+    "name": "negative rows",
+    "patch": {
+      "row_count": -1
+    },
+    "expected": "INVALID_CONTRACT"
+  },
+  {
+    "name": "excess rows",
+    "patch": {
+      "row_count": 10001
+    },
+    "expected": "INVALID_CONTRACT"
+  },
+  {
+    "name": "coerced rows",
+    "patch": {
+      "row_count": "3"
+    },
+    "expected": "INVALID_CONTRACT"
+  },
+  {
+    "name": "boolean rows",
+    "patch": {
+      "row_count": true
+    },
+    "expected": "INVALID_CONTRACT"
+  },
+  {
+    "name": "excess source bytes",
+    "patch": {
+      "source_bytes": 16777217
+    },
+    "expected": "INVALID_CONTRACT"
+  },
+  {
+    "name": "inferred label",
+    "patch": {
+      "attack": true
+    },
+    "expected": "INVALID_CONTRACT"
+  },
+  {
+    "name": "missing mapping",
+    "remove": "mapping",
+    "expected": "FLOW_SCHEMA_MAPPING_REQUIRED"
+  },
+  {
+    "name": "missing destination port",
+    "remove_mapping": "dst_port",
+    "expected": "FLOW_SCHEMA_MAPPING_REQUIRED"
+  },
+  {
+    "name": "ambiguous mapping",
+    "mapping_patch": {
+      "dst_port": "id.orig_p"
+    },
+    "expected": "FLOW_SCHEMA_MAPPING_REQUIRED"
+  },
+  {
+    "name": "empty mapping",
+    "mapping_patch": {
+      "src_ip": " "
+    },
+    "expected": "FLOW_SCHEMA_MAPPING_REQUIRED"
+  },
+  {
+    "name": "unknown unit",
+    "patch": {
+      "duration_unit": "unknown"
+    },
+    "expected": "INVALID_CONTRACT"
+  }
+]

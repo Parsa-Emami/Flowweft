@@ -33,10 +33,10 @@
     },
     {
       "id": "C04",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Typed flow-batch v1 schemas, engine validation, stateless local API, browser integration and compatibility fixtures committed as a candidate. Full C04 acceptance and source-bound CI evidence pending; no ingestion or storage claims."
     },
     {
       "id": "C05",

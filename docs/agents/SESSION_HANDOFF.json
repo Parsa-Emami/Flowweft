@@ -1,29 +1,18 @@
 {
   "project": "FlowWeft",
-  "date": "2026-12-09",
-  "base_commit": "050d74daaad4f2cfc7e115dca28e219d25938eec",
-  "scope": "C01, C02 and C03 are evidence-verified. C03 verifies the reproducible local Python runtime, provider readiness, loopback API, supervised lifecycle, cancellation, graceful shutdown, browser workflow and clean-clone setup. It does not implement flow parsing, ingestion, persistence or analysis.",
+  "date": "2026-12-15",
+  "base_commit": "9752fa173ae38d527d75f46f7969b4f3538bbff3",
+  "scope": "C04 candidate on C03 branch: closed typed v1 input/result contracts, actual bounded engine validation, browser/API integration, synthetic positive/negative fixtures and tests.",
   "core_tasks_verified": [
     "C01",
     "C02",
     "C03"
   ],
-  "commands": [
-    "npm run setup",
-    "npm run check",
-    "npx --no-install playwright install --with-deps chromium",
-    "npm run test:browser",
-    "npm run test:clone",
-    "npm run package:web",
-    "npm run doctor",
-    "python3 scripts/source_identity.py",
-    "npm run plan -- next"
-  ],
-  "validation_results": "docs/evidence/C03.json",
-  "final_source_identity": "sha256:292d619fe6fcc2fa7ef39dbebca6c102d1f3ca66135112720778ca1333d3ea81",
+  "commands": [],
+  "validation_results": "Pending exact-commit CI; C04 remains in_progress. No test result or source identity claimed.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C04",
-  "next_command": "npm run plan -- next",
-  "continuation": "C03 is verified for local runtime only. Proceed with C04 typed, versioned flow-batch input/result contracts, stable error codes, bounded validation and browser/engine integration. Do not claim ingestion, persistence, analysis or product readiness."
+  "next_command": "npm run check",
+  "continuation": "Run locked setup, plan validation, contract and engine tests, browser and clean-clone regressions. Record source-bound C04 evidence only after all acceptance criteria pass. C03 PR #17 must merge before C04 can merge to main."
 }

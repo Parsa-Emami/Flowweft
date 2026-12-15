@@ -1,43 +1,466 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "FlowWeft result planning draft",
-  "type": "object",
-  "additionalProperties": false,
-  "properties": {
-    "schema_version": {
-      "const": "0"
-    },
-    "status": {
-      "enum": [
-        "complete",
-        "partial",
-        "failed",
-        "unverified"
+  "$id": "urn:parsa:flowweft:result:1",
+  "title": "FlowWeft result contract v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "validation-receipt"
+        },
+        "status": {
+          "type": "string",
+          "const": "validated"
+        },
+        "workspace_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "data_source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "batch_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "input_digest_sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mapping_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "parser_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "source_format": {
+          "type": "string",
+          "enum": [
+            "csv-flow",
+            "zeek-conn-log"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "const": "contract-only"
+        },
+        "committed": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "status",
+        "workspace_id",
+        "data_source_id",
+        "batch_id",
+        "input_digest_sha256",
+        "mapping_version",
+        "parser_version",
+        "row_count",
+        "source_format",
+        "scope",
+        "committed"
       ]
     },
-    "input_digest": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "validation-error"
+        },
+        "status": {
+          "type": "string",
+          "const": "rejected"
+        },
+        "error_code": {
+          "type": "string",
+          "enum": [
+            "MALFORMED_JSON",
+            "INVALID_CONTRACT",
+            "UNSUPPORTED_SCHEMA_VERSION",
+            "FLOW_SCHEMA_MAPPING_REQUIRED",
+            "SIZE_LIMIT_EXCEEDED",
+            "TIME_LIMIT_EXCEEDED",
+            "CANCELLED",
+            "ENGINE_UNAVAILABLE",
+            "INVALID_MEDIA_TYPE",
+            "INVALID_ORIGIN"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "const": "contract-only"
+        },
+        "committed": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "status",
+        "error_code",
+        "scope",
+        "committed"
+      ]
     },
-    "engine_version": {
-      "type": "string"
-    },
-    "result": {
-      "type": "object"
-    },
-    "warnings": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "batch-result"
+        },
+        "workspace_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "data_source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "batch_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "input_digest_sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mapping_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "parser_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "source_format": {
+          "type": "string",
+          "enum": [
+            "csv-flow",
+            "zeek-conn-log"
+          ]
+        },
+        "received_row_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "accepted_row_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "duplicate_row_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "quarantined_row_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "flow_id": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "workspace_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "data_source_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "batch_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "input_digest_sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "mapping_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "parser_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "source_row_number": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              },
+              "event_time_utc": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$",
+                "minLength": 24,
+                "maxLength": 24
+              },
+              "src_ip": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 45
+              },
+              "src_port": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "dst_ip": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 45
+              },
+              "dst_port": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "transport": {
+                "type": "string",
+                "enum": [
+                  "tcp",
+                  "udp",
+                  "icmp",
+                  "icmpv6",
+                  "sctp"
+                ]
+              },
+              "duration_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "orig_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "resp_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "orig_packets": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "resp_packets": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "service": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "flow_id",
+              "workspace_id",
+              "data_source_id",
+              "batch_id",
+              "input_digest_sha256",
+              "mapping_version",
+              "parser_version",
+              "source_row_number",
+              "event_time_utc",
+              "src_ip",
+              "src_port",
+              "dst_ip",
+              "dst_port",
+              "transport",
+              "duration_ms",
+              "orig_bytes",
+              "resp_bytes",
+              "orig_packets",
+              "resp_packets"
+            ]
+          },
+          "maxItems": 10000
+        },
+        "duplicate_source_rows": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "maxItems": 10000
+        },
+        "quarantine": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "workspace_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "data_source_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "batch_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "input_digest_sha256": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "mapping_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "parser_version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              "source_row_number": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              },
+              "reason_code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_TIMESTAMP",
+                  "INVALID_IP",
+                  "INVALID_PORT",
+                  "INVALID_TRANSPORT",
+                  "INVALID_DURATION",
+                  "INVALID_COUNTER",
+                  "INVALID_ROW"
+                ]
+              }
+            },
+            "required": [
+              "workspace_id",
+              "data_source_id",
+              "batch_id",
+              "input_digest_sha256",
+              "mapping_version",
+              "parser_version",
+              "source_row_number",
+              "reason_code"
+            ]
+          },
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "workspace_id",
+        "data_source_id",
+        "batch_id",
+        "input_digest_sha256",
+        "mapping_version",
+        "parser_version",
+        "source_format",
+        "received_row_count",
+        "accepted_row_count",
+        "duplicate_row_count",
+        "quarantined_row_count",
+        "observations",
+        "duplicate_source_rows",
+        "quarantine"
+      ]
     }
-  },
-  "required": [
-    "schema_version",
-    "status",
-    "input_digest",
-    "engine_version",
-    "result",
-    "warnings"
   ]
 }

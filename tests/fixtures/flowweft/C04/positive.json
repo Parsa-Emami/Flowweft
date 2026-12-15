@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "flow-batch",
+  "workspace_id": "ws-c04-synthetic",
+  "data_source_id": "src-c04",
+  "batch_id": "batch-c04",
+  "input_digest_sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5",
+  "mapping_version": "mapping-v1",
+  "parser_version": "parser-v1",
+  "source_format": "csv-flow",
+  "source_bytes": 383,
+  "row_count": 3,
+  "mapping": {
+    "event_time": "ts",
+    "src_ip": "id.orig_h",
+    "src_port": "id.orig_p",
+    "dst_ip": "id.resp_h",
+    "dst_port": "id.resp_p",
+    "transport": "proto",
+    "duration": "duration",
+    "orig_bytes": "orig_bytes",
+    "resp_bytes": "resp_bytes",
+    "orig_packets": "orig_pkts",
+    "resp_packets": "resp_pkts",
+    "service": "service"
+  },
+  "timestamp_unit": "unix_seconds",
+  "duration_unit": "seconds"
+}
