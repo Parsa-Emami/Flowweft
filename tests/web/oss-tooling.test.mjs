@@ -60,5 +60,14 @@ test('roadmap rejects absent resources, escaping paths and unproved completion',
   const unsafe = structuredClone(values); unsafe[0].commits[6].deliverables.push('../escape'); assert.ok(validate(...unsafe).some(e => e.includes('unsafe')));
   const circular = structuredClone(values); circular[0].commits[0].verification_commands[1].introduced_by = 'C06'; assert.ok(validate(...circular).some(e => e.includes('future task')));
   const unsafeFixture = structuredClone(values); unsafeFixture[0].commits[6].resources.fixture.path = '../escape'; assert.ok(validate(...unsafeFixture).some(e => e.includes('unsafe')));
-  const fake = structuredClone(values); fake[1].commits[6].status = 'verified'; assert.ok(validate(...fake).some(e => e.includes('unproved')));
+  // Construct an invalid verification independently of live roadmap progress.
+  const fake = structuredClone(values);
+  Object.assign(fake[1].commits[6], { status: 'verified', evidence: [], source_identity: null });
+  assert.ok(validate(...fake).some(e => e.includes('C07: unproved completion')));
+  const missingDependency = structuredClone(values);
+  missingDependency[1].commits[5].status = 'planned';
+  Object.assign(missingDependency[1].commits[6], {
+    status: 'verified', evidence: ['docs/evidence/C07.json'], source_identity: 'sha256:' + 'a'.repeat(64),
+  });
+  assert.ok(validate(...missingDependency).some(e => e.includes('C07: unproved completion')));
 });
