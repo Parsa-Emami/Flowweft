@@ -60,38 +60,48 @@
     },
     {
       "id": "C07",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Independent schema-only CSV/Zeek mapping candidate; C05/C06 acceptance pending. No ingestion or authoritative write. Exact candidate CI required."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C07.json"
+      ],
+      "source_identity": "sha256:948dce31739bd4a06054aa5139d22a37887dd1bab59b4d163b7538c2386cc290",
+      "notes": "Integrated exact-tree acceptance passed: 4/4 workflows, 84 Python (22 phase tests), 5 browser, clean clone and source integrity. Explicit CSV/Zeek mapping, semantic fields, version/shape/type/unit/size/path and packet mismatch rejection, cancellation preserving committed data. No durable ingestion claimed."
     },
     {
       "id": "C08",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Independent private bounded upload candidate with anonymous temporary file and stateless verified transfer receipt; no durable batch publication. C05-C07 acceptance and exact C08 CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C08.json"
+      ],
+      "source_identity": "sha256:0be9fe13954e4eed33cc53a26717d54d3a11749b6238a5ab5bb984ba09792149",
+      "notes": "Integrated exact-tree acceptance passed: 4/4 workflows, 102 Python (18 phase tests), 6 browser, clean clone and source integrity. Bounded private upload, exact descriptor/size/digest and CSV/Zeek structure, disconnect and retry, cleanup, no authoritative write by upload receipt."
     },
     {
       "id": "C09",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Independent normalization candidate: exact decimal UTC/units, IP/port/counter validation, original mapped values and timezone ambiguity, bounded stream preview. C05-C08 acceptance and exact C09 CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C09.json"
+      ],
+      "source_identity": "sha256:a83cd6f6b77e7137789b8b5540a1597ff6a13318e87bfd7575764d08bac8feed",
+      "notes": "Integrated exact-tree acceptance passed: 4/4 workflows, 126 Python (24 phase tests), 7 browser, clean clone and source integrity. Deterministic UTC/units/IP/port/counter normalization; original mapped strings and ambiguity retained during processing; rejection and cancellation preserve prior authority. Nonpersistent preview."
     },
     {
       "id": "C10",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Independent stable identity candidate: real normalized batch results, exact per-batch duplicate suppression, local C05 commit/replay and workspace dedup summary, browser preview. C05-C09 formal acceptance and exact C10 CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C10.json"
+      ],
+      "source_identity": "sha256:6038d74dcde11c87f0205b50fe45fdea3c093a5fe00cf164c16249b7d8e340fd",
+      "notes": "Integrated exact-tree acceptance passed: 4/4 workflows, 137 Python (11 phase tests), 8 browser, clean clone and source integrity. Stable C01/C04 flow ID, identical facts counted once; conflicts/collision rejected; real owner CLI commit, restart/replay, cross-batch unique accounting, workspace isolation and browser preview."
     },
     {
       "id": "C11",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Independent quarantine/coverage candidate with exact source fractions, stable reason counts, browser preview, scoped local committed report and source recheck. C05-C10 formal acceptance and exact C11 CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C11.json"
+      ],
+      "source_identity": "sha256:27c16eb970c4f2527e874d76e44ea1f623481d91d2f30fdc5045818dca86cc73",
+      "notes": "Integrated exact-tree acceptance passed: 4/4 workflows, 153 Python (16 phase tests), 9 browser, clean clone and source integrity. Exact source-row rejection fraction, distinct duplicates, partial/no-valid/all-valid states, unknown capture coverage, immutable quarantine provenance and source-rechecked committed report after restart."
     },
     {
       "id": "C12",

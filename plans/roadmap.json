@@ -587,7 +587,7 @@
       "id": "C07",
       "stage": "domain",
       "title": "feat(import): define csv and zeek schema mapping",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C06"
       ],
@@ -679,7 +679,7 @@
       "id": "C08",
       "stage": "domain",
       "title": "feat(upload): stream bounded private batch uploads",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C07"
       ],
@@ -771,7 +771,7 @@
       "id": "C09",
       "stage": "domain",
       "title": "feat(normalize): normalize addresses time and flow units",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C08"
       ],
@@ -863,7 +863,7 @@
       "id": "C10",
       "stage": "domain",
       "title": "feat(identity): compute stable observed flow identifiers",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C09"
       ],
@@ -955,7 +955,7 @@
       "id": "C11",
       "stage": "domain",
       "title": "feat(quarantine): record invalid row reasons and coverage",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C10"
       ],

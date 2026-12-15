@@ -1,21 +1,26 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "966778173faa1a07a9f604a6e076d393ee56ba7d",
-  "scope": "C11 synchronized with C10, verified C05/C06 and owner-authorized storage",
+  "base_commit": "77a15247ecd4c8806479af898b723c1a75fdfc99",
+  "scope": "C07-C11 formal per-phase acceptance, dependency-ordered integrated stack, C01-C06 already merged to main.",
   "core_tasks_verified": [
     "C01",
     "C02",
     "C03",
     "C04",
     "C05",
-    "C06"
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
   ],
   "commands": [],
-  "validation_results": "Historical C11 CI passed; fresh integrated CI and formal C07-C11 acceptance pending.",
+  "validation_results": "Each synchronized C07-C11 head passed 4/4 workflows. Integrated C11 passed 153 Python and 9 browser tests; evidence metadata head requires new CI before main merge.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C07",
-  "next_command": "Review exact CI, record evidence and merge in order",
-  "continuation": "No C07-C11 acceptance inferred from historical CI."
+  "next_task": "C12",
+  "next_command": "Review exact evidence-head CI and merge C07-C11 atomically to main; only then begin C12.",
+  "continuation": "Preserve phase evidence and all merged history; do not claim release readiness. Browser storage write remains synthetic-owner scoped."
 }

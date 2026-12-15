@@ -94,7 +94,7 @@
       "id": "C07",
       "title": "feat(import): define csv and zeek schema mapping",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Unknown field meanings and packet-versus-flow mismatch require explicit mapping."
       ],
@@ -106,7 +106,7 @@
       "id": "C08",
       "title": "feat(upload): stream bounded private batch uploads",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Size limit and interrupted uploads do not commit a visible batch."
       ],
@@ -118,7 +118,7 @@
       "id": "C09",
       "title": "feat(normalize): normalize addresses time and flow units",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Original timestamp and units survive; timezone ambiguity remains marked."
       ],
@@ -130,7 +130,7 @@
       "id": "C10",
       "title": "feat(identity): compute stable observed flow identifiers",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Reordered rows and repeated same batch do not double count observations."
       ],
@@ -142,7 +142,7 @@
       "id": "C11",
       "title": "feat(quarantine): record invalid row reasons and coverage",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Report states rejected-row fraction and cannot present partial input as full coverage."
       ],
