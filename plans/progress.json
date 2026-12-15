@@ -70,10 +70,10 @@
     },
     {
       "id": "C09",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent normalization candidate: exact decimal UTC/units, IP/port/counter validation, original mapped values and timezone ambiguity, bounded stream preview. C05-C08 acceptance and exact C09 CI pending."
     },
     {
       "id": "C10",

@@ -17,6 +17,7 @@ REQUIRED = {
     "tests/integration/test_provider_recovery.py",
     "tests/test_schema.py",
     "tests/test_upload.py",
+    "tests/test_normalize.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
@@ -25,6 +26,7 @@ MINIMUM = {
     "tests/integration/test_provider_recovery.py": 5,
     "tests/test_schema.py": 15,
     "tests/test_upload.py": 15,
+    "tests/test_normalize.py": 20,
 }
 
 

@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "2049ce8b4147a108f8f06fd069f5b919ba079b65",
-  "scope": "C08 independent bounded streaming receipt candidate; C05-C07 acceptance pending.",
+  "base_commit": "1822f8468d5f534ffc68162bba5fa283e41bf1f9",
+  "scope": "C09 independent normalization candidate; C05-C08 acceptance pending.",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -10,10 +10,10 @@
     "C04"
   ],
   "commands": [],
-  "validation_results": "Exact C08 CI pending; no claim of completed durable ingestion.",
+  "validation_results": "C08 four workflows passed. C09 exact CI pending; no durable ingestion, quarantine or identity claim.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C05",
   "next_command": "npm run test:runtime",
-  "continuation": "Close prerequisite acceptance and C08 engine/browser/source checks before verified. C08 retains no uploaded data; C09 normalization and future publication remain separate. No merge out of dependency order."
+  "continuation": "Close prerequisite acceptance and C09 exact engine/browser/source checks. C10 owns stable identity and deduplication. No merge out of dependency order."
 }

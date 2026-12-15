@@ -1,7 +1,7 @@
 """Bounded loopback source receipt, using anonymous temporary storage.
 
-No user path, durable publication, authentication claim or normalization is
-introduced. The only returned success describes the bytes checked in this
+No user path, durable publication or authentication claim is introduced.
+Optional C09 preview uses the same validated stream. The only returned success describes the bytes checked in this
 request; the temporary file is closed before the receipt is returned.
 """
 from __future__ import annotations
@@ -23,6 +23,7 @@ from fastapi.responses import JSONResponse
 from starlette.requests import ClientDisconnect
 
 from flowweft.contracts import Budget, ContractError, decode_descriptor, validate_input
+from flowweft.core.normalize import NormalizationPreview
 from flowweft.importers.schema import MAX_LINE_BYTES, MAX_SAMPLE_BYTES, SchemaError, map_schema
 
 MAX_UPLOAD_BYTES = 16 * 1024 * 1024
@@ -90,7 +91,8 @@ def _lines(source: BinaryIO, budget: Budget):
         yield line
 
 
-def inspect_staged(source: BinaryIO, descriptor: dict, budget: Budget) -> int:
+def inspect_staged(source: BinaryIO, descriptor: dict, budget: Budget,
+                   preview: NormalizationPreview | None = None) -> int:
     """Check complete file shape and mapping, not the semantics of cell values."""
     config = {
         "schema_version": 1, "source_format": descriptor["source_format"],
@@ -117,6 +119,8 @@ def inspect_staged(source: BinaryIO, descriptor: dict, budget: Budget) -> int:
             count += 1
             if count > descriptor["row_count"]:
                 raise UploadError("ROW_COUNT_MISMATCH")
+            if preview is not None:
+                preview.accept(mapped["columns"], row, count, budget)
     else:
         headers = bytearray()
         first_row = None
@@ -151,6 +155,8 @@ def inspect_staged(source: BinaryIO, descriptor: dict, budget: Budget) -> int:
             count += 1
             if count > descriptor["row_count"]:
                 raise UploadError("ROW_COUNT_MISMATCH")
+            if preview is not None:
+                preview.accept(mapped["columns"], line.rstrip("\r\n").split("\t"), count, budget)
         if not closed:
             raise UploadError("INCOMPLETE_UPLOAD")
     if count != descriptor["row_count"]:
@@ -159,8 +165,9 @@ def inspect_staged(source: BinaryIO, descriptor: dict, budget: Budget) -> int:
     return count
 
 
-async def receive_upload(request: Request, descriptor: dict) -> UploadReceipt:
+async def receive_upload(request: Request, descriptor: dict, *, normalize: bool = False) -> UploadReceipt | dict:
     """Stream to a private anonymous/unlinked temporary file on Linux."""
+    preview = NormalizationPreview(descriptor) if normalize else None
     total = 0
     digest = hashlib.sha256()
     deadline = monotonic() + MAX_UPLOAD_SECONDS
@@ -185,7 +192,7 @@ async def receive_upload(request: Request, descriptor: dict) -> UploadReceipt:
                 if digest.hexdigest() != descriptor["input_digest_sha256"]:
                     raise UploadError("SOURCE_DIGEST_MISMATCH")
                 staged.flush()
-                count = inspect_staged(staged, descriptor, Budget(deadline))
+                count = inspect_staged(staged, descriptor, Budget(deadline), preview)
                 if await request.is_disconnected():
                     raise UploadError("CANCELLED")
                 if monotonic() >= deadline:
@@ -197,6 +204,8 @@ async def receive_upload(request: Request, descriptor: dict) -> UploadReceipt:
     except OSError as error:
         code = "STORAGE_FULL" if error.errno in (errno.ENOSPC, errno.EDQUOT, errno.EFBIG) else "STORAGE_IO_FAILURE"
         raise UploadError(code) from None
+    if preview is not None:
+        return preview.receipt(count)
     return {
         "schema_version": 1, "kind": "upload-receipt", "status": "received_verified",
         "scope": "upload-only", "committed": False, "retained": False,
@@ -205,12 +214,17 @@ async def receive_upload(request: Request, descriptor: dict) -> UploadReceipt:
     }
 
 
+@router.post("/api/v1/import/normalize")
 @router.post("/api/v1/import/upload")
 async def upload(request: Request) -> JSONResponse:
     global _active
+    normalize = request.url.path == "/api/v1/import/normalize"
 
     def fail(code, status):
-        return JSONResponse(rejection(code), status_code=status,
+        result = rejection(code)
+        if normalize:
+            result.update(kind="normalization-error", scope="normalization-only")
+        return JSONResponse(result, status_code=status,
                             headers={"Cache-Control": "no-store"})
 
     # No cookies, filesystem names, query paths, compression or multipart.
@@ -238,7 +252,7 @@ async def upload(request: Request) -> JSONResponse:
     # No await between check and increment; one Uvicorn worker is the C03 profile.
     _active += 1
     try:
-        receipt = await receive_upload(request, descriptor)
+        receipt = await receive_upload(request, descriptor, normalize=normalize)
         return JSONResponse(receipt, headers={"Cache-Control": "no-store"})
     except (UploadError, SchemaError, ContractError) as error:
         status = {

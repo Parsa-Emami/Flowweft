@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 
 const maximum = 16 * 1024 * 1024;
+type PreviewRow = { source_row_number: number; original: Record<string, string>; normalized: Record<string, string | number> | null; reason_code: string | null; invalid_field: string | null; timezone_ambiguous: boolean; timestamp_unit: string; duration_unit: string };
 export function BatchUpload({ available }: { available: boolean }) {
   const [source, setSource] = useState<File | null>(null);
   const [descriptor, setDescriptor] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [result, setResult] = useState<{ ok: boolean; text: string; rows?: PreviewRow[] } | null>(null);
   const current = useRef<AbortController | null>(null);
   const generation = useRef(0);
   useEffect(() => () => { generation.current++; current.current?.abort(); }, []);
@@ -14,7 +15,7 @@ export function BatchUpload({ available }: { available: boolean }) {
     current.current?.abort(); current.current = null;
     setBusy(false); setResult(null);
   }
-  async function upload() {
+  async function upload(normalize = false) {
     if (!source || !descriptor || !available || current.current) return;
     if (!source.size || source.size > maximum || descriptor.size > 6144) {
       setResult({ ok: false, text: 'SIZE_LIMIT_EXCEEDED' }); return;
@@ -28,22 +29,33 @@ export function BatchUpload({ available }: { available: boolean }) {
       const encoded = btoa(String.fromCharCode(...raw)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       if (encoded.length > 8192) throw new Error('SIZE_LIMIT_EXCEEDED');
       if (id !== generation.current) return;
-      const response = await fetch('/api/v1/import/upload', {
+      const response = await fetch(normalize ? '/api/v1/import/normalize' : '/api/v1/import/upload', {
         method: 'POST', body: source, headers: {
           'Content-Type': 'application/octet-stream', 'X-Flowweft-Descriptor': encoded,
         }, cache: 'no-store', credentials: 'omit', signal: abort.signal,
       });
       const value = await response.json();
       if (id !== generation.current) return;
-      if (value?.schema_version !== 1 || value?.scope !== 'upload-only' ||
+      if (value?.schema_version !== 1 || value?.scope !== (normalize ? 'normalization-only' : 'upload-only') ||
           value?.committed !== false || value?.retained !== false) throw new Error('ENGINE_UNAVAILABLE');
-      if (response.ok && value.kind === 'upload-receipt' && value.status === 'received_verified' &&
+      if (normalize && response.ok && value.kind === 'normalization-receipt' &&
+          value.status === 'preview_complete' && value.source_bytes === source.size &&
+          [value.row_count, value.normalized_count, value.rejected_count, value.timezone_ambiguous_count].every(
+            n => Number.isInteger(n) && n >= 0 && n <= 10000) &&
+          value.row_count > 0 && value.normalized_count + value.rejected_count === value.row_count &&
+          value.timezone_ambiguous_count <= value.rejected_count &&
+          Array.isArray(value.normalized_examples) && Array.isArray(value.rejected_examples) &&
+          value.normalized_examples.length <= 3 && value.rejected_examples.length <= 3) {
+        setResult({ ok: true, text: 'Normalized ' + value.normalized_count + ' of ' + value.row_count +
+          ' rows; rejected ' + value.rejected_count + '; timezone ambiguous ' + value.timezone_ambiguous_count +
+          '. Preview only; no batch committed.', rows: [...value.normalized_examples, ...value.rejected_examples] });
+      } else if (!normalize && response.ok && value.kind === 'upload-receipt' && value.status === 'received_verified' &&
           value.source_bytes === source.size && Number.isInteger(value.row_count) &&
           value.row_count >= 1 && value.row_count <= 10000 &&
           typeof value.input_digest_sha256 === 'string' && /^[a-f0-9]{64}$/.test(value.input_digest_sha256)) {
         setResult({ ok: true, text: 'Received and verified ' + value.row_count + ' rows (' + value.source_bytes +
           ' bytes). Temporary bytes released; no batch committed.' });
-      } else if (!response.ok && value.kind === 'upload-error' && value.status === 'rejected' &&
+      } else if (!response.ok && value.kind === (normalize ? 'normalization-error' : 'upload-error') && value.status === 'rejected' &&
           typeof value.error_code === 'string' && /^[A-Z_]{1,64}$/.test(value.error_code)) {
         setResult({ ok: false, text: value.error_code });
       } else throw new Error('ENGINE_UNAVAILABLE');
@@ -70,8 +82,10 @@ export function BatchUpload({ available }: { available: boolean }) {
     </label>
     <p className="muted">{descriptor?.name ?? 'No descriptor selected'}</p>
     <button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(); }}>Verify full transfer</button>
+    {' '}<button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(true); }}>Preview normalized flows</button>
     {' '}{busy && <button type="button" onClick={() => { reset(); setResult({ ok: false, text: 'CANCELLED' }); }}>Cancel transfer</button>}
     {busy && <p role="status">Receiving and checking source…</p>}
     {result && <p role={result.ok ? 'status' : 'alert'} className={result.ok ? 'preview' : 'error'}>{result.text}</p>}
+    {result?.rows && <section aria-label="Normalization examples"><h3>Original and normalized values (up to 3 per outcome)</h3>{result.rows.map(row => <details key={row.source_row_number}><summary>Row {row.source_row_number}: {row.reason_code ?? 'normalized'}{row.timezone_ambiguous ? ' · timezone ambiguous' : ''}</summary><p>Original timestamp unit: {row.timestamp_unit}; duration unit: {row.duration_unit}</p><pre style={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{JSON.stringify({ original: row.original, normalized: row.normalized, invalid_field: row.invalid_field }, null, 2)}</pre></details>)}</section>}
   </section>;
 }

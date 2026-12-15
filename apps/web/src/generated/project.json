@@ -118,7 +118,7 @@
       "id": "C09",
       "title": "feat(normalize): normalize addresses time and flow units",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Original timestamp and units survive; timezone ambiguity remains marked."
       ],

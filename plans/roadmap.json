@@ -771,7 +771,7 @@
       "id": "C09",
       "stage": "domain",
       "title": "feat(normalize): normalize addresses time and flow units",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C08"
       ],
