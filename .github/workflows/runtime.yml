@@ -48,7 +48,7 @@ jobs:
           npm run validate:plan
           npm run verify:engine-lock
       - name: Run unchanged C03-C05 engine tests
-        run: uv run --frozen python -m pytest tests/test_engine_runtime.py tests/test_domain_contracts.py tests/test_storage.py
+        run: uv run --frozen python -m pytest tests/test_engine_runtime.py tests/test_domain_contracts.py tests/test_storage.py tests/test_storage_browser.py
       - name: Run actual Python contract validator from Node
         run: npm run test:contracts
       - name: Run signed synthetic evidence negative cases
