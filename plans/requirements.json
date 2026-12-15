@@ -8,7 +8,7 @@
       "mandatory": true,
       "planned_commit": "C01",
       "evidence_path": "docs/evidence/C01.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "N02",
@@ -17,7 +17,7 @@
       "mandatory": true,
       "planned_commit": "C02",
       "evidence_path": "docs/evidence/C02.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "N03",
@@ -26,7 +26,7 @@
       "mandatory": true,
       "planned_commit": "C03",
       "evidence_path": "docs/evidence/C03.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "N04",

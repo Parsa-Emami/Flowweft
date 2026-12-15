@@ -146,6 +146,36 @@
       "artifact_id": "pyarrow-wheel",
       "probe": "PyArrow write_table(version='2.6')",
       "redistribution_obligations": "If redistributed, include the Apache-2.0 LICENSE/NOTICE for the PyArrow implementation and preserve notices."
+    },
+    {
+      "id": "uvicorn",
+      "version": "0.56.0",
+      "role": "local-asgi-http-server",
+      "required": true,
+      "platform": "all",
+      "license": "BSD-3-Clause",
+      "license_source": "https://github.com/Kludex/uvicorn/blob/f2f65902f0b8780bb9e404fb1998a47bc47c64c8/LICENSE.md",
+      "source_url": "https://github.com/Kludex/uvicorn/tree/f2f65902f0b8780bb9e404fb1998a47bc47c64c8",
+      "source_revision": "f2f65902f0b8780bb9e404fb1998a47bc47c64c8",
+      "digest_algorithm": "git-commit-sha1",
+      "digest": "f2f65902f0b8780bb9e404fb1998a47bc47c64c8",
+      "probe": "importlib.metadata.version('uvicorn')",
+      "redistribution_obligations": "If redistributed, retain the BSD-3-Clause copyright and license notice; identify modifications and preserve attribution."
+    },
+    {
+      "id": "pytest",
+      "version": "9.2.0",
+      "role": "python-test-runner",
+      "required": false,
+      "platform": "all",
+      "license": "MIT",
+      "license_source": "https://github.com/pytest-dev/pytest/blob/ae1d0ff57b8bd4252da9ade7353523ac0ac73281/LICENSE",
+      "source_url": "https://github.com/pytest-dev/pytest/tree/ae1d0ff57b8bd4252da9ade7353523ac0ac73281",
+      "source_revision": "ae1d0ff57b8bd4252da9ade7353523ac0ac73281",
+      "digest_algorithm": "git-commit-sha1",
+      "digest": "ae1d0ff57b8bd4252da9ade7353523ac0ac73281",
+      "probe": "uv run --frozen python -m pytest",
+      "redistribution_obligations": "Development-only test dependency; not required at runtime. If redistributed, retain the MIT copyright and license notice."
     }
   ],
   "build_tools": [
@@ -527,5 +557,26 @@
     ],
     "unknown_required_resources_block_release": true,
     "policy_source": "Repository C02 policy; full license texts and final SBOM remain C31 work."
+  },
+  "c03_runtime": {
+    "status": "implemented-runtime-smoke-only",
+    "python_lockfile": "uv.lock",
+    "python_lockfile_policy": "uv sync --frozen; uv 0.13.13; CPython 3.15.3",
+    "server": "uvicorn 0.56.0",
+    "test_runner": "pytest 9.2.0",
+    "local_entrypoints": {
+      "setup": "npm run setup",
+      "start": "npm start",
+      "doctor": "npm run doctor"
+    },
+    "endpoints": [
+      "GET /healthz",
+      "GET /readyz",
+      "GET /api/v1/health",
+      "GET /api/v1/version"
+    ],
+    "loopback_only": true,
+    "domain_workflow": "not_implemented",
+    "note": "C03 implements process lifecycle and provider readiness only. Typed flow-batch semantics remain C04 work."
   }
 }

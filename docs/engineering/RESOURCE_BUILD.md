@@ -52,3 +52,13 @@ The engine is not implemented by C02. C02 locks its prerequisites; engine execut
 
 
 The resource validator accepts only the SPDX expressions listed in the lock's approved-license policy and requires an explicit redistribution obligation for every runtime and build resource. Unknown or restricted required-resource licenses are blockers. C02 uses a real `package-lock.json`; the complete Python transitive lock (`pyproject.toml` and `uv.lock`) is introduced in C03 alongside the actual engine package manifest.
+
+
+## C03 local engine runtime
+
+- ASGI server: Uvicorn 0.56.0, immutable source revision and BSD-3-Clause license recorded in the resource lock.
+- Test runner: pytest 9.2.0 (development-only; not shipped as a runtime service).
+- Python dependencies are fully resolved in `uv.lock`; use only `uv sync --frozen` and `uv run --frozen` for repository workflows.
+- `npm run setup` verifies Node/npm, CPython, uv and Linux/glibc support, runs `npm ci --ignore-scripts`, performs `uv sync --frozen`, probes the installed providers and builds the web workspace.
+- `npm start` supervises the local Python engine on 127.0.0.1:4174 and the web shell on 127.0.0.1:4173. Both are local-only; the web process proxies only the explicit read-only health/version routes.
+- C03 does not implement flow parsing, batch ingestion, durable storage, analytics, user authentication or production deployment. Those capabilities remain later acceptance tasks.

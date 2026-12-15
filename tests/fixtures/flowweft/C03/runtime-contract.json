@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "fixture_id": "C03-runtime-contract-positive",
+  "license": "CC0-1.0",
+  "service": {
+    "id": "flowweft-engine",
+    "host": "127.0.0.1",
+    "port": 4174,
+    "api_version": "v1"
+  },
+  "expected": {
+    "liveness": {
+      "http_status": 200,
+      "status": "ok",
+      "scope": "liveness"
+    },
+    "readiness": {
+      "http_status": 200,
+      "status": "ready",
+      "scope": "runtime-providers"
+    },
+    "version": {
+      "http_status": 200,
+      "schema_version": 1,
+      "service": "flowweft-engine",
+      "api_version": "v1",
+      "capabilities": ["health", "version"],
+      "domain_workflow": "not_implemented"
+    }
+  }
+}

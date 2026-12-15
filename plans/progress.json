@@ -24,10 +24,12 @@
     },
     {
       "id": "C03",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Web foundation implemented in W01-W05. Remaining domain/runtime acceptance and earlier prerequisite evidence still pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C03.json"
+      ],
+      "source_identity": "sha256:292d619fe6fcc2fa7ef39dbebca6c102d1f3ca66135112720778ca1333d3ea81",
+      "notes": "C03 local runtime smoke verified: pinned Python engine setup, provider readiness, loopback API, supervised lifecycle, startup cancellation, graceful shutdown, browser and clean-clone acceptance. Domain flow workflow remains not_implemented; core_ready remains false."
     },
     {
       "id": "C04",

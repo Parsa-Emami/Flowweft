@@ -1,8 +1,10 @@
 # FlowWeft: clone to run
 
-## Runnable today
+## Supported local profile
 
-Install Git and Node 24.19+ within Node 24 (npm bundled), then:
+C03's integrated engine target is Linux x86_64 with glibc 2.28 or newer (including a supported Linux distribution under WSL2). Install Git, Node.js 24.19.0 or newer within Node 24 with npm 11.17.0, CPython 3.15.3 and uv 0.13.13. macOS, native Windows and musl are not certified for the engine runtime yet.
+
+## One-command setup and start
 
 ```sh
 git clone https://github.com/Parsa-Emami/Flowweft.git
@@ -11,19 +13,40 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Setup installs the committed web lockfile with lifecycle scripts disabled, stops on errors and builds the workspace. No Python, Go, Rust, PHP, database, cloud account or domain is needed for the current web shell. It previews JSON structure locally and browses the roadmap; it does not implement the full domain product.
+Open http://127.0.0.1:4173. Setup performs:
 
-`npm run setup -- --check` shows preparation without changes. `--skip-install` builds using already installed dependencies. `npm run doctor` reports actual web/core state. `npm run release:check` deliberately exits 2 until full evidence is ready. Ctrl+C stops the current web process. Ports can be selected with `npm start -- --port 4301` when running multiple projects.
+1. Exact Node/npm/Python/uv/platform checks.
+2. `npm ci --ignore-scripts` against package-lock.json.
+3. `uv sync --frozen` against the committed Python graph into the project-local .venv.
+4. A real import/version/provider probe for FastAPI, Uvicorn, DuckDB and PyArrow.
+5. The production web build.
 
-## Full-product contract to implement
+No second hidden terminal is required after the documented prerequisites are installed. Setup is idempotent and safe to rerun. It does not install runtimes globally, change the system trust store or delete user files. A partial failure is explicit; fix the reported prerequisite and rerun `npm run setup`.
 
-The same clone/setup/start sequence must prepare and supervise the actual Python engine and required self-hosted open-source resources by C30. No second undocumented terminal, paid account, sibling clone or owned public domain. C03 implements local lifecycle/health and C31 supplies verified convenience artifacts plus a documented source-build alternative. Downloads may be needed to prepare resources; user payloads are not sent to a compulsory proprietary service. No global runtime install, system trust change or user data deletion occurs implicitly.
+## Supervised local services
 
-Local resources: embedded DuckDB and Parquet. Hardware target: 2 vCPU / 4096 MiB RAM / 20480 MiB free disk plus real dataset/provider/backup space. These are unmeasured targets until C28. Full engine support initially targets Linux x86_64; other hosts require their own actual C30/C33 evidence. Rootless workloads need Linux or a tested Linux/WSL2 host.
+- Web shell: 127.0.0.1:4173.
+- Python ASGI engine: 127.0.0.1:4174.
+- Same-origin API proxy: only `GET /api/v1/health` and `GET /api/v1/version`.
+- Web health: `/healthz`, `/readyz`.
+- Engine health: `/healthz`, `/readyz` on port 4174.
 
-`local-demo` uses synthetic fixtures and isolated development providers; `local-private` requires real identity/permission, provider durability, revocation and restore evidence before sensitive use. A development provider mode never becomes a production vault/gateway by relabeling it.
+`npm start` starts the engine first, waits for provider readiness, starts the web process, verifies the same-origin version route, and supervises both children. An occupied port, child crash or startup timeout fails closed and terminates any sibling process already started. Ctrl+C/SIGTERM gracefully stops both processes, with a bounded SIGKILL fallback.
 
-## Checks
+```sh
+npm start -- --web-port 4301 --engine-port 4302
+npm run doctor
+```
+
+`npm run doctor` reports the actual selected toolchain, project-local environment, web build and engine preparation. It always reports `coreReady: false` until later product acceptance.
+
+## Current product boundary
+
+C03 implements local process lifecycle, runtime metadata and provider readiness. The UI reports whether the engine is online but explicitly states that domain flow analysis is not implemented. There is no flow-batch ingestion, parser, statistical analysis, report generation, durable storage or authentication in C03. C04 owns typed flow-batch inputs/results; later tasks add domain workflows, storage, isolation and recovery.
+
+`npm run dev` is frontend-only and does not supervise the Python engine. `npm run package:web` remains a web-only artifact and does not bundle the engine. Do not deploy that static artifact as a full engine service.
+
+## Verification
 
 ```sh
 npm run check
@@ -33,4 +56,8 @@ npm run test:clone
 npm run doctor
 ```
 
-The current test:clone performs a real local Git clone of the staged/committed source, runs setup and verifies web readiness and disabled engine admission. C30 must extend it to the full tests/scenarios/clone-to-value.json workflow and real engine readiness. Current shell checks cannot certify domain functionality. See each C task for future engine commands and prerequisites. Optional hosting/package operations remain in WEB_RUNBOOK.md.
+The clone smoke test creates an actual Git clone of the staged/committed source, runs the same setup command, starts both services, calls the same-origin engine API and verifies clean shutdown. It does not certify domain analysis or production isolation.
+
+## Full-product endpoint
+
+C30 proves clone-to-value and restart/restore for the complete supported workflow. C40 proves published OSS v1. Hardware planning target remains 2 vCPU / 4096 MiB RAM / 20480 MiB free disk and is not measured until C28. See each task contract and [runtime requirements](../../ops/runtime-requirements.json).
