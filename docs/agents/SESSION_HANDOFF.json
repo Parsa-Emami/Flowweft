@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "cc59576207608d5f53cedb3395ed48b5c240aa23",
-  "scope": "C05 private local authoritative storage candidate; C04 verified on its exact historical CI tree.",
+  "base_commit": "aa64a6f6dd4057294337ca30c9d24f66012ee4a9",
+  "scope": "C05 remaining browser authorization acceptance candidate; real ENOSPC verified on previous exact checkout.",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -10,10 +10,10 @@
     "C04"
   ],
   "commands": [],
-  "validation_results": "C05 exact candidate tests pending; see docs/architecture/STORAGE_PROOF.md. C04 proof in docs/evidence/C04.json.",
+  "validation_results": "Previous head 3/3 CI passed, isolated tmpfs kernel ENOSPC PASS. New browser authorization tests pending CI.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C05",
-  "next_command": "uv run --frozen python -m pytest tests/test_storage.py",
-  "continuation": "Verify real process-kill recovery, idempotency, file integrity and capability negative tests. Physical disk exhaustion, authenticated browser write boundary and full restore are not claimed. Stacked C03 and C04 PRs remain open; do not merge C05 before prerequisites."
+  "next_command": "npm run check && npm run test:browser",
+  "continuation": "Review exact updated CI and record C05 evidence before merge, then reconcile C06–C11; C12 remains blocked by dependency acceptance."
 }

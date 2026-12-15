@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict
 
 from flowweft import __version__
 from flowweft.contracts import ContractError, MAX_DESCRIPTOR_BYTES, rejected, validate_descriptor
+from flowweft.http.storage_demo import router as storage_demo_router
 
 EXPECTED_PROVIDERS = {
     "fastapi": "0.166.0",
@@ -111,6 +112,7 @@ app.add_middleware(
     TrustedHostMiddleware,
     allowed_hosts=["127.0.0.1", "localhost"],
 )
+app.include_router(storage_demo_router)
 
 
 @app.get("/healthz")

@@ -45,7 +45,7 @@
       "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": "Original exact PR CI passed (45 Python including 16 storage tests, three browser tests, clean clone). New real isolated tmpfs ENOSPC probe committed; CI and acceptance pending. Browser mutation is not exposed; local owner only."
+      "notes": "Actual isolated tmpfs ENOSPC and previous 3/3 CI passed. Added opt-in authenticated synthetic browser commit with owner-minted durable one-use grant, fixed scope, expiry/revocation and regression tests; exact updated CI pending."
     },
     {
       "id": "C06",
