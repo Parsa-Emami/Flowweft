@@ -8,6 +8,8 @@ import sys
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+# uv uses package=false; script invocation must match python -m pytest's import root.
+sys.path.insert(0, str(ROOT))
 REQUIRED = {
     "tests/test_engine_runtime.py",
     "tests/test_domain_contracts.py",
