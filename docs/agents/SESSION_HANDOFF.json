@@ -1,30 +1,30 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "8ce1d04aa06238af8bb339d638316f7c91963d05",
-  "scope": "C04 verified on exact PR tree; C05 dependency ready on stacked branch, main remains unchanged.",
+  "base_commit": "3a995ec1449050d79dbb1f6f98cf32f81e28df19",
+  "scope": "Verified C05 synthetic browser-to-storage only; historical runtime evidence binds its tested tree.",
   "core_tasks_verified": [
     "C01",
     "C02",
     "C03",
-    "C04"
+    "C04",
+    "C05"
   ],
   "commands": [
     "npm run setup",
     "npm run check",
+    "uv run --frozen python scripts/probe_storage_enospc.py <isolated-tmpfs>",
     "npm run test:browser",
     "npm run test:clone",
     "npm run package:web",
     "python3 scripts/source_identity.py",
-    "repository contracts",
     "plan consistency",
-    "resource-lock runtime/provider probes"
+    "repository contracts"
   ],
-  "validation_results": "docs/evidence/C04.json",
+  "validation_results": "C05 prior implementation head: 3/3 exact workflows, 56 Python and 4 browser tests, isolated kernel ENOSPC and clean clone passed.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C05",
-  "next_command": "npm run check",
-  "continuation": "Implement local authoritative storage with crash/replay/identity boundaries; no HTTP storage mutation without an authenticated authority.",
-  "final_source_identity": "sha256:5373460099e77d6e9c4781de488506b32aaaa6ff1c772ee7c5a2720948d14b1c"
+  "next_task": "C06",
+  "next_command": "npm run validate:plan",
+  "continuation": "Retry exact combined CI for this evidence commit; after C05 merges retarget and reconcile C06 from updated main without force-push. Do not promote C06 or start C12 yet."
 }

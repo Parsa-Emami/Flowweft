@@ -42,10 +42,12 @@
     },
     {
       "id": "C05",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C05.json"
+      ],
+      "source_identity": "sha256:a605840deff35c6e4c44a73a33c4c18dc29269bdf089fbe84d64181e44de5753",
+      "notes": "Exact local synthetic owner workflow verified: 56 Python tests, four browser tests, durable one-use grant, restart/replay, kernel ENOSPC and clean clone. No user uploads, hosted auth or core readiness claimed."
     },
     {
       "id": "C06",

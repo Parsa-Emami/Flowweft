@@ -401,7 +401,7 @@
       "id": "C05",
       "stage": "foundation",
       "title": "feat(storage): prove recoverable local authoritative writes",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C04"
       ],
