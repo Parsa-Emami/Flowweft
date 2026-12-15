@@ -1,21 +1,30 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "39e96273dc06a6044e2d38fa4ec29348d1143277",
-  "scope": "C07 synchronized with C05/C06 evidence and owner-authorized storage",
+  "base_commit": "f804c5b3f41cb5f358744ee3d6fecbee48791cf7",
+  "scope": "C07 CSV/Zeek schema-only mapping acceptance",
   "core_tasks_verified": [
     "C01",
     "C02",
     "C03",
     "C04",
     "C05",
-    "C06"
+    "C06",
+    "C07"
   ],
-  "commands": [],
-  "validation_results": "Historical C07 CI passed; new integrated exact-tree CI pending.",
+  "commands": [
+    "npm run validate:plan",
+    "repository contracts",
+    "npm run test:runtime",
+    "npm run test:browser",
+    "npm run test:clone",
+    "npm run check",
+    "npm run package:web"
+  ],
+  "validation_results": "Four workflows; 84 Python and five browser tests passed, including 22 mandatory schema mapping cases.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C07",
-  "next_command": "Review integrated exact CI and evidence before merge",
-  "continuation": "No C07 acceptance inferred from historical CI."
+  "next_task": "C08",
+  "next_command": "npm run validate:plan",
+  "continuation": "Merge C07 only on fresh green checks, then reconcile C08 on main without force-push; do not treat mapping preview as ingestion."
 }
