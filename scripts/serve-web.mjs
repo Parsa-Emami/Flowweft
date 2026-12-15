@@ -6,6 +6,8 @@ import { validateRuntimeConfig } from '../apps/web/src/lib/runtime-config.mjs';
 
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
+const contractRoute = '/api/v1/contracts/validate';
+const maxContractBytes = 65536;
 const engineRoutes = new Set(['/api/v1/health', '/api/v1/version']);
 
 export function validateEngineBaseUrl(value) {
@@ -21,13 +23,13 @@ export function validateEngineBaseUrl(value) {
   return url;
 }
 
-function proxyEngine(req, res, target, path, send) {
+function proxyEngine(req, res, target, path, send, body = null) {
   const upstream = http.request({
     hostname: target.hostname,
     port: Number(target.port),
     path,
-    method: 'GET',
-    headers: { host: target.host, accept: 'application/json' },
+    method: body === null ? 'GET' : 'POST',
+    headers: { host: target.host, accept: 'application/json', ...(body === null ? {} : { 'content-type': 'application/json', 'content-length': body.length }) },
     timeout: 2500,
   }, response => {
     const headers = {
@@ -49,7 +51,8 @@ function proxyEngine(req, res, target, path, send) {
     if (!res.headersSent) send(503, '{"error":"engine_unavailable"}');
     else res.destroy();
   });
-  upstream.end();
+  res.once('close', () => { if (!res.writableEnded) upstream.destroy(); });
+  upstream.end(body ?? undefined);
 }
 
 export function createWebServer({ root, config, projectId, engineBaseUrl = null }) {
@@ -71,7 +74,7 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
     };
     const localAuthority = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::([0-9]{1,5}))?$/i.exec(req.headers.host ?? '');
     if (!localAuthority || (localAuthority[1] && (Number(localAuthority[1]) < 1 || Number(localAuthority[1]) > 65535))) { send(403, '{"error":"invalid_host"}'); return; }
-    if (!['GET', 'HEAD'].includes(req.method ?? '')) { res.setHeader('Allow', 'GET, HEAD'); send(405, '{"error":"method_not_allowed"}'); return; }
+    if (!['GET', 'HEAD'].includes(req.method ?? '') && !(req.method === 'POST' && (req.url ?? '').split('?')[0] === contractRoute)) { res.setHeader('Allow', 'GET, HEAD'); send(405, '{"error":"method_not_allowed"}'); return; }
     let path;
     try {
       path = decodeURIComponent((req.url ?? '/').split('?')[0]);
@@ -81,6 +84,51 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
     if (path === '/readyz') {
       try { await stat(resolve(publicRoot, 'index.html')); send(200, '{"status":"ready","scope":"web-workspace"}'); }
       catch { send(503, '{"status":"not_ready","scope":"web-workspace"}'); }
+      return;
+    }
+    if (path === contractRoute) {
+      const reject = (status, error_code) => send(status, JSON.stringify({
+        schema_version: 1, kind: 'validation-error', status: 'rejected', error_code,
+        scope: 'contract-only', committed: false,
+      }));
+      if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); reject(405, 'INVALID_CONTRACT'); return; }
+      if ((req.url ?? '').includes('?')) { reject(400, 'INVALID_CONTRACT'); return; }
+      const origin = req.headers.origin;
+      if (origin !== undefined && origin !== 'http://' + req.headers.host) { reject(403, 'INVALID_ORIGIN'); return; }
+      if ((req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase() !== 'application/json') {
+        reject(415, 'INVALID_MEDIA_TYPE'); return;
+      }
+      if (!engineTarget) { reject(503, 'ENGINE_UNAVAILABLE'); return; }
+      const declared = req.headers['content-length'];
+      if (declared !== undefined && (!/^\d+$/.test(declared) || Number(declared) > maxContractBytes)) {
+        res.setHeader('Connection', 'close'); reject(413, 'SIZE_LIMIT_EXCEEDED'); return;
+      }
+      let size = 0;
+      const chunks = [];
+      let ended = false;
+      const timer = setTimeout(() => {
+        if (!ended) {
+          ended = true; res.setHeader('Connection', 'close');
+          reject(408, 'TIME_LIMIT_EXCEEDED'); req.resume();
+        }
+      }, 2000);
+      req.on('data', chunk => {
+        if (ended) return;
+        size += chunk.length;
+        if (size > maxContractBytes) {
+          ended = true; clearTimeout(timer); res.setHeader('Connection', 'close');
+          reject(413, 'SIZE_LIMIT_EXCEEDED'); return;
+        }
+        chunks.push(chunk);
+      });
+      req.once('end', () => {
+        clearTimeout(timer);
+        if (ended || res.destroyed) return;
+        ended = true;
+        proxyEngine(req, res, engineTarget, path, (_, __) => reject(503, 'ENGINE_UNAVAILABLE'), Buffer.concat(chunks));
+      });
+      req.once('close', () => clearTimeout(timer));
+      req.once('error', () => clearTimeout(timer));
       return;
     }
     if (path === '/api' || path.startsWith('/api/')) {

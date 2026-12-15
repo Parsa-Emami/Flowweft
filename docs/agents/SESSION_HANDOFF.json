@@ -1,29 +1,30 @@
 {
   "project": "FlowWeft",
-  "date": "2026-12-09",
-  "base_commit": "050d74daaad4f2cfc7e115dca28e219d25938eec",
-  "scope": "C01, C02 and C03 are evidence-verified. C03 verifies the reproducible local Python runtime, provider readiness, loopback API, supervised lifecycle, cancellation, graceful shutdown, browser workflow and clean-clone setup. It does not implement flow parsing, ingestion, persistence or analysis.",
+  "date": "2026-12-15",
+  "base_commit": "8ce1d04aa06238af8bb339d638316f7c91963d05",
+  "scope": "C04 verified on exact PR tree; C05 dependency ready on stacked branch, main remains unchanged.",
   "core_tasks_verified": [
     "C01",
     "C02",
-    "C03"
+    "C03",
+    "C04"
   ],
   "commands": [
     "npm run setup",
     "npm run check",
-    "npx --no-install playwright install --with-deps chromium",
     "npm run test:browser",
     "npm run test:clone",
     "npm run package:web",
-    "npm run doctor",
     "python3 scripts/source_identity.py",
-    "npm run plan -- next"
+    "repository contracts",
+    "plan consistency",
+    "resource-lock runtime/provider probes"
   ],
-  "validation_results": "docs/evidence/C03.json",
-  "final_source_identity": "sha256:292d619fe6fcc2fa7ef39dbebca6c102d1f3ca66135112720778ca1333d3ea81",
+  "validation_results": "docs/evidence/C04.json",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C04",
-  "next_command": "npm run plan -- next",
-  "continuation": "C03 is verified for local runtime only. Proceed with C04 typed, versioned flow-batch input/result contracts, stable error codes, bounded validation and browser/engine integration. Do not claim ingestion, persistence, analysis or product readiness."
+  "next_task": "C05",
+  "next_command": "npm run check",
+  "continuation": "Implement local authoritative storage with crash/replay/identity boundaries; no HTTP storage mutation without an authenticated authority.",
+  "final_source_identity": "sha256:5373460099e77d6e9c4781de488506b32aaaa6ff1c772ee7c5a2720948d14b1c"
 }

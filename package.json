@@ -21,14 +21,15 @@
     "package:web": "node scripts/package-web.mjs",
     "validate:plan": "node scripts/roadmap.mjs validate",
     "verify:engine-lock": "node scripts/verify-engine-lock.mjs",
-    "check": "npm run verify:resources && npm run verify:engine-lock && npm run validate:plan && npm run build && npm test && npm run test:engine && npm run doctor",
+    "check": "npm run verify:resources && npm run verify:engine-lock && npm run validate:plan && npm run build && npm test && npm run test:contracts && npm run test:engine && npm run doctor",
     "setup": "node scripts/oss-bootstrap.mjs setup",
     "doctor": "node scripts/oss-bootstrap.mjs doctor",
     "plan": "node scripts/roadmap.mjs",
     "release:check": "node scripts/roadmap.mjs release-check",
     "test:clone": "node scripts/clone-smoke.mjs",
     "verify:resources": "node scripts/verify-resources.mjs",
-    "verify:resources:full": "node scripts/verify-resources.mjs --download --probe"
+    "verify:resources:full": "node scripts/verify-resources.mjs --download --probe",
+    "test:contracts": "node --test tests/contracts/*.test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",
