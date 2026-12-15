@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "valid": {
+    "event_time": "1760000000.125999",
+    "src_ip": "2001:0DB8:0000:0000:0000:0000:0000:0001",
+    "src_port": "51514",
+    "dst_ip": "198.51.100.20",
+    "dst_port": "443",
+    "transport": "TCP",
+    "duration": "0.125999",
+    "orig_bytes": "512",
+    "resp_bytes": "2048",
+    "orig_packets": "6",
+    "resp_packets": "8",
+    "service": "ssl"
+  },
+  "expected": {
+    "event_time_utc": "2025-10-09T08:53:20.125Z",
+    "src_ip": "2001:db8::1",
+    "dst_ip": "198.51.100.20",
+    "src_port": 51514,
+    "dst_port": 443,
+    "transport": "tcp",
+    "duration_ms": 125,
+    "orig_bytes": 512,
+    "resp_bytes": 2048,
+    "orig_packets": 6,
+    "resp_packets": 8,
+    "service": "ssl"
+  },
+  "negative": [
+    [
+      "event_time",
+      "2025-10-09T08:53:20",
+      "INVALID_TIMESTAMP",
+      true
+    ],
+    [
+      "event_time",
+      "2025-10-09T08:53:20+01:00",
+      "INVALID_TIMESTAMP",
+      false
+    ],
+    [
+      "event_time",
+      "NaN",
+      "INVALID_TIMESTAMP",
+      false
+    ],
+    [
+      "event_time",
+      "99999999999999999999",
+      "INVALID_TIMESTAMP",
+      false
+    ],
+    [
+      "src_ip",
+      "999.0.0.1",
+      "INVALID_IP",
+      false
+    ],
+    [
+      "dst_ip",
+      "fe80::1%eth0",
+      "INVALID_IP",
+      false
+    ],
+    [
+      "dst_port",
+      "65536",
+      "INVALID_PORT",
+      false
+    ],
+    [
+      "src_port",
+      "-1",
+      "INVALID_PORT",
+      false
+    ],
+    [
+      "transport",
+      "http",
+      "INVALID_TRANSPORT",
+      false
+    ],
+    [
+      "duration",
+      "-0.0001",
+      "INVALID_DURATION",
+      false
+    ],
+    [
+      "duration",
+      "Infinity",
+      "INVALID_DURATION",
+      false
+    ],
+    [
+      "orig_bytes",
+      "9007199254740992",
+      "INVALID_COUNTER",
+      false
+    ],
+    [
+      "resp_packets",
+      "1.5",
+      "INVALID_COUNTER",
+      false
+    ]
+  ]
+}
