@@ -4,6 +4,7 @@ import project from './generated/project.json';
 import { validateRuntimeConfig } from './lib/runtime-config.mjs';
 import { inspectJson } from './lib/preview.mjs';
 import { ContractValidation } from './ContractValidation';
+import { StorageDemo } from './StorageDemo';
 import { SchemaMapping } from './SchemaMapping';
 import { BatchUpload } from './BatchUpload';
 import './styles.css';
@@ -91,6 +92,7 @@ function App({ config }: { config: Runtime }) {
           {preview && <div className="preview" role="status"><h3>{preview.name}</h3><p>{preview.bytes} bytes · {preview.fields.length} top-level fields</p><ul>{preview.fields.slice(0, 30).map(field => <li key={field}><code>{field}</code></li>)}</ul><p className="muted">JSON structure checked. Domain validation and analysis are not implemented.</p><button onClick={() => { generation.current++; setPreview(null); }}>Clear preview</button></div>}
         </section><section className="panel"><div className="eyebrow">Product contract</div><h2>{project.documentType.replaceAll('-', ' ')}</h2><p>Future domain features will enforce these product guarantees.</p><ul className="invariants">{project.invariants.map(invariant => <li key={invariant}>{invariant}</li>)}</ul><a className="text-link" href="#roadmap">Explore the implementation plan <span aria-hidden="true">→</span></a></section></div>
         <ContractValidation available={engine.state === 'online'}/>
+        <StorageDemo available={engine.state === 'online'}/>
         <SchemaMapping available={engine.state === 'online'}/>
         <BatchUpload available={engine.state === 'online'}/>
         <section className="panel"><div className="eyebrow">Web foundation</div><h2>Release preparation</h2><div className="milestones">{project.webTasks.map(task => <article key={task.id}><span className="task-id">{task.id}</span><h3>{task.title}</h3><span className={'state ' + task.status}>{task.status.replaceAll('_', ' ')}</span></article>)}</div></section>
