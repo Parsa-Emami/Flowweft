@@ -45,7 +45,7 @@
       "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": "Implemented bounded private manifest/blob storage, one-use local capability, atomic fsync publication, replay and recovery tests. Exact-commit CI, physical disk exhaustion and authenticated browser write integration pending."
+      "notes": "Original exact PR CI passed (45 Python including 16 storage tests, three browser tests, clean clone). New real isolated tmpfs ENOSPC probe committed; CI and acceptance pending. Browser mutation is not exposed; local owner only."
     },
     {
       "id": "C06",
