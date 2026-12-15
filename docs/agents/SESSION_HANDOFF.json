@@ -1,18 +1,30 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "9752fa173ae38d527d75f46f7969b4f3538bbff3",
-  "scope": "C04 candidate on C03 branch: closed typed v1 input/result contracts, actual bounded engine validation, browser/API integration, synthetic positive/negative fixtures and tests.",
+  "base_commit": "8ce1d04aa06238af8bb339d638316f7c91963d05",
+  "scope": "C04 verified on exact PR tree; C05 dependency ready on stacked branch, main remains unchanged.",
   "core_tasks_verified": [
     "C01",
     "C02",
-    "C03"
+    "C03",
+    "C04"
   ],
-  "commands": [],
-  "validation_results": "Pending exact-commit CI; C04 remains in_progress. No test result or source identity claimed.",
+  "commands": [
+    "npm run setup",
+    "npm run check",
+    "npm run test:browser",
+    "npm run test:clone",
+    "npm run package:web",
+    "python3 scripts/source_identity.py",
+    "repository contracts",
+    "plan consistency",
+    "resource-lock runtime/provider probes"
+  ],
+  "validation_results": "docs/evidence/C04.json",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C04",
+  "next_task": "C05",
   "next_command": "npm run check",
-  "continuation": "Run locked setup, plan validation, contract and engine tests, browser and clean-clone regressions. Record source-bound C04 evidence only after all acceptance criteria pass. C03 PR #17 must merge before C04 can merge to main."
+  "continuation": "Implement local authoritative storage with crash/replay/identity boundaries; no HTTP storage mutation without an authenticated authority.",
+  "final_source_identity": "sha256:5373460099e77d6e9c4781de488506b32aaaa6ff1c772ee7c5a2720948d14b1c"
 }

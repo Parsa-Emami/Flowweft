@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-15",
+  "commit_id": "C04",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Versioned flow-batch input/result and stateless contract validation only. No ingestion, authorization or persistent data acceptance.",
+  "implementation_commit": "8ce1d04aa06238af8bb339d638316f7c91963d05",
+  "tested_merge_commit": "4e15482d0c256d935a5dd028bdad7c918472df98",
+  "source_tree": "69440c5bc6af1ea439ac82cfd5d8f94e4565dd03",
+  "source_identity": "sha256:5373460099e77d6e9c4781de488506b32aaaa6ff1c772ee7c5a2720948d14b1c",
+  "source_identity_method": "Exact PR merge checkout reported by web CI; clone smoke reported the same staged tree as the candidate. Historical evidence is not a claim of testing subsequent commits.",
+  "ci_environment": {
+    "platform": "Linux x86_64",
+    "runner_label": "ubuntu-26.04",
+    "hardware": "Not independently measured; C28 owns hardware acceptance."
+  },
+  "versions": {
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "pytest": "9.2.0",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1"
+  },
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C04/README.md",
+        "bytes": 370,
+        "sha256": "5aceb4a0e5113dd6fdc05bd61b0a59c790fa099199c508762225734633784011"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C04/positive.json",
+        "bytes": 810,
+        "sha256": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C04/negative.json",
+        "bytes": 2167,
+        "sha256": "b1e19e09e8b5c35a011ed39b712d01a1b313ea0026f1a6b9069a90f8cd865964"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/flows.csv",
+        "bytes": 383,
+        "sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/expected-output.json",
+        "bytes": 6053,
+        "sha256": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run setup",
+      "exit_code": 0,
+      "workflow_run_id": 49476894540,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49476894540"
+    },
+    {
+      "command": "npm run check",
+      "exit_code": 0,
+      "workflow_run_id": 49476894540,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49476894540"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49476894540,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49476894540"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49476894540,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49476894540"
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "workflow_run_id": 49476894540,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49476894540"
+    },
+    {
+      "command": "python3 scripts/source_identity.py",
+      "exit_code": 0,
+      "workflow_run_id": 49476894540,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49476894540"
+    },
+    {
+      "command": "repository contracts",
+      "exit_code": 0,
+      "workflow_run_id": 49476894531,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49476894531"
+    },
+    {
+      "command": "plan consistency",
+      "exit_code": 0,
+      "workflow_run_id": 49476894446,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49476894446"
+    },
+    {
+      "command": "resource-lock runtime/provider probes",
+      "exit_code": 0,
+      "workflow_run_id": 49476894532,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49476894532"
+    }
+  ],
+  "results": {
+    "node": "41 passed, 0 failed",
+    "contract_node": "3 passed, 0 failed; covers positive and negative fixtures and fresh-process determinism",
+    "python": "29 passed",
+    "browser": "3 passed",
+    "clean_clone": "passed",
+    "provider_interoperability": "DuckDB/PyArrow roundtrip PASS",
+    "source_identity": "sha256:5373460099e77d6e9c4781de488506b32aaaa6ff1c772ee7c5a2720948d14b1c",
+    "core_ready": false
+  },
+  "limitations": [
+    "The declared source bytes/digest are not authenticated by C04 validation.",
+    "C04 is stateless; durable recovery and private identity are separate tasks.",
+    "No publication or merge to main."
+  ],
+  "next_task": "C05"
+}

@@ -1,6 +1,6 @@
 {
   "project": "FlowWeft",
-  "reviewed_commit": "050d74daaad4f2cfc7e115dca28e219d25938eec",
+  "reviewed_commit": "8ce1d04aa06238af8bb339d638316f7c91963d05",
   "readiness": "ENGINE_RUNTIME_SMOKE",
   "core_ready": false,
   "implemented": [
@@ -11,10 +11,10 @@
     "C01 SHA-256 fixture/path validator and regression coverage",
     "C02 pinned Node/Python/uv runtime and provider resource locks with verified official artifacts",
     "C03 one-command local engine setup, committed uv.lock, FastAPI/Uvicorn loopback runtime, DuckDB/PyArrow provider readiness, supervised startup/shutdown, browser and clean-clone smoke",
-    "C04 candidate: typed versioned flow-batch descriptor/result contracts, stateless validation endpoint and explicit browser validation; acceptance pending"
+    "C04 evidence-verified typed versioned input/result contracts and stateless local browser validation"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C04",
+  "next_task": "C05",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }

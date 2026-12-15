@@ -33,10 +33,12 @@
     },
     {
       "id": "C04",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Typed flow-batch v1 schemas, engine validation, stateless local API, browser integration and compatibility fixtures committed as a candidate. Full C04 acceptance and source-bound CI evidence pending; no ingestion or storage claims."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C04.json"
+      ],
+      "source_identity": "sha256:5373460099e77d6e9c4781de488506b32aaaa6ff1c772ee7c5a2720948d14b1c",
+      "notes": "Exact candidate tree verified by four successful PR workflows; 41 Node, 3 contract Node, 29 Python, 3 browser tests, clean clone and provider probes passed. Contract-only; no ingestion or persistence."
     },
     {
       "id": "C05",
