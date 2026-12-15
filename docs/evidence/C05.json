@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-15",
+  "commit_id": "C05",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Private, single-writer Linux synthetic owner workflow only; not general browser ingestion or hosted authentication.",
+  "implementation_commit": "3a995ec1449050d79dbb1f6f98cf32f81e28df19",
+  "tested_merge_commit": "5e6be2c6bd14c64e68f59851ef394824d905560b",
+  "source_tree": "cbfddddc13f0402478f54bc9c2b4193f52566bbb",
+  "source_identity": "sha256:a605840deff35c6e4c44a73a33c4c18dc29269bdf089fbe84d64181e44de5753",
+  "environment": {
+    "platform": "Linux x86_64, ubuntu-26.04",
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "pytest": "9.2.0",
+    "physical_device_power_loss_tested": false
+  },
+  "fixtures": {
+    "license": "CC0-1.0",
+    "sha256": {
+      "tests/fixtures/flowweft/C05/README.md": "658accffc7cde5a9649d704d81aeda91024c9cb965a4ffa1244e77a80a7a828a",
+      "tests/fixtures/flowweft/C05/storage-cases.json": "4ab5899e89b21c0438b4da654cb476a6643948c1df88f9f222be491b9793fce9",
+      "tests/fixtures/flowweft/C04/positive.json": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92",
+      "tests/fixtures/flowweft/C01/flows.csv": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5",
+      "tests/fixtures/flowweft/C01/expected-output.json": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c"
+    }
+  },
+  "commands": [
+    {
+      "command": "npm run setup",
+      "exit_code": 0,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49493701799"
+    },
+    {
+      "command": "npm run check",
+      "exit_code": 0,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49493701799"
+    },
+    {
+      "command": "uv run --frozen python scripts/probe_storage_enospc.py <isolated-tmpfs>",
+      "exit_code": 0,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49493701799"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49493701799"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49493701799"
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49493701799"
+    },
+    {
+      "command": "python3 scripts/source_identity.py",
+      "exit_code": 0,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49493701799"
+    },
+    {
+      "command": "plan consistency",
+      "exit_code": 0,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49493701849"
+    },
+    {
+      "command": "repository contracts",
+      "exit_code": 0,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49493701880"
+    }
+  ],
+  "results": {
+    "node_tests": 41,
+    "node_contract_tests": 3,
+    "python_tests": 56,
+    "browser_tests": 4,
+    "clean_clone": "passed",
+    "browser_owner_commit": "Real manifest revision 1; original grant removed and rejected on reuse, fresh grant returned replay revision 1, no duplicate write.",
+    "permissions": "Default disabled; malformed or missing permission data and wrong scope, origin or configured root rejected; expiry, revocation and bounded contention covered.",
+    "enospc": {
+      "capacity_bytes": 2097152,
+      "filled_bytes": 2084864,
+      "kernel_errno": "ENOSPC",
+      "failed_commit": "STORAGE_FULL",
+      "prior_revision": 1,
+      "recovered_revision": 1,
+      "retry_revision": 2,
+      "replay_revision": 2
+    },
+    "core_ready": false
+  },
+  "limitations": [
+    "No arbitrary uploads, hosted or multi-user account system, real-device power-loss, production recovery, or general flow ingestion exercised."
+  ],
+  "next_task": "C06"
+}
