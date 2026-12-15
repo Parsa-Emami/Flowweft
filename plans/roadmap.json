@@ -587,7 +587,7 @@
       "id": "C07",
       "stage": "domain",
       "title": "feat(import): define csv and zeek schema mapping",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C06"
       ],

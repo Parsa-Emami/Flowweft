@@ -1,0 +1,56 @@
+[
+  {
+    "id": "version",
+    "patch": {
+      "schema_version": 2
+    },
+    "code": "UNSUPPORTED_SCHEMA_VERSION"
+  },
+  {
+    "id": "packet",
+    "patch": {
+      "record_kind": "packet"
+    },
+    "code": "PACKET_FLOW_MISMATCH"
+  },
+  {
+    "id": "format",
+    "patch": {
+      "source_format": "pcap"
+    },
+    "code": "UNSUPPORTED_SOURCE_FORMAT"
+  },
+  {
+    "id": "missing-unit",
+    "patch": {
+      "duration_unit": "unknown"
+    },
+    "code": "FLOW_SCHEMA_MAPPING_REQUIRED"
+  },
+  {
+    "id": "missing-field",
+    "remove": "dst_port",
+    "code": "FLOW_SCHEMA_MAPPING_REQUIRED"
+  },
+  {
+    "id": "unknown-column",
+    "mapping_patch": {
+      "src_ip": "unknown"
+    },
+    "code": "FLOW_SCHEMA_MAPPING_REQUIRED"
+  },
+  {
+    "id": "duplicate-column",
+    "mapping_patch": {
+      "dst_port": "id.orig_p"
+    },
+    "code": "FLOW_SCHEMA_MAPPING_REQUIRED"
+  },
+  {
+    "id": "inferred-field",
+    "mapping_patch": {
+      "attack": "service"
+    },
+    "code": "FLOW_SCHEMA_MAPPING_REQUIRED"
+  }
+]
