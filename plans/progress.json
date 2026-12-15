@@ -63,10 +63,10 @@
     },
     {
       "id": "C08",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent private bounded upload candidate with anonymous temporary file and stateless verified transfer receipt; no durable batch publication. C05-C07 acceptance and exact C08 CI pending."
     },
     {
       "id": "C09",

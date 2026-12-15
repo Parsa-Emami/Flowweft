@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "8612dc5cf06a50b9a8bda5997a19b5370798d69d",
-  "scope": "C07 independent schema-only mapping candidate; C06 import path failure fixed separately.",
+  "base_commit": "2049ce8b4147a108f8f06fd069f5b919ba079b65",
+  "scope": "C08 independent bounded streaming receipt candidate; C05-C07 acceptance pending.",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -10,10 +10,10 @@
     "C04"
   ],
   "commands": [],
-  "validation_results": "C05 CI passed but acceptance evidence pending; C06 fixed CI and C07 candidate CI pending.",
+  "validation_results": "Exact C08 CI pending; no claim of completed durable ingestion.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C05",
   "next_command": "npm run test:runtime",
-  "continuation": "Resolve C05 acceptance, verify C06 exact commit, then C07 engine/browser tests and source-bound evidence. No ingestion or storage mutation exposed; do not merge stacked PRs out of order."
+  "continuation": "Close prerequisite acceptance and C08 engine/browser/source checks before verified. C08 retains no uploaded data; C09 normalization and future publication remain separate. No merge out of dependency order."
 }

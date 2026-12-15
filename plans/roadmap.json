@@ -679,7 +679,7 @@
       "id": "C08",
       "stage": "domain",
       "title": "feat(upload): stream bounded private batch uploads",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C07"
       ],
