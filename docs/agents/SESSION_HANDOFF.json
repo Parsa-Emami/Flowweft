@@ -2,7 +2,7 @@
   "project": "FlowWeft",
   "date": "2026-12-15",
   "base_commit": "f0796b244759634f486cad43960a156196acf481",
-  "scope": "C11 independent quarantine and coverage candidate; C05-C10 formal acceptance pending.",
+  "scope": "C03 and C04 merged to main; historical CI review of C05-C11 and C05 actual isolated disk-full probe committed separately; C12 held by owner-requested dependency gate.",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -10,10 +10,10 @@
     "C04"
   ],
   "commands": [],
-  "validation_results": "C10 four workflows passed; exact C11 CI pending. Coverage is per supplied source, not network capture completeness.",
+  "validation_results": "Historical C05-C11 CI 28/28 success, C11 142 Python and 8 browser tests. C05 new ENOSPC probe pending. Formal acceptance is not inferred from CI.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C05",
-  "next_command": "npm run test:runtime",
-  "continuation": "Close prerequisite acceptance and exact C11 engine/browser/source checks. C12 owns durable Parquet partitions. No merge out of dependency order."
+  "next_command": "Review C05 web-foundation run 49482654179, then capture exact C05 evidence and reconcile stacked branches.",
+  "continuation": "Finish C05 acceptance, merge in dependency order, preserve exact phase evidence, rerun after changed base, only then start C12. See ACCEPTANCE_REVIEW_20261215.json."
 }
