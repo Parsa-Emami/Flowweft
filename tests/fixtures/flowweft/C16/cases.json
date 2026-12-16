@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "window": {
+    "baseline_start": "2025-10-09T08:53:20.000Z",
+    "baseline_end": "2025-10-09T08:53:30.000Z",
+    "evaluation_end": "2025-10-09T08:53:40.000Z"
+  },
+  "history": [
+    90,
+    95,
+    100,
+    105,
+    110
+  ],
+  "evaluation": [
+    115,
+    116,
+    1000
+  ],
+  "future": [
+    1000000
+  ],
+  "expected": {
+    "median": 100,
+    "mad": 5,
+    "threshold": 115,
+    "findings": [
+      116,
+      1000
+    ],
+    "scores": [
+      {
+        "numerator": "16",
+        "denominator": "5"
+      },
+      {
+        "numerator": "180",
+        "denominator": "1"
+      }
+    ]
+  },
+  "negative": [
+    "BASELINE_INVALID_WINDOW",
+    "BASELINE_INSUFFICIENT_HISTORY",
+    "BASELINE_NO_EVALUATION",
+    "DETECTOR_VERSION_UNSUPPORTED",
+    "QUERY_NO_PARTITIONS",
+    "QUERY_LEGACY_PARTITIONS",
+    "PARTITION_PROVIDER_UNAVAILABLE",
+    "STORAGE_CORRUPT",
+    "ACCESS_DENIED",
+    "BASELINE_OUTPUT_LIMIT"
+  ]
+}

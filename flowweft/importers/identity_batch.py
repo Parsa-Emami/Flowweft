@@ -64,7 +64,7 @@ def build_batch(source: bytes, descriptor: object, budget: Budget | None = None)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary", "job-start", "job-resume", "query", "features"))
+    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary", "job-start", "job-resume", "query", "features", "baseline"))
     parser.add_argument("--store", type=Path, required=True, help="Existing private 0700 store")
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--input-root", type=Path)
@@ -78,12 +78,24 @@ def main() -> int:
     parser.add_argument("--timeout-ms", type=int, default=10000)
     parser.add_argument("--feature-schema")
     parser.add_argument("--feature-version", type=int, default=1)
+    parser.add_argument("--baseline-start")
+    parser.add_argument("--baseline-end")
+    parser.add_argument("--evaluation-end")
+    parser.add_argument("--detector-version", type=int, default=1)
     args = parser.parse_args()
     try:
         authority = LocalAuthority()
         from flowweft.storage.parquet import ParquetStore
         store = ParquetStore(args.store, args.workspace, authority)
-        if args.action == "features":
+        if args.action == "baseline":
+            if None in (args.baseline_start, args.baseline_end, args.evaluation_end):
+                raise UploadError("MISSING_INPUT")
+            from flowweft.detectors.baseline import detect, SCOPE
+            receipt = detect(store, authority.issue(args.workspace, SCOPE, "baseline"),
+                             baseline_start=args.baseline_start, baseline_end=args.baseline_end,
+                             evaluation_end=args.evaluation_end, detector_version=args.detector_version,
+                             timeout_ms=args.timeout_ms)
+        elif args.action == "features":
             from flowweft.features.extract import extract_features, SCHEMA_ID, SCHEMA_SCOPE
             receipt = extract_features(store, authority.issue(args.workspace, SCHEMA_SCOPE, "features"),
                                        schema_id=SCHEMA_ID if args.feature_schema is None else args.feature_schema,
@@ -129,7 +141,7 @@ def main() -> int:
         return 0
     except KeyboardInterrupt:
         print(json.dumps({"schema_version": 1, "status": "rejected",
-                          "error_code": "QUERY_CANCELLED" if args.action in ("query", "features") else "CANCELLED"}))
+                          "error_code": "QUERY_CANCELLED" if args.action in ("query", "features", "baseline") else "CANCELLED"}))
         return 1
     except (ContractError, IdentityError, RowError, UploadError, SchemaError, StorageError) as error:
         print(json.dumps({"schema_version": 1, "status": "rejected", "error_code": error.code}))

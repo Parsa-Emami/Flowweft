@@ -202,7 +202,7 @@
       "id": "C16",
       "title": "feat(baseline): compute explainable statistical anomalies",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Every anomaly includes threshold, baseline window and observed measurement."
       ],

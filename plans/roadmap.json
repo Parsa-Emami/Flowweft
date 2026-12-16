@@ -1415,7 +1415,7 @@
       "id": "C16",
       "stage": "domain",
       "title": "feat(baseline): compute explainable statistical anomalies",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C15"
       ],

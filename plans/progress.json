@@ -139,10 +139,10 @@
     },
     {
       "id": "C16",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent candidate: transport-specific exact median/MAD baseline, strict historical/evaluation windows, threshold/score/explanation, inference provenance and local owner CLI. C15 correction CI and C16 acceptance pending."
     },
     {
       "id": "C17",

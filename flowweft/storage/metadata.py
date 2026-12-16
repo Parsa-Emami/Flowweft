@@ -116,7 +116,7 @@ class LocalAuthority:
     def issue(self, workspace: str, operation: str, action: str, *, ttl: float = 30) -> str:
         if not self.available or os.geteuid() != self._uid:
             raise StorageError("IDENTITY_UNAVAILABLE")
-        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover", "coverage", "partition-read", "query", "features"):
+        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover", "coverage", "partition-read", "query", "features", "baseline"):
             raise StorageError("ACCESS_DENIED")
         if not 0 < ttl <= 60:
             raise StorageError("ACCESS_DENIED")
