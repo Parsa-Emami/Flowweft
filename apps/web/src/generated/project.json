@@ -298,7 +298,7 @@
       "id": "C24",
       "title": "feat(retention): expire raw input and derived partitions",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Retention cannot leave dangling manifests; delete outcome is auditable."
       ],

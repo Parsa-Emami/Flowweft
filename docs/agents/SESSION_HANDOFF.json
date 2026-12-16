@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "740bafef2f3dca373fe52128d44238d7e2a047c2",
-  "scope": "C23 privacy export candidate stacked on C22",
+  "base_commit": "a28dd13f6233c202eebc5c80a6b98c9f25bb267a",
+  "scope": "C24 terminal workspace retention candidate stacked on C23",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -27,11 +27,11 @@
     "C21"
   ],
   "commands": [],
-  "validation_results": "C22 tested merge 3692bff350ad43db0a8042c63aa672d90d9bcefc CI 4/4, 356 Python (22 C22), 15 browser, source integrity and clone pass. C23 test cases defined, not executed by this session; CI pending.",
+  "validation_results": "C23 engine-runtime, plan and contracts CI passed; web pending at inspection. C24 17 test cases defined; exact candidate CI not yet observed.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C22",
-  "next_command": "Finalize C22 evidence and merge, retarget C23 to main, run exact candidate CI",
-  "continuation": "C23 local CLI; not anonymous and not C22 acceptance evidence. Do not merge before prerequisites and exact tests pass.",
-  "implementation_commit": "c0745254d0a06d6373a40b736762f85a2c7c09fe"
+  "next_command": "Finalize C22 and C23 evidence/merges; retarget C24 and verify exact CI",
+  "continuation": "No actual data deletion executed. C24 scope whole workspace only; selective batch expiry and external root copies not covered; actual quota validation pending.",
+  "implementation_commit": "9b7b8d9db748289b287648a1298dbd51d2537bc8"
 }
