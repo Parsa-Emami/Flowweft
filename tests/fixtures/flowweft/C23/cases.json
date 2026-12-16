@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "observed": 9,
+  "findings": 2,
+  "negative": [
+    "PRIVACY_KEY_INVALID",
+    "PRIVACY_INVALID_ADDRESS",
+    "REPORT_EXPIRED_OR_FUTURE",
+    "REPORT_UNTRUSTED_SIGNER",
+    "ACCESS_DENIED",
+    "UNSAFE_STORAGE_PATH"
+  ]
+}
