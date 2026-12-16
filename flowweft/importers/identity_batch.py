@@ -64,7 +64,7 @@ def build_batch(source: bytes, descriptor: object, budget: Budget | None = None)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary", "job-start", "job-resume", "query"))
+    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary", "job-start", "job-resume", "query", "features"))
     parser.add_argument("--store", type=Path, required=True, help="Existing private 0700 store")
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--input-root", type=Path)
@@ -76,12 +76,19 @@ def main() -> int:
     parser.add_argument("--query", choices=("summary", "by-transport", "top-endpoint-pairs"))
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--timeout-ms", type=int, default=10000)
+    parser.add_argument("--feature-schema")
+    parser.add_argument("--feature-version", type=int, default=1)
     args = parser.parse_args()
     try:
         authority = LocalAuthority()
         from flowweft.storage.parquet import ParquetStore
         store = ParquetStore(args.store, args.workspace, authority)
-        if args.action == "query":
+        if args.action == "features":
+            from flowweft.features.extract import extract_features, SCHEMA_ID, SCHEMA_SCOPE
+            receipt = extract_features(store, authority.issue(args.workspace, SCHEMA_SCOPE, "features"),
+                                       schema_id=SCHEMA_ID if args.feature_schema is None else args.feature_schema,
+                                       schema_version=args.feature_version, timeout_ms=args.timeout_ms)
+        elif args.action == "query":
             if not args.query:
                 raise UploadError("MISSING_INPUT")
             from flowweft.analytics.query import query
@@ -122,7 +129,7 @@ def main() -> int:
         return 0
     except KeyboardInterrupt:
         print(json.dumps({"schema_version": 1, "status": "rejected",
-                          "error_code": "QUERY_CANCELLED" if args.action == "query" else "CANCELLED"}))
+                          "error_code": "QUERY_CANCELLED" if args.action in ("query", "features") else "CANCELLED"}))
         return 1
     except (ContractError, IdentityError, RowError, UploadError, SchemaError, StorageError) as error:
         print(json.dumps({"schema_version": 1, "status": "rejected", "error_code": error.code}))

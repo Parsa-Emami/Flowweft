@@ -1323,7 +1323,7 @@
       "id": "C15",
       "stage": "domain",
       "title": "feat(features): version deterministic feature extraction",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C14"
       ],

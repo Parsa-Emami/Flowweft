@@ -132,10 +132,12 @@
     },
     {
       "id": "C15",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C15.json"
+      ],
+      "source_identity": "sha256:cc2644e2c554c195e5bbbe1c698740ecf471c2490e56750bcb54257c93c51feb",
+      "notes": "Exact corrected C15 CI 4/4; 230 Python (21 feature tests), 9 browser, clean clone, deterministic feature hashes and restart passed."
     },
     {
       "id": "C16",
