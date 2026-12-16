@@ -154,7 +154,7 @@
       "id": "C12",
       "title": "feat(parquet): commit immutable partition manifests",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Manifest becomes visible only after files durable; orphan temp files are cleaned on restart."
       ],

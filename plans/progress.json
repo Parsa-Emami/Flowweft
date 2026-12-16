@@ -105,10 +105,12 @@
     },
     {
       "id": "C12",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Candidate: real typed immutable Parquet partitions integrated into single C05 manifest, legacy compatibility, source-derived commits, recovery and kernel ENOSPC test. C08-C11 branch verified; main merge and exact C12 CI/evidence pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C12.json"
+      ],
+      "source_identity": "sha256:b10b99438714f9eec7e495a59fb87496c4ccba6843b6ed9ede1cbffb2c481f74",
+      "notes": "Exact C12 CI 4/4; 169 Python (16 partition tests), 9 browser, real isolated kernel ENOSPC and clean clone passed. Local owner CLI scope."
     },
     {
       "id": "C13",

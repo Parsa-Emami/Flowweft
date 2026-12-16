@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-16",
+  "commit_id": "C12",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Immutable source-derived Parquet and single atomic manifest, actual Linux process kill/replay and bounded kernel ENOSPC; local owner CLI",
+  "implementation_commit": "4d2689a922fc866defe9bd2792e6a96229ae07e4",
+  "tested_merge_commit": "b650a497c2d84a9f69929fa0271704dd8a3c62d8",
+  "source_tree": "1441dfdbec5ee03604a22fff416e08260128a387",
+  "source_identity": "sha256:b10b99438714f9eec7e495a59fb87496c4ccba6843b6ed9ede1cbffb2c481f74",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "Linux x86_64 GitHub-hosted runner; C28 hardware profile unmeasured",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C12/README.md",
+        "bytes": 275,
+        "sha256": "98fb622470e5398af8c774453e41b7acd52587f2b40eb45ae72b222b822ce572"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C12/cases.json",
+        "bytes": 732,
+        "sha256": "7943c5c8a39368375989a22942bfa18e3916ffeb6e81c25ce958597c399e914f"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49722923042,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49722923042"
+    },
+    {
+      "command": "uv run --frozen python scripts/run_engine_tests.py",
+      "exit_code": 0,
+      "workflow_run_id": 49722923042,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49722923042"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49722923042,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49722923042"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49722923042,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49722923042"
+    },
+    {
+      "command": "uv run --frozen python scripts/probe_storage_enospc.py <isolated tmpfs> --parquet",
+      "exit_code": 0,
+      "workflow_run_id": 49722922994,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49722922994"
+    }
+  ],
+  "results": {
+    "python_tests": 169,
+    "phase_tests": 16,
+    "browser_tests": 9,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "kernel_enospc": {
+      "capacity_bytes": 2097152,
+      "filled_bytes": 2076672,
+      "prior_revision": 1,
+      "recovered_revision": 1,
+      "retry_revision": 2,
+      "replay_revision": 2
+    },
+    "runtime_artifact": {
+      "id": 16964103109,
+      "digest": "sha256:17ddc13ca640527d6ba5077a4ddede970cbc420765d90da80dbb89511b835eb6"
+    },
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49722922909,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49722922909"
+    },
+    {
+      "id": 49722922994,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49722922994"
+    },
+    {
+      "id": 49722922962,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49722922962"
+    },
+    {
+      "id": 49722923042,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49722923042"
+    }
+  ],
+  "limitations": [
+    "Local trusted owner CLI only; no general browser write, physical power-loss proof or whole-engine readiness.",
+    "Evidence metadata head requires fresh CI before merge."
+  ],
+  "next_task": "C13"
+}
