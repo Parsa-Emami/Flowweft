@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "47dd28ad96a9c22e1c9ad61cbf66471dca7a83d5",
-  "scope": "C21 flow review and independent analyst/inference display candidate",
+  "base_commit": "da650c2885eb0bc9459d44a712732ff618d241e9",
+  "scope": "C21 exact flow review acceptance; C20 merged",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -23,13 +23,14 @@
     "C17",
     "C18",
     "C19",
-    "C20"
+    "C20",
+    "C21"
   ],
   "commands": [],
-  "validation_results": "C20 exact 4/4 CI, 327 Python/12 phase tests, 13 browser and clean clone PASS; C20 evidence head and C21 CI pending.",
+  "validation_results": "C21 exact 4/4 CI, 334 Python, 7 review tests, 15 browser, clean clone PASS; evidence head CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C21",
-  "next_command": "Review C20 evidence head CI and merge; verify C21 actual engine and browser CI",
-  "continuation": "Read-only, local owner; no protected paths changed."
+  "next_task": "C22",
+  "next_command": "Review exact C21 evidence-head CI and merge before starting C22",
+  "continuation": "C21 read-only local-owner view, no protected paths changed."
 }

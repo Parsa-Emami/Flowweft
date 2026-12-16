@@ -1882,7 +1882,7 @@
       "id": "C21",
       "stage": "domain",
       "title": "feat(ui): render drilldown baseline explanations",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C20"
       ],
