@@ -209,10 +209,10 @@
     },
     {
       "id": "C24",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: explicit whole-workspace epoch expiration, atomic terminal manifest and resumable blob cleanup. 17 tests defined, including real SIGKILL and injected ENOSPC. No selective per-batch/cross-root deletion, real quota measurement or formal dependency acceptance. Exact CI pending."
     },
     {
       "id": "C25",

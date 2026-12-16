@@ -30,7 +30,8 @@
     "C20 candidate: full-source pre-processing mapping, units, valid-event age and coverage, provider checks, keyboard/mobile browser review; acceptance pending",
     "C21 verified: separate observed, statistical and analyst label review, revision-bound grants, accessible charts/table and drilldown; final evidence-head merge pending",
     "C22 candidate: reproducible private signed report, offline provider reconstruction, monotonic accepted authority and CLI; exact acceptance pending",
-    "C23 candidate: independently keyed workspace-scoped pseudonymous report export with stable joins, strict projection, local CLI and privacy regressions; acceptance pending"
+    "C23 candidate: independently keyed workspace-scoped pseudonymous report export with stable joins, strict projection, local CLI and privacy regressions; acceptance pending",
+    "C24 candidate: terminal workspace retention with revision guard, durable audit receipt, idempotent cleanup and owner CLI; acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
   "next_task": "C22",

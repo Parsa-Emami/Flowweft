@@ -116,7 +116,7 @@ class LocalAuthority:
     def issue(self, workspace: str, operation: str, action: str, *, ttl: float = 30) -> str:
         if not self.available or os.geteuid() != self._uid:
             raise StorageError("IDENTITY_UNAVAILABLE")
-        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover", "coverage", "partition-read", "query", "features", "baseline", "label-write", "label-read", "report-build"):
+        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover", "coverage", "partition-read", "query", "features", "baseline", "label-write", "label-read", "report-build", "retention-expire", "retention-recover"):
             raise StorageError("ACCESS_DENIED")
         if not 0 < ttl <= 60:
             raise StorageError("ACCESS_DENIED")
@@ -262,6 +262,10 @@ class MetadataStore:
             self._publish_manifest(fd, state, checkpoint=False)
             names.add(MANIFEST)
         state = _decode(self._read(fd, MANIFEST, MAX_MANIFEST))
+        if isinstance(state, dict) and state.get("schema_version") == 3:
+            from flowweft.storage.retention import _validate
+            _validate(state, self.workspace)
+            raise StorageError("WORKSPACE_RETIRED")
         if (not isinstance(state, dict) or set(state) != {"schema_version", "workspace_id",
                                                          "revision", "operations"}
                 or type(state["schema_version"]) is not int or state["schema_version"] not in (1, 2)

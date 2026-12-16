@@ -2165,7 +2165,7 @@
       "id": "C24",
       "stage": "domain",
       "title": "feat(retention): expire raw input and derived partitions",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C23"
       ],
