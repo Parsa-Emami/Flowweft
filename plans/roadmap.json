@@ -2073,7 +2073,7 @@
       "id": "C23",
       "stage": "domain",
       "title": "feat(privacy): redact addresses with documented join semantics",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C22"
       ],

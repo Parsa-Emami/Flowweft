@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "f1463c3865b3e6811652a88eb9b256fe4db61a0b",
-  "scope": "C22 reproducible signed report candidate after C21 verified and merged",
+  "base_commit": "740bafef2f3dca373fe52128d44238d7e2a047c2",
+  "scope": "C23 privacy export candidate stacked on C22",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -27,10 +27,11 @@
     "C21"
   ],
   "commands": [],
-  "validation_results": "C21 exact 4/4 final CI merged; C22 tests defined, exact CI pending.",
+  "validation_results": "C22 tested merge 3692bff350ad43db0a8042c63aa672d90d9bcefc CI 4/4, 356 Python (22 C22), 15 browser, source integrity and clone pass. C23 test cases defined, not executed by this session; CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C22",
-  "next_command": "Validate C22 exact engine/browser/contract/plan CI, fix failures and record source-bound acceptance",
-  "continuation": "C22 unredacted private data; C23 owns privacy. No protected paths changed."
+  "next_command": "Finalize C22 evidence and merge, retarget C23 to main, run exact candidate CI",
+  "continuation": "C23 local CLI; not anonymous and not C22 acceptance evidence. Do not merge before prerequisites and exact tests pass.",
+  "implementation_commit": "c0745254d0a06d6373a40b736762f85a2c7c09fe"
 }

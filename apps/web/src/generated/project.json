@@ -286,7 +286,7 @@
       "id": "C23",
       "title": "feat(privacy): redact addresses with documented join semantics",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Export supports pseudonymous stable joins with secret mapping excluded."
       ],
