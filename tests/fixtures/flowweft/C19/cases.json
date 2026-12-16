@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "views": [
+    "batches",
+    "batch",
+    "summary",
+    "findings"
+  ],
+  "max_page": 50,
+  "negative": [
+    "ACCESS_DENIED",
+    "IDENTITY_UNAVAILABLE",
+    "API_INVALID_SCOPE",
+    "API_OBJECT_NOT_FOUND",
+    "API_STALE_REVISION",
+    "API_PAGE_OUT_OF_RANGE",
+    "STORAGE_CORRUPT",
+    "PARTITION_PROVIDER_UNAVAILABLE",
+    "QUERY_PROVIDER_UNAVAILABLE"
+  ]
+}
