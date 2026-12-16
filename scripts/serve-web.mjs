@@ -8,8 +8,12 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
 const contractRoute = '/api/v1/contracts/validate';
 const mappingRoute = '/api/v1/import/schema';
+const uploadRoute = '/api/v1/import/upload';
+const normalizeRoute = '/api/v1/import/normalize';
+const identityRoute = '/api/v1/import/identity';
+const maxUploadBytes = 16 * 1024 * 1024;
 const storageDemoRoute = '/api/v1/storage/demo/commit';
-const postRoutes = new Set([storageDemoRoute, contractRoute, mappingRoute]);
+const postRoutes = new Set([storageDemoRoute, contractRoute, mappingRoute, uploadRoute, normalizeRoute, identityRoute]);
 const maxContractBytes = 65536;
 const engineRoutes = new Set(['/api/v1/health', '/api/v1/version']);
 
@@ -58,6 +62,59 @@ function proxyEngine(req, res, target, path, send, body = null) {
   upstream.end(body ?? undefined);
 }
 
+function proxyUpload(req, res, target, reject, path) {
+  const descriptor = req.headers['x-flowweft-descriptor'];
+  const length = req.headers['content-length'];
+  if (typeof descriptor !== 'string' || descriptor.length > 8192 || !/^[A-Za-z0-9_-]+$/.test(descriptor)) {
+    reject(422, 'INVALID_UPLOAD_DESCRIPTOR'); return;
+  }
+  if (req.headers['content-encoding'] || req.headers['content-disposition']) {
+    reject(400, 'INVALID_UPLOAD_REQUEST'); return;
+  }
+  if ((req.headers['content-type'] ?? '').toLowerCase() !== 'application/octet-stream') {
+    reject(415, 'INVALID_MEDIA_TYPE'); return;
+  }
+  if (length !== undefined && (!/^\d{1,10}$/.test(length) || Number(length) > maxUploadBytes)) {
+    res.setHeader('Connection', 'close'); reject(413, 'SIZE_LIMIT_EXCEEDED'); return;
+  }
+  let total = 0, stopped = false;
+  const upstream = http.request({
+    hostname: target.hostname, port: Number(target.port), path, method: 'POST',
+    headers: { host: target.host, accept: 'application/json',
+      'content-type': 'application/octet-stream', 'x-flowweft-descriptor': descriptor,
+      ...(length !== undefined ? { 'content-length': length } : {}) },
+  }, response => {
+    if (stopped || res.destroyed) { response.destroy(); return; }
+    stopped = true;
+    clearTimeout(timer);
+    req.unpipe(upstream); req.resume();
+    const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff' };
+    if (response.headers['content-length']) headers['Content-Length'] = response.headers['content-length'];
+    res.writeHead(response.statusCode ?? 502, headers);
+    response.on('error', () => res.destroy());
+    response.pipe(res);
+  });
+  function stop(status, code) {
+    if (stopped) return;
+    stopped = true; clearTimeout(timer);
+    req.unpipe(upstream); upstream.destroy(); req.resume();
+    if (!res.destroyed && !res.headersSent) {
+      res.setHeader('Connection', 'close'); reject(status, code);
+    }
+  }
+  const timer = setTimeout(() => stop(408, 'TIME_LIMIT_EXCEEDED'), 14000);
+  req.on('data', chunk => {
+    total += chunk.length;
+    if (total > maxUploadBytes) stop(413, 'SIZE_LIMIT_EXCEEDED');
+  });
+  req.once('aborted', () => { stopped = true; clearTimeout(timer); upstream.destroy(); });
+  req.once('error', () => stop(400, 'CANCELLED'));
+  res.once('close', () => { clearTimeout(timer); if (!res.writableEnded) upstream.destroy(); });
+  upstream.on('error', () => stop(503, 'ENGINE_UNAVAILABLE'));
+  req.pipe(upstream); // backpressure; no request-sized buffer in the web proxy
+}
+
 export function createWebServer({ root, config, projectId, engineBaseUrl = null }) {
   const valid = validateRuntimeConfig(config, projectId);
   const engineTarget = validateEngineBaseUrl(engineBaseUrl);
@@ -93,14 +150,19 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
       const isDemo = path === storageDemoRoute;
       const maximum = isDemo ? 256 : maxContractBytes;
       const reject = (status, error_code) => send(status, JSON.stringify({
-        schema_version: 1, kind: isDemo ? 'storage-demo-error' : path === mappingRoute ? 'mapping-error' : 'validation-error', status: 'rejected', error_code,
-        ...(isDemo ? {} : { scope: path === mappingRoute ? 'schema-only' : 'contract-only' }), committed: false,
+        schema_version: 1, kind: isDemo ? 'storage-demo-error' : path === identityRoute ? 'identity-error' : path === normalizeRoute ? 'normalization-error' : path === uploadRoute ? 'upload-error' : path === mappingRoute ? 'mapping-error' : 'validation-error', status: 'rejected', error_code,
+        ...(isDemo ? {} : { scope: path === identityRoute ? 'identity-only' : path === normalizeRoute ? 'normalization-only' : path === uploadRoute ? 'upload-only' : path === mappingRoute ? 'schema-only' : 'contract-only' }), committed: false,
+        ...([uploadRoute, normalizeRoute, identityRoute].includes(path) ? { retained: false } : {}),
         ...(path === mappingRoute ? { fields: [] } : {}),
       }));
       if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); reject(405, 'INVALID_CONTRACT'); return; }
       if ((req.url ?? '').includes('?')) { reject(400, 'INVALID_CONTRACT'); return; }
       const origin = req.headers.origin;
       if ((isDemo || origin !== undefined) && origin !== 'http://' + req.headers.host) { reject(403, 'INVALID_ORIGIN'); return; }
+      if ([uploadRoute, normalizeRoute, identityRoute].includes(path)) {
+        if (!engineTarget) { reject(503, 'ENGINE_UNAVAILABLE'); return; }
+        proxyUpload(req, res, engineTarget, reject, path); return;
+      }
       if ((req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase() !== 'application/json') {
         reject(415, 'INVALID_MEDIA_TYPE'); return;
       }

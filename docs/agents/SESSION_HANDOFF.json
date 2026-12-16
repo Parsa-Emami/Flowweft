@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "f804c5b3f41cb5f358744ee3d6fecbee48791cf7",
-  "scope": "C07 CSV/Zeek schema-only mapping acceptance",
+  "base_commit": "3bd218cf4d9371afb372371b36d454a239f0b8c1",
+  "scope": "Preserve individually accepted C07 on main and C08-C11 exact-tree evidence; reconcile concurrent merge without changing executable source.",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -10,21 +10,17 @@
     "C04",
     "C05",
     "C06",
-    "C07"
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
   ],
-  "commands": [
-    "npm run validate:plan",
-    "repository contracts",
-    "npm run test:runtime",
-    "npm run test:browser",
-    "npm run test:clone",
-    "npm run check",
-    "npm run package:web"
-  ],
-  "validation_results": "Four workflows; 84 Python and five browser tests passed, including 22 mandatory schema mapping cases.",
+  "commands": [],
+  "validation_results": "C07-C11 historical acceptance 20/20; final b17a5c8 CI 4/4 passed. Main advanced to verified C07. Reconciled merge requires fresh CI.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C08",
-  "next_command": "npm run validate:plan",
-  "continuation": "Merge C07 only on fresh green checks, then reconcile C08 on main without force-push; do not treat mapping preview as ingestion."
+  "next_task": "C12",
+  "next_command": "Review exact evidence-head CI and merge C07-C11 atomically to main; only then begin C12.",
+  "continuation": "Preserve phase evidence and all merged history; do not claim release readiness. Browser storage write remains synthetic-owner scoped."
 }

@@ -25,7 +25,7 @@ def main() -> None:
             or source.get("git_tree") != tree or tests.get("passed") is not True
             or tests.get("exit_code") != 0 or not tests.get("outcomes")):
         raise SystemExit("Missing or stale runtime/source evidence")
-    paths = sorted((ROOT / "tests/fixtures/flowweft").glob("C0[1-6]/*"))
+    paths = sorted((ROOT / "tests/fixtures/flowweft").glob("C[0-9][0-9]/*"))
     fixtures = [{"path": p.relative_to(ROOT).as_posix(), "bytes": p.stat().st_size,
                  "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
                 for p in paths if p.is_file()]

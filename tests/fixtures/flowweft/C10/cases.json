@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "expected": {
+    "unique": 3,
+    "reordered_rows": 4,
+    "duplicates": 1,
+    "ids": [
+      "bd502e36b19c0dd4f071dcaa6b0e21ac844dab1b41edcaaae68c971440ec7098",
+      "5f394b371469153e521b64ddcd91997acd83d81ecf839fba3b3c44504d97870f",
+      "4b05f60ac315b2b688c817296768621b92fa50f939d42f61769ee512c853f81c"
+    ]
+  },
+  "negative": [
+    "FLOW_ID_MISMATCH",
+    "FLOW_ID_COLLISION",
+    "FLOW_FACT_CONFLICT",
+    "INVALID_OBSERVED_FACT",
+    "IDENTITY_LIMIT_EXCEEDED",
+    "SOURCE_DIGEST_MISMATCH",
+    "FLOW_SCHEMA_MAPPING_REQUIRED",
+    "CANCELLED",
+    "UNSAFE_SOURCE_PATH"
+  ]
+}

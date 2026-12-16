@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-15",
+  "commit_id": "C10",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Stable C01/C04 flow ID, identical facts counted once; conflicts/collision rejected; real owner CLI commit, restart/replay, cross-batch unique accounting, workspace isolation and browser preview.",
+  "implementation_commit": "966778173faa1a07a9f604a6e076d393ee56ba7d",
+  "tested_merge_commit": "7801788ed3dfbcac770e04d678756e4282556dc0",
+  "source_tree": "c09b23c77d47a393ef2fcffe3434a796d7da07b0",
+  "source_identity": "sha256:6038d74dcde11c87f0205b50fe45fdea3c093a5fe00cf164c16249b7d8e340fd",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "Linux x86_64 GitHub-hosted runner; C28 hardware acceptance unmeasured.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C10/README.md",
+        "bytes": 269,
+        "sha256": "b54844f1035f8c0087678e0c94e440292f0531042cf639ca4a3ac96e6f6c4263"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C10/cases.json",
+        "bytes": 638,
+        "sha256": "92c490039b08f41adc6b6f9e3ba947db996611aa7c1eb5828c06112129f56f05"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49496721871,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721871"
+    },
+    {
+      "command": "unchanged C03-C05 engine tests",
+      "exit_code": 0,
+      "workflow_run_id": 49496721871,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721871"
+    },
+    {
+      "command": "actual Python contract validator from Node",
+      "exit_code": 0,
+      "workflow_run_id": 49496721871,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721871"
+    },
+    {
+      "command": "signed synthetic evidence negative cases",
+      "exit_code": 0,
+      "workflow_run_id": 49496721871,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721871"
+    },
+    {
+      "command": "uv run --frozen python scripts/run_engine_tests.py",
+      "exit_code": 0,
+      "workflow_run_id": 49496721871,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721871"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49496721871,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721871"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49496721871,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721871"
+    },
+    {
+      "command": "record exact runtime evidence",
+      "exit_code": 0,
+      "workflow_run_id": 49496721871,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721871"
+    }
+  ],
+  "results": {
+    "workflow_job": 152376496174,
+    "python_tests": 137,
+    "phase_tests": 11,
+    "browser_tests": 8,
+    "unchanged_engine_tests": 50,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49496721871,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721871"
+    },
+    {
+      "id": 49496721927,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721927"
+    },
+    {
+      "id": 49496721922,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721922"
+    },
+    {
+      "id": 49496721941,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496721941"
+    }
+  ],
+  "limitations": [
+    "Scope restricted to phase acceptance and local supported workflow; no hosted or general multi-user auth, production release or full engine readiness.",
+    "Historical exact source tree; integrated evidence metadata head requires fresh CI before main merge."
+  ],
+  "next_task": "C11"
+}
