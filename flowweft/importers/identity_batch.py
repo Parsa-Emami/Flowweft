@@ -64,7 +64,7 @@ def build_batch(source: bytes, descriptor: object, budget: Budget | None = None)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary", "job-start", "job-resume"))
+    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary", "job-start", "job-resume", "query"))
     parser.add_argument("--store", type=Path, required=True, help="Existing private 0700 store")
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--input-root", type=Path)
@@ -73,12 +73,21 @@ def main() -> int:
     parser.add_argument("--batch", help="Committed batch ID for coverage")
     parser.add_argument("--jobs", type=Path, help="Existing separate private job directory")
     parser.add_argument("--job-key", type=Path, help="Separate private owner-provisioned 32-byte HMAC key")
+    parser.add_argument("--query", choices=("summary", "by-transport", "top-endpoint-pairs"))
+    parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--timeout-ms", type=int, default=10000)
     args = parser.parse_args()
     try:
         authority = LocalAuthority()
         from flowweft.storage.parquet import ParquetStore
         store = ParquetStore(args.store, args.workspace, authority)
-        if args.action == "partition-summary":
+        if args.action == "query":
+            if not args.query:
+                raise UploadError("MISSING_INPUT")
+            from flowweft.analytics.query import query
+            receipt = query(store, authority.issue(args.workspace, args.query, "query"), args.query,
+                            limit=args.limit, timeout_ms=args.timeout_ms)
+        elif args.action == "partition-summary":
             receipt = store.partition_summary(authority.issue(args.workspace, "recover", "recover"))
         elif args.action == "summary":
             receipt = store.identity_summary(authority.issue(args.workspace, "recover", "recover"))
@@ -111,6 +120,10 @@ def main() -> int:
                                        descriptor, result, source)
         print(json.dumps(receipt, sort_keys=True))
         return 0
+    except KeyboardInterrupt:
+        print(json.dumps({"schema_version": 1, "status": "rejected",
+                          "error_code": "QUERY_CANCELLED" if args.action == "query" else "CANCELLED"}))
+        return 1
     except (ContractError, IdentityError, RowError, UploadError, SchemaError, StorageError) as error:
         print(json.dumps({"schema_version": 1, "status": "rejected", "error_code": error.code}))
         return 1

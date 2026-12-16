@@ -123,10 +123,12 @@
     },
     {
       "id": "C14",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C14.json"
+      ],
+      "source_identity": "sha256:d1d01a68b0fffa6012e7e26736bba7b9f6f46e3632763727bdc4af1ce6e23cab",
+      "notes": "Exact C14 CI 4/4; 209 Python (23 query tests), 9 browser, actual provider cancellation/deadline and high-degree input, clean clone passed."
     },
     {
       "id": "C15",

@@ -23,6 +23,7 @@ REQUIRED = {
     "tests/test_quarantine.py",
     "tests/test_partition_commit.py",
     "tests/test_jobs.py",
+    "tests/test_query.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
@@ -37,6 +38,7 @@ MINIMUM = {
     "tests/test_quarantine.py": 16,
     "tests/test_partition_commit.py": 16,
     "tests/test_jobs.py": 16,
+    "tests/test_query.py": 23,
 }
 
 

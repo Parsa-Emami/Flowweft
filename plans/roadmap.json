@@ -1231,7 +1231,7 @@
       "id": "C14",
       "stage": "domain",
       "title": "feat(query): implement bounded duckdb analytical queries",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C13"
       ],

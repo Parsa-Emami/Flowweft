@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-16",
+  "commit_id": "C14",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Bounded allowlisted observed analytical queries over verified immutable partitions; deterministic dedup and exact totals; native DuckDB interruption and finite cyclic/high-degree input",
+  "implementation_commit": "dd28d2a88692f15f549b37122764caa2ff9c1f1c",
+  "tested_merge_commit": "c20a53671b941e36667009b627d352486182e813",
+  "source_tree": "7be598f3c4442fdc2ce5209c499c81c4ee00e17c",
+  "source_identity": "sha256:d1d01a68b0fffa6012e7e26736bba7b9f6f46e3632763727bdc4af1ce6e23cab",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "Linux x86_64 GitHub-hosted runner; C28 hardware profile unmeasured",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C14/README.md",
+        "bytes": 220,
+        "sha256": "d75fb6b353d02622e76e6c933a57a27846e056217f91ef0d14862ba1b21f7af3"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C14/cases.json",
+        "bytes": 811,
+        "sha256": "e77feeb5e051ce309a8c4df9d752224b9b4d27a2d15044f2f0f2e2982d0b2055"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49728568365,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49728568365"
+    },
+    {
+      "command": "uv run --frozen python scripts/run_engine_tests.py",
+      "exit_code": 0,
+      "workflow_run_id": 49728568365,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49728568365"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49728568365,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49728568365"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49728568365,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49728568365"
+    }
+  ],
+  "results": {
+    "python_tests": 209,
+    "phase_tests": 23,
+    "browser_tests": 9,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "runtime_artifact": {
+      "id": 16967630680,
+      "digest": "sha256:3758adde0ceba89c0627dbda88e934eac0885aa37e20d18fcbfe72765e4c75b9"
+    },
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49728568304,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49728568304"
+    },
+    {
+      "id": 49728568391,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49728568391"
+    },
+    {
+      "id": 49728568365,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49728568365"
+    },
+    {
+      "id": 49728568353,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49728568353"
+    }
+  ],
+  "limitations": [
+    "Local CLI; bounded cooperative deadline, not hard real-time process kill; DuckDB memory setting is not total process RSS. No general browser analytics or whole-engine readiness.",
+    "Evidence metadata head requires fresh CI before merge."
+  ],
+  "next_task": "C15"
+}

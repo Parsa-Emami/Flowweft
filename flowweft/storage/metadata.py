@@ -116,7 +116,7 @@ class LocalAuthority:
     def issue(self, workspace: str, operation: str, action: str, *, ttl: float = 30) -> str:
         if not self.available or os.geteuid() != self._uid:
             raise StorageError("IDENTITY_UNAVAILABLE")
-        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover", "coverage", "partition-read"):
+        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover", "coverage", "partition-read", "query"):
             raise StorageError("ACCESS_DENIED")
         if not 0 < ttl <= 60:
             raise StorageError("ACCESS_DENIED")
@@ -247,7 +247,8 @@ class MetadataStore:
             raise StorageError("STORAGE_CORRUPT")
         return key
 
-    def _manifest(self, fd: int) -> dict:
+    def _manifest(self, fd: int, *, check: Callable[[], None] = lambda: None) -> dict:
+        check()
         names = set(os.listdir(fd))
         if any(n not in (LOCKFILE, MANIFEST) and not BLOB.fullmatch(n)
                and not STAGE.fullmatch(n) for n in names):
@@ -279,6 +280,7 @@ class MetadataStore:
         partition_fields = {"partition_sha256", "partition_size", "partition_rows", "partition_format"}
         partitioned = 0
         for key, record in ops.items():
+            check()
             if (not _id(key) or not isinstance(record, dict)
                     or set(record) not in (base_fields, base_fields | partition_fields)
                     or not _id(record["batch_id"]) or record["batch_id"] in batches
@@ -310,6 +312,7 @@ class MetadataStore:
             raise StorageError("STORAGE_CORRUPT")
         # Check all referenced bytes before touching orphan files or acknowledging.
         for sha, size in referenced.items():
+            check()
             try:
                 raw = self._read(fd, "blob-" + sha, size)
             except FileNotFoundError:
@@ -317,6 +320,7 @@ class MetadataStore:
             if len(raw) != size or digest(raw) != sha:
                 raise StorageError("STORAGE_CORRUPT")
         for record in ops.values():
+            check()
             envelope = _decode(self._read(fd, "blob-" + record["result_sha256"], record["result_size"]))
             if not isinstance(envelope, dict) or set(envelope) != {"descriptor", "result"}:
                 raise StorageError("STORAGE_CORRUPT")
@@ -337,6 +341,7 @@ class MetadataStore:
                     raise StorageError("STORAGE_CORRUPT")
                 verify_partition(self._read(fd, "blob-" + record["partition_sha256"],
                                             record["partition_size"]), rows)
+        check()
         # Validate orphan file type/owner before cleanup. Never delete arbitrary names.
         orphans = [n for n in names if STAGE.fullmatch(n) or
                    (BLOB.fullmatch(n) and n[5:] not in referenced)]
