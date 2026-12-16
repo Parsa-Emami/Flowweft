@@ -30,6 +30,7 @@ REQUIRED = {
     "tests/test_labels.py",
     "tests/test_api.py",
     "tests/test_readiness.py",
+    "tests/test_review.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
@@ -51,6 +52,7 @@ MINIMUM = {
     "tests/test_labels.py": 24,
     "tests/test_api.py": 21,
     "tests/test_readiness.py": 12,
+    "tests/test_review.py": 7,
 }
 
 

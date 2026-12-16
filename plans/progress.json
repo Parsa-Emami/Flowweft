@@ -186,10 +186,12 @@
     },
     {
       "id": "C21",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C21.json"
+      ],
+      "source_identity": "sha256:3f7d3b8255da5d3e47c63b51101d9fb6d6eafc920f5c8764a181911b90016b12",
+      "notes": "Exact corrected C21 CI 4/4; 334 Python (7 review tests), 15 browser (2 review tests), clean clone and immutable observation/inference separation passed. Canonical tamper and exact browser selector regressions repaired."
     },
     {
       "id": "C22",

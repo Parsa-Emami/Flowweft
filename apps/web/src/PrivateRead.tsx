@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Flows, validReview, type ReviewPage } from './pages/Flows';
 
 type Row = Record<string, unknown>;
 type Page = { view: string; data_kind: string; revision: number; workspace_id: string;
@@ -40,7 +41,11 @@ export function PrivateRead({ available }: { available: boolean }) {
   const grant = useRef<HTMLInputElement>(null);
   const active = useRef(false);
   const [busy, setBusy] = useState(false);
-  const [page, setPage] = useState<Page | null>(null);
+  const [page, setPage] = useState<Page | ReviewPage | null>(null);
+  const controller = useRef<AbortController | null>(null);
+  const generation = useRef(0);
+  useEffect(() => () => { generation.current++; controller.current?.abort(); }, []);
+  function cancel() { generation.current++; controller.current?.abort(); controller.current = null; active.current = false; setBusy(false); setPage(null); setError('CANCELLED — use a fresh owner grant.'); }
   const [error, setError] = useState('');
   async function submit() {
     if (active.current || !grant.current || !available) return;
@@ -48,19 +53,23 @@ export function PrivateRead({ available }: { available: boolean }) {
     grant.current.value = ''; setPage(null); setError('');
     if (!hash(token)) { setError('ACCESS_DENIED'); return; }
     active.current = true; setBusy(true);
+    const id = ++generation.current;
+    const abort = new AbortController(); controller.current = abort;
+    const timer = setTimeout(() => abort.abort(), 15000);
     try {
       const response = await fetch('/api/v1/private/read', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({grant: token}), cache: 'no-store', credentials: 'omit',
-        signal: AbortSignal.timeout(15000)
+        signal: abort.signal
       });
       const value: unknown = await response.json();
-      if (response.ok && validPage(value)) setPage(value);
+      if (id !== generation.current) return;
+      if (response.ok && (validPage(value) || validReview(value))) setPage(value);
       else if (!response.ok && record(value) && value.kind === 'private-api-error' &&
         typeof value.error_code === 'string' && /^[A-Z_]{1,64}$/.test(value.error_code)) setError(value.error_code);
       else throw new Error('invalid receipt');
-    } catch { setError('ENGINE_UNAVAILABLE — use a fresh owner grant.'); }
-    finally { active.current = false; setBusy(false); }
+    } catch { if (id === generation.current) setError(abort.signal.aborted ? 'TIME_LIMIT_EXCEEDED — use a fresh owner grant.' : 'ENGINE_UNAVAILABLE — use a fresh owner grant.'); }
+    finally { clearTimeout(timer); if (id === generation.current) { controller.current = null; active.current = false; setBusy(false); } }
   }
   return <section className="panel" aria-label="Private committed data">
     <div className="eyebrow">C19 · local owner only</div>
@@ -69,15 +78,17 @@ export function PrivateRead({ available }: { available: boolean }) {
     <label>Private read grant<input type="password" ref={grant} aria-label="Private read grant"
       autoComplete="off" spellCheck={false} maxLength={64}/></label>
     <button type="button" disabled={!available || busy} onClick={() => { void submit(); }}>Read authorized page</button>
+    {!available && <p>Local engine unavailable — private review requires the local engine.</p>}
+    {busy && <button type="button" onClick={cancel}>Cancel private read</button>}
     {error && <p role="alert" className="error">{error}</p>}
     {page && <div className="preview">
       <p role="status">Revision {page.revision} · {page.items.length} of {page.total} {page.data_kind === 'statistical-inference' ? 'statistical findings' : 'observed records'}</p>
       {page.view === 'findings' && <p>Statistical anomalies are not confirmed attacks.</p>}
-      <ul>{page.items.map((row, i) => <li key={i}>
+      {validReview(page) ? <Flows page={page}/> : <ul>{page.items.map((row, i) => <li key={i}>
         {page.view === 'summary' ? <span>{String(row.flow_count)} flows · {String(row.orig_bytes)} origin bytes · {String(row.resp_bytes)} response bytes</span>
           : page.view === 'findings' ? <span>{String(row.event_time_utc)} · {String(row.observed_measurement)} observed bytes · statistical anomaly · {String(row.flow_id)}</span>
           : <span>Batch {String(row.batch_id)} · revision {String(row.revision)} · {row.observed_rows === null ? 'legacy batch' : String(row.observed_rows) + ' observed rows'}</span>}
-      </li>)}</ul>
+      </li>)}</ul>}
       {page.next_offset !== null && <p>Next offset: {page.next_offset}. Request a fresh grant for that page at revision {page.revision}.</p>}
       <button type="button" onClick={() => setPage(null)}>Clear private results</button>
     </div>}

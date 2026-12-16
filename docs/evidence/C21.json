@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-16",
+  "commit_id": "C21",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Read-only revision-bound observed flow, statistical anomaly and independent analyst label review; actual provider and browser workflow at 360px, keyboard drilldown, inert explanation and explicit failures",
+  "implementation_commit": "da650c2885eb0bc9459d44a712732ff618d241e9",
+  "tested_merge_commit": "01f4d092766f4df1f5cd548f68ec4505c197b73d",
+  "source_tree": "8be6c6a3e43d70f99129789717cfc79aaaf3eb53",
+  "source_identity": "sha256:3f7d3b8255da5d3e47c63b51101d9fb6d6eafc920f5c8764a181911b90016b12",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "Linux x86_64 GitHub-hosted runner; C28 hardware profile unmeasured",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C21/README.md",
+        "bytes": 276,
+        "sha256": "cf51083742cb7e1811f29a0e78c4ba26b6cdf38bd8692224a34741be00b9e71a"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C21/cases.json",
+        "bytes": 445,
+        "sha256": "05324acfd00ea343b293041bd78cc5ac3192ddc5d436c4eef4f0e83eb6116486"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49773340458,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49773340458"
+    },
+    {
+      "command": "uv run --frozen python scripts/run_engine_tests.py",
+      "exit_code": 0,
+      "workflow_run_id": 49773340488,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49773340488"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49773340488,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49773340488"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49773340488,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49773340488"
+    }
+  ],
+  "results": {
+    "python_tests": 334,
+    "phase_tests": 7,
+    "browser_tests": 15,
+    "phase_browser_tests": 2,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "runtime_artifact": {
+      "id": 16986886842,
+      "digest": "sha256:2d209cbbfbdf136a56c0a56eae2c2c58e7897d9f5ae485d16a6b1694a040ab2d"
+    },
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49773340458,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49773340458"
+    },
+    {
+      "id": 49773340477,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49773340477"
+    },
+    {
+      "id": 49773340488,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49773340488"
+    },
+    {
+      "id": 49773340511,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49773340511"
+    }
+  ],
+  "limitations": [
+    "Read-only local-owner page; counts are page-specific. Synthetic data and injected browser errors, not measured production traffic. Engine test verifies empty evaluation; browser tests verify keyboard, explicit unavailable/invalid/interrupted states and inert text. Browser cancellation does not guarantee native engine interruption. Evidence head requires fresh CI."
+  ],
+  "next_task": "C22"
+}

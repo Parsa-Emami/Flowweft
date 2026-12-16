@@ -262,7 +262,7 @@
       "id": "C21",
       "title": "feat(ui): render drilldown baseline explanations",
       "stage": "domain",
-      "status": "planned",
+      "status": "verified",
       "acceptance": [
         "Anomaly and confirmed attack labels remain distinct in charts and tables."
       ],

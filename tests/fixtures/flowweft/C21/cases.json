@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "evaluation": [
+    115,
+    116,
+    1000
+  ],
+  "expected": {
+    "observed": 3,
+    "anomalies": 2,
+    "analyst_confirmed": 1,
+    "confirmed_measurement": 115
+  },
+  "negative": [
+    "API_STALE_REVISION",
+    "ACCESS_DENIED",
+    "BASELINE_INSUFFICIENT_HISTORY",
+    "BASELINE_NO_EVALUATION",
+    "LABEL_JOURNAL_CORRUPT",
+    "PARTITION_PROVIDER_UNAVAILABLE"
+  ],
+  "mobile_width": 360
+}
