@@ -121,7 +121,8 @@ def main() -> int:
         print(json.dumps(receipt, sort_keys=True))
         return 0
     except KeyboardInterrupt:
-        print(json.dumps({"schema_version": 1, "status": "rejected", "error_code": "QUERY_CANCELLED"}))
+        print(json.dumps({"schema_version": 1, "status": "rejected",
+                          "error_code": "QUERY_CANCELLED" if args.action == "query" else "CANCELLED"}))
         return 1
     except (ContractError, IdentityError, RowError, UploadError, SchemaError, StorageError) as error:
         print(json.dumps({"schema_version": 1, "status": "rejected", "error_code": error.code}))

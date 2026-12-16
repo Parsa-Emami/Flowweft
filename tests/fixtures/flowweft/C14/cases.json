@@ -31,5 +31,11 @@
     "QUERY_PROVIDER_UNAVAILABLE",
     "ACCESS_DENIED",
     "STORAGE_CORRUPT"
-  ]
+  ],
+  "high_degree_cycle": {
+    "rows": 240,
+    "endpoint_pairs": 240,
+    "max_results": 100,
+    "status": "truncated"
+  }
 }

@@ -192,14 +192,16 @@ def test_real_duckdb_interrupt(mode):
         conn.close()
 
 
-def test_actual_duckdb_external_access_disabled():
+def test_actual_duckdb_external_access_disabled(tmp_path):
     db = adapter._duckdb()
     conn = adapter._connect(db)
     try:
         settings = conn.execute("SELECT current_setting('enable_external_access'), current_setting('threads')").fetchone()
         assert settings == (False, 1)
+        source = tmp_path / "private.csv"
+        source.write_text("value\n123\n")
         with pytest.raises(db.Error):
-            conn.execute("SELECT * FROM read_csv('/etc/passwd')")
+            conn.execute("SELECT * FROM read_csv(?)", [str(source)])
     finally:
         conn.close()
 
@@ -214,3 +216,27 @@ def test_cli_fresh_process_read_only(storage):
                                        text=True, timeout=20).stdout)
     assert result["rows"] == [CASES["summary"]]
     assert (root / "manifest.json").read_bytes() == before
+
+
+def test_actual_high_degree_and_cyclic_input_terminates(storage):
+    import csv
+    import io
+    original = list(csv.reader(io.StringIO(SOURCE.decode("utf-8"))))
+    header, template = original[0], original[1]
+    src_col = header.index(DESC["mapping"]["src_ip"])
+    dst_col = header.index(DESC["mapping"]["dst_ip"])
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(header)
+    for number in range(1, 121):
+        peer = f"198.51.100.{number}"
+        for src, dst in (("192.0.2.10", peer), (peer, "192.0.2.10")):
+            row = template.copy()
+            row[src_col], row[dst_col] = src, dst
+            writer.writerow(row)
+    put(storage, output.getvalue().encode("utf-8"), row_count=240)
+    out = ask(storage, "top-endpoint-pairs", limit=100)
+    assert out["input_rows"] == out["unique_observations"] == 240
+    assert out["status"] == "truncated" and len(out["rows"]) == 100
+    assert all(row["flow_count"] == 1 for row in out["rows"])
+    assert out["rows"] == ask(storage, "top-endpoint-pairs", limit=100)["rows"]

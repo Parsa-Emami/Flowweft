@@ -38,7 +38,7 @@ MINIMUM = {
     "tests/test_quarantine.py": 16,
     "tests/test_partition_commit.py": 16,
     "tests/test_jobs.py": 16,
-    "tests/test_query.py": 22,
+    "tests/test_query.py": 23,
 }
 
 
