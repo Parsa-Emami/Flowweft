@@ -26,7 +26,7 @@
     "C16 candidate: exact median/MAD statistical inference, non-overlapping windows, thresholds and score, immutable provenance, local owner CLI; acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C15",
+  "next_task": "C17",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }

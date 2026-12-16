@@ -190,7 +190,7 @@
       "id": "C15",
       "title": "feat(features): version deterministic feature extraction",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Identical partition and schema produce identical feature table."
       ],
@@ -202,7 +202,7 @@
       "id": "C16",
       "title": "feat(baseline): compute explainable statistical anomalies",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Every anomaly includes threshold, baseline window and observed measurement."
       ],

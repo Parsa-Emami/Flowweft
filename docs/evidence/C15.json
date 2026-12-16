@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-16",
+  "commit_id": "C15",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Versioned exact deterministic derived features, verified partition snapshot, restart/reorder reproducibility, separate source provenance; corrected expected UDP packet count from frozen CSV",
+  "implementation_commit": "5784ebec76ea4d0aacce3c6197fa69b3b06182da",
+  "tested_merge_commit": "36a0cc7557b31e69b522d411eca3eed748c7a004",
+  "source_tree": "71db7cd7af0ea69b46c6c62647f46a2ed820d5ff",
+  "source_identity": "sha256:cc2644e2c554c195e5bbbe1c698740ecf471c2490e56750bcb54257c93c51feb",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "Linux x86_64 GitHub-hosted runner; C28 hardware profile unmeasured",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C15/README.md",
+        "bytes": 258,
+        "sha256": "ca9180b3a15a07703b821dd8b88d3c37ffb50a4a0e42966248ba35da16b196d9"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C15/cases.json",
+        "bytes": 1827,
+        "sha256": "c79d4b15099a41bdfb955b6e5b3e63b4ba3536fc592c3287d2243d06ed687436"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49730259404,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730259404"
+    },
+    {
+      "command": "uv run --frozen python scripts/run_engine_tests.py",
+      "exit_code": 0,
+      "workflow_run_id": 49730259404,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730259404"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49730259404,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730259404"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49730259404,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730259404"
+    }
+  ],
+  "results": {
+    "python_tests": 230,
+    "phase_tests": 21,
+    "browser_tests": 9,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "runtime_artifact": {
+      "id": 16968515070,
+      "digest": "sha256:427df8d671301168638aca3ef141b8f257e6099a1ed54ef597a0779f346d2a78"
+    },
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49730259450,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730259450"
+    },
+    {
+      "id": 49730259399,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730259399"
+    },
+    {
+      "id": 49730259404,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730259404"
+    },
+    {
+      "id": 49730259391,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730259391"
+    }
+  ],
+  "limitations": [
+    "Local CLI and bounded derived table only, not persistent feature cache or inference; C28 measured hardware unverified.",
+    "Evidence metadata head requires fresh CI before merge."
+  ],
+  "next_task": "C16"
+}

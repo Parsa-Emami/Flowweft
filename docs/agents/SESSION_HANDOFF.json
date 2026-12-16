@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "5784ebec76ea4d0aacce3c6197fa69b3b06182da",
-  "scope": "C16 independent candidate after C14 merge and C15 fixture correction",
+  "base_commit": "c87a82dc7e23f1ded6392cb812e2e2c256dc73db",
+  "scope": "C16 exact acceptance recorded and synchronized with C15",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -17,13 +17,15 @@
     "C11",
     "C12",
     "C13",
-    "C14"
+    "C14",
+    "C15",
+    "C16"
   ],
   "commands": [],
-  "validation_results": "C14 verified merged; C15 initial CI failed due to reference fixture packet expectation (2 not 3), corrected on base; C15 and C16 CI pending.",
+  "validation_results": "C15 230 and C16 249 Python, respective phase tests 21 and 19, 4/4 CI each, 9 browser PASS; new evidence head CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C15",
-  "next_command": "Review C15 corrected CI and formal evidence, merge dependency, reconcile C16 and validate exact tests.",
-  "continuation": "C16 fixed heuristic is not calibrated; no C16 verification until dependency and exact acceptance. No protected paths changed."
+  "next_task": "C17",
+  "next_command": "Review C15 and C16 evidence head CI, merge in order, verify C17 independently",
+  "continuation": "C16 heuristic uncalibrated; C17 exact lineage gate candidate."
 }
