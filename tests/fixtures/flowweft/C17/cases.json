@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "feature_schema": {
+    "id": "flowweft-observed-flow",
+    "version": 1,
+    "sha256": "d5f1fc88ced074d669dee866907f171a2016c14d9288e216e77877e72f23271a"
+  },
+  "detector": {
+    "id": "flowweft-byte-volume-mad",
+    "version": 1
+  },
+  "negative": [
+    "INFERENCE_SCHEMA_MISSING",
+    "INFERENCE_SCHEMA_MISMATCH",
+    "INFERENCE_FEATURE_INVALID",
+    "INFERENCE_FEATURE_MISMATCH",
+    "INFERENCE_LINEAGE_MISSING",
+    "INFERENCE_LINEAGE_MISMATCH",
+    "ACCESS_DENIED",
+    "STORAGE_CORRUPT",
+    "PARTITION_PROVIDER_UNAVAILABLE"
+  ]
+}

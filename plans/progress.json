@@ -150,10 +150,10 @@
     },
     {
       "id": "C17",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: frozen feature-schema gate before inference, same locked snapshot source references, exact table/observation validation, detector policy and inference binding hash. C15-C16 evidence recorded; final merges and exact C17 CI pending."
     },
     {
       "id": "C18",

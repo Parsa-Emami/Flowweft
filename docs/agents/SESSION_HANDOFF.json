@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "c87a82dc7e23f1ded6392cb812e2e2c256dc73db",
-  "scope": "C16 exact acceptance recorded and synchronized with C15",
+  "base_commit": "22b021b5c28ad854e8fd8c143495c64a31ffadc9",
+  "scope": "C17 exact source and detector lineage candidate; C15/C16 evidence synchronized",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -22,10 +22,10 @@
     "C16"
   ],
   "commands": [],
-  "validation_results": "C15 230 and C16 249 Python, respective phase tests 21 and 19, 4/4 CI each, 9 browser PASS; new evidence head CI pending.",
+  "validation_results": "C15 230 Python/21 phase tests and C16 249 Python/19 phase tests; both exact 4/4 CI and 9 browser PASS. Evidence-head CI/merges and C17 CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C17",
-  "next_command": "Review C15 and C16 evidence head CI, merge in order, verify C17 independently",
-  "continuation": "C16 heuristic uncalibrated; C17 exact lineage gate candidate."
+  "next_command": "Review C15/C16 evidence-head CI and merge; verify C17 exact CI before acceptance",
+  "continuation": "C17 adds source binding to C16 inference; no protected paths changed."
 }

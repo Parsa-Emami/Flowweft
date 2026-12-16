@@ -1507,7 +1507,7 @@
       "id": "C17",
       "stage": "domain",
       "title": "feat(lineage): bind inference to exact source and detector",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C16"
       ],

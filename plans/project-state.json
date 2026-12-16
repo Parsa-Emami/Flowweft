@@ -23,7 +23,8 @@
     "C13 candidate: authenticated normalized checkpoint, owner CLI, revision-guarded commit and restart/replay; exact acceptance pending",
     "C14 candidate: bounded read-only DuckDB query projection, exact observed aggregates, deterministic limits, cancellation and authorized CLI; acceptance pending",
     "C15 candidate: deterministic versioned feature rows, exact rational calculations, semantic table hash and partition provenance, owner CLI; acceptance pending",
-    "C16 candidate: exact median/MAD statistical inference, non-overlapping windows, thresholds and score, immutable provenance, local owner CLI; acceptance pending"
+    "C16 candidate: exact median/MAD statistical inference, non-overlapping windows, thresholds and score, immutable provenance, local owner CLI; acceptance pending",
+    "C17 candidate: frozen schema and exact feature/source/detector lineage gate, read-only inference bindings; acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
   "next_task": "C17",

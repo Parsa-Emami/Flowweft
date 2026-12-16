@@ -131,7 +131,7 @@ def derive_row(observed: dict) -> FeatureRow:
 def extract_features(store: ParquetStore, token: str | None, *,
                      schema_id: str = SCHEMA_ID, schema_version: int = SCHEMA_VERSION,
                      timeout_ms: int = analytics.MAX_TIMEOUT_MS,
-                     cancelled: Event | None = None) -> FeatureReceipt:
+                     cancelled: Event | None = None, _lineage: dict | None = None) -> FeatureReceipt:
     schema = feature_schema(schema_id, schema_version)
     store.authority.consume(token, store.workspace, SCHEMA_SCOPE, "features")
     if type(timeout_ms) is not int or not 1 <= timeout_ms <= analytics.MAX_TIMEOUT_MS:
@@ -140,7 +140,7 @@ def extract_features(store: ParquetStore, token: str | None, *,
     budget.check()
     # This uses C14's verified, bounded Parquet snapshot. It never reads a
     # caller-controlled file or SQL string, or treats a projection as authority.
-    table, revision, ids, input_rows, unique, duplicates = analytics._snapshot(store, budget)
+    table, revision, ids, input_rows, unique, duplicates = analytics._snapshot(store, budget, lineage=_lineage)
     if unique > MAX_FEATURE_ROWS:
         raise StorageError("FEATURE_INPUT_LIMIT")
     schema_hash = digest(canonical(schema))
