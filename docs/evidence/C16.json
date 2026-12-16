@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-16",
+  "commit_id": "C16",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Exact transport-specific median/MAD baseline, nonoverlapping windows, explainable measured threshold and score, no future leakage and restart reproducibility",
+  "implementation_commit": "448bbb9e7c14a39815723130540ddfa60888da05",
+  "tested_merge_commit": "59bdbfb12dffd08258560f268e8ce7a305269650",
+  "source_tree": "79dbb0dac93683f64150089a8f06b60de754b994",
+  "source_identity": "sha256:49e80325176f23ad2ce4de2138c9175ebe6e11d1a7367a44b2408fcfc2efdd56",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "Linux x86_64 GitHub-hosted runner; C28 hardware profile unmeasured",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C16/README.md",
+        "bytes": 271,
+        "sha256": "e51509e9642c4a0932e2f0aa5049472fb5fd6e1c1e3f186f96bf08db87f78cd7"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C16/cases.json",
+        "bytes": 1328,
+        "sha256": "80f40404a12a973041eee1fd2514b8b70890ecbcb543c6b24709bb6b9464e47c"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49730477930,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730477930"
+    },
+    {
+      "command": "uv run --frozen python scripts/run_engine_tests.py",
+      "exit_code": 0,
+      "workflow_run_id": 49730477930,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730477930"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49730477930,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730477930"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49730477930,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730477930"
+    }
+  ],
+  "results": {
+    "python_tests": 249,
+    "phase_tests": 19,
+    "browser_tests": 9,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "runtime_artifact": {
+      "id": 16967713398,
+      "digest": "sha256:06788e8c5ad2fa53a30b245184d58da1054aa8728c1caee21e78ade49479d847"
+    },
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49730477937,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730477937"
+    },
+    {
+      "id": 49730477861,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730477861"
+    },
+    {
+      "id": 49730477930,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730477930"
+    },
+    {
+      "id": 49730477952,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49730477952"
+    }
+  ],
+  "limitations": [
+    "Fixed uncalibrated heuristic, not attack confirmation; local CLI only. C15 acceptance metadata synchronized; new evidence head CI and dependency merge required."
+  ],
+  "next_task": "C17"
+}

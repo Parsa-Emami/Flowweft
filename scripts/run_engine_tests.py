@@ -25,6 +25,7 @@ REQUIRED = {
     "tests/test_jobs.py",
     "tests/test_query.py",
     "tests/test_features.py",
+    "tests/test_baseline.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
@@ -41,6 +42,7 @@ MINIMUM = {
     "tests/test_jobs.py": 16,
     "tests/test_query.py": 23,
     "tests/test_features.py": 21,
+    "tests/test_baseline.py": 19,
 }
 
 
