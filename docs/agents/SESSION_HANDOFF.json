@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "2e6376ff618f9a38d662612163ea1636d34427c9",
-  "scope": "C15 candidate synchronized with verified C14 acceptance",
+  "base_commit": "5784ebec76ea4d0aacce3c6197fa69b3b06182da",
+  "scope": "C15 exact feature acceptance recorded; C14 merged",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -17,13 +17,14 @@
     "C11",
     "C12",
     "C13",
-    "C14"
+    "C14",
+    "C15"
   ],
   "commands": [],
-  "validation_results": "C14 exact 4/4 CI, 209 Python, 23 query tests and 9 browser PASS. C14 evidence-head CI and C15 exact CI pending.",
+  "validation_results": "C15 4/4 CI, 230 Python, 21 phase tests, 9 browser and clean clone PASS; evidence head CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C15",
-  "next_command": "Review C14 evidence head CI and merge, verify C15 exact CI",
-  "continuation": "C15 not verified until exact acceptance; no protected paths changed."
+  "next_task": "C16",
+  "next_command": "Review C15 evidence head CI and merge; verify C16",
+  "continuation": "C16 must independently pass exact acceptance."
 }
