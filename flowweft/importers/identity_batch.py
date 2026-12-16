@@ -64,7 +64,7 @@ def build_batch(source: bytes, descriptor: object, budget: Budget | None = None)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("commit", "summary", "coverage"))
+    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary"))
     parser.add_argument("--store", type=Path, required=True, help="Existing private 0700 store")
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--input-root", type=Path)
@@ -74,8 +74,11 @@ def main() -> int:
     args = parser.parse_args()
     try:
         authority = LocalAuthority()
-        store = MetadataStore(args.store, args.workspace, authority)
-        if args.action == "summary":
+        from flowweft.storage.parquet import ParquetStore
+        store = ParquetStore(args.store, args.workspace, authority)
+        if args.action == "partition-summary":
+            receipt = store.partition_summary(authority.issue(args.workspace, "recover", "recover"))
+        elif args.action == "summary":
             receipt = store.identity_summary(authority.issue(args.workspace, "recover", "recover"))
         elif args.action == "coverage":
             if not args.batch:
@@ -89,10 +92,14 @@ def main() -> int:
             if descriptor["workspace_id"] != args.workspace:
                 raise StorageError("ACCESS_DENIED")
             source = read_private_input(args.input_root, args.source, MAX_UPLOAD_BYTES)
-            result = build_batch(source, descriptor)
             operation = "identity-" + hashlib.sha256(canonical(descriptor)).hexdigest()
-            receipt = store.commit(authority.issue(args.workspace, operation, "commit"), operation,
-                                   descriptor, result, source)
+            if args.action == "partition-commit":
+                receipt = store.commit_partition(authority.issue(args.workspace, operation, "commit"),
+                                                 operation, descriptor, source)
+            else:
+                result = build_batch(source, descriptor)
+                receipt = store.commit(authority.issue(args.workspace, operation, "commit"), operation,
+                                       descriptor, result, source)
         print(json.dumps(receipt, sort_keys=True))
         return 0
     except (ContractError, IdentityError, RowError, UploadError, SchemaError, StorageError) as error:

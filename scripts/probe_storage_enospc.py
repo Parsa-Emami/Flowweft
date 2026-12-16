@@ -33,9 +33,19 @@ def main() -> None:
     batch, result, source = synthetic_batch()
     ws = batch["workspace_id"]
     auth = LocalAuthority()
-    store = MetadataStore(root, ws, auth)
+    partitioned = sys.argv[2:] == ["--parquet"]
+    if sys.argv[2:] not in ([], ["--parquet"]):
+        raise SystemExit("Unknown probe mode")
+    if partitioned:
+        from flowweft.storage.parquet import ParquetStore
+        store_type = ParquetStore
+    else:
+        store_type = MetadataStore
+    store = store_type(root, ws, auth)
 
     def commit(operation, descriptor, output):
+        if partitioned:
+            return store.commit_partition(auth.issue(ws, operation, "commit"), operation, descriptor, source)
         return store.commit(auth.issue(ws, operation, "commit"), operation, descriptor, output, source)
 
     first = commit("enospc-first", batch, result)
@@ -73,17 +83,23 @@ def main() -> None:
     finally:
         filler.unlink(missing_ok=True)
     fresh = LocalAuthority()
-    reopened = MetadataStore(root, ws, fresh)
+    reopened = store_type(root, ws, fresh)
     recovered = reopened.recover(fresh.issue(ws, "recover", "recover"))
     assert recovered["revision"] == first["revision"] == 1
     assert not list(root.glob("stage-*"))
-    receipt = reopened.commit(fresh.issue(ws, "enospc-second", "commit"), "enospc-second",
-                              batch, result, source)
+    def retry():
+        grant = fresh.issue(ws, "enospc-second", "commit")
+        if partitioned:
+            return reopened.commit_partition(grant, "enospc-second", batch, source)
+        return reopened.commit(grant, "enospc-second", batch, result, source)
+    receipt = retry()
     assert receipt["revision"] == 2
-    replay = reopened.commit(fresh.issue(ws, "enospc-second", "commit"), "enospc-second",
-                             batch, result, source)
+    replay = retry()
+    if partitioned:
+        assert reopened.partition_summary(fresh.issue(ws, "recover", "recover"))["partition_count"] == 2
+        assert replay["partition_id"] == receipt["partition_id"]
     assert replay["status"] == "replayed" and replay["revision"] == 2
-    print(json.dumps({"probe": "C05_REAL_ENOSPC", "passed": True, "filesystem": "isolated-tmpfs",
+    print(json.dumps({"probe": "C12_REAL_ENOSPC" if partitioned else "C05_REAL_ENOSPC", "passed": True, "filesystem": "isolated-tmpfs",
                       "capacity_bytes": fs.f_blocks * fs.f_frsize, "filled_bytes": written,
                       "kernel_errno": "ENOSPC", "failed_commit": "STORAGE_FULL",
                       "prior_revision": 1, "recovered_revision": 1, "retry_revision": 2,

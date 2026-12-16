@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
-  "date": "2026-12-15",
-  "base_commit": "3bd218cf4d9371afb372371b36d454a239f0b8c1",
-  "scope": "Preserve individually accepted C07 on main and C08-C11 exact-tree evidence; reconcile concurrent merge without changing executable source.",
+  "date": "2026-12-16",
+  "base_commit": "4d2689a922fc866defe9bd2792e6a96229ae07e4",
+  "scope": "C12 exact source acceptance recorded",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -14,13 +14,14 @@
     "C08",
     "C09",
     "C10",
-    "C11"
+    "C11",
+    "C12"
   ],
   "commands": [],
-  "validation_results": "C07-C11 historical acceptance 20/20; final b17a5c8 CI 4/4 passed. Main advanced to verified C07. Reconciled merge requires fresh CI.",
+  "validation_results": "C12 4/4 CI; 169 Python, 9 browser, real kernel ENOSPC, clean clone PASS. Evidence head CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C12",
-  "next_command": "Review exact evidence-head CI and merge C07-C11 atomically to main; only then begin C12.",
-  "continuation": "Preserve phase evidence and all merged history; do not claim release readiness. Browser storage write remains synthetic-owner scoped."
+  "next_task": "C13",
+  "next_command": "Verify C12 evidence head CI and merge; validate C13 checkpoint candidate",
+  "continuation": "No C13 verified claim before exact CI and dependency merge."
 }

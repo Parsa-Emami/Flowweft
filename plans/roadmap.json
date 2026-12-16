@@ -1047,7 +1047,7 @@
       "id": "C12",
       "stage": "domain",
       "title": "feat(parquet): commit immutable partition manifests",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C11"
       ],
