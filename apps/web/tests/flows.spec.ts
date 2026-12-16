@@ -34,7 +34,7 @@ test('real 360px review keeps analyst labels and statistical findings separate',
     const panel=page.getByLabel('Private committed data');
     await panel.getByLabel('Private read grant').fill(mint());
     const button=panel.getByRole('button',{name:'Read authorized page'});await button.focus();await button.press('Enter');
-    const review=panel.getByLabel('Flow review');
+    const review=panel.getByRole('region',{name:'Flow review',exact:true});
     await expect(review.getByLabel('Statistical inference counts')).toContainText('Statistical anomaly: 2');
     await expect(review.getByLabel('Analyst classification counts')).toContainText('Confirmed attack (analyst): 1');
     const table=review.getByRole('table',{name:'Flow review table'});
@@ -55,7 +55,7 @@ test('real 360px review keeps analyst labels and statistical findings separate',
     });
     await panel.getByLabel('Private read grant').fill(mint());await button.click();
     const explanation=review.getByText('Explain finding',{exact:true}).first();await explanation.click();
-    await expect(review).toContainText(sentinel);await expect(review.locator('img')).toHaveCount(0);expect(dialogs).toBe(0);
+    await expect(review.getByText(sentinel,{exact:true})).toBeVisible();await expect(review.locator('img')).toHaveCount(0);expect(dialogs).toBe(0);
   }finally{child.kill('SIGTERM');await exited;rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -70,7 +70,7 @@ test('private review failures and cancellation do not retain data at 360px',asyn
   await page.unroute('**/api/v1/private/read');
   await page.route('**/api/v1/private/read',async route=>{await new Promise(resolve=>setTimeout(resolve,1000));await route.abort().catch(()=>{});});
   await token.fill('a'.repeat(64));await button.click();await panel.getByRole('button',{name:'Cancel private read'}).click();
-  await expect(panel.getByRole('alert')).toContainText('CANCELLED');await expect(panel.getByLabel('Flow review')).toHaveCount(0);
+  await expect(panel.getByRole('alert')).toContainText('CANCELLED');await expect(panel.getByRole('region',{name:'Flow review',exact:true})).toHaveCount(0);
   await page.route('**/api/v1/version',route=>route.abort());await page.reload();
   await expect(panel).toContainText('Local engine unavailable');await expect(button).toBeDisabled();
 });
