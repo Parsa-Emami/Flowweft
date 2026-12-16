@@ -25,6 +25,7 @@ from starlette.requests import ClientDisconnect
 from flowweft.contracts import Budget, ContractError, decode_descriptor, validate_input
 from flowweft.core.normalize import NormalizationPreview
 from flowweft.core.identity import BatchIdentity, IdentityError
+from flowweft.core.readiness import readiness_report
 from flowweft.importers.schema import MAX_LINE_BYTES, MAX_SAMPLE_BYTES, SchemaError, map_schema
 
 MAX_UPLOAD_BYTES = 16 * 1024 * 1024
@@ -166,9 +167,9 @@ def inspect_staged(source: BinaryIO, descriptor: dict, budget: Budget,
     return count
 
 
-async def receive_upload(request: Request, descriptor: dict, *, normalize: bool = False, identify: bool = False) -> UploadReceipt | dict:
+async def receive_upload(request: Request, descriptor: dict, *, normalize: bool = False, identify: bool = False, readiness: bool = False) -> UploadReceipt | dict:
     """Stream to a private anonymous/unlinked temporary file on Linux."""
-    preview = BatchIdentity(descriptor) if identify else NormalizationPreview(descriptor) if normalize else None
+    preview = BatchIdentity(descriptor) if identify or readiness else NormalizationPreview(descriptor) if normalize else None
     total = 0
     digest = hashlib.sha256()
     deadline = monotonic() + MAX_UPLOAD_SECONDS
@@ -195,7 +196,8 @@ async def receive_upload(request: Request, descriptor: dict, *, normalize: bool 
                 staged.flush()
                 count = inspect_staged(staged, descriptor, Budget(deadline), preview)
                 # Complete identity result validation before the final deadline/disconnect check.
-                identity_receipt = preview.receipt(count, Budget(deadline)) if isinstance(preview, BatchIdentity) else None
+                identity_receipt = (readiness_report(preview, count, Budget(deadline)) if readiness else
+                                    preview.receipt(count, Budget(deadline))) if isinstance(preview, BatchIdentity) else None
                 if await request.is_disconnected():
                     raise UploadError("CANCELLED")
                 if monotonic() >= deadline:
@@ -219,6 +221,7 @@ async def receive_upload(request: Request, descriptor: dict, *, normalize: bool 
     }
 
 
+@router.post("/api/v1/import/readiness")
 @router.post("/api/v1/import/identity")
 @router.post("/api/v1/import/normalize")
 @router.post("/api/v1/import/upload")
@@ -226,10 +229,13 @@ async def upload(request: Request) -> JSONResponse:
     global _active
     normalize = request.url.path == "/api/v1/import/normalize"
     identify = request.url.path == "/api/v1/import/identity"
+    readiness = request.url.path == "/api/v1/import/readiness"
 
     def fail(code, status):
         result = rejection(code)
-        if identify:
+        if readiness:
+            result.update(kind="readiness-error", scope="readiness-only")
+        elif identify:
             result.update(kind="identity-error", scope="identity-only")
         elif normalize:
             result.update(kind="normalization-error", scope="normalization-only")
@@ -261,7 +267,20 @@ async def upload(request: Request) -> JSONResponse:
     # No await between check and increment; one Uvicorn worker is the C03 profile.
     _active += 1
     try:
-        receipt = await receive_upload(request, descriptor, normalize=normalize, identify=identify)
+        receipt = await receive_upload(request, descriptor, normalize=normalize, identify=identify, readiness=readiness)
+        if readiness:
+            # Preview arithmetic does not depend on DuckDB, but readiness must
+            # not imply the processing providers are available when they are not.
+            from flowweft.http.app import probe_providers
+            try:
+                async with asyncio.timeout(3):
+                    ready, code = await asyncio.to_thread(probe_providers)
+            except TimeoutError:
+                return fail("ENGINE_PROVIDER_UNAVAILABLE", 503)
+            if not ready:
+                return fail(code or "ENGINE_PROVIDER_UNAVAILABLE", 503)
+            if await request.is_disconnected():
+                return fail("CANCELLED", 408)
         return JSONResponse(receipt, headers={"Cache-Control": "no-store"})
     except (UploadError, SchemaError, ContractError, IdentityError) as error:
         status = {
