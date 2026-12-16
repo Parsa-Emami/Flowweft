@@ -202,10 +202,10 @@
     },
     {
       "id": "C23",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "C23 candidate committed: closed pseudonymous projection of authenticated, reproduced C22 reports; 18 test cases; stacked on C22 PR #38, whose original head CI passed 4/4. Formal C22 evidence and merge and C23 CI pending."
     },
     {
       "id": "C24",
