@@ -119,7 +119,7 @@ def read_private_file(path: Path, limit: int) -> bytes:
 def _build(store: ParquetStore, window: dict, revision: int | None = None) -> dict:
     if not isinstance(window, dict) or set(window) != {"baseline_start", "baseline_end", "evaluation_end"}:
         raise StorageError("BASELINE_INVALID_WINDOW")
-    _window(**window)
+    _window(window['baseline_start'], window['baseline_end'], window['evaluation_end'])
     with store._locked() as fd:
         if MANIFEST not in os.listdir(fd):
             raise StorageError("REPORT_EVIDENCE_MISSING")
@@ -319,7 +319,14 @@ class ReportAuthority:
                                          self.key, self.workspace, now=None)
                 if result["revision"] <= previous["report"]["revision"]:
                     raise StorageError("REPORT_STALE_OR_REPLAYED")
-            _authenticate(raw, self.key, self.workspace, now=int(self.clock()))
+                incoming = _authenticate(raw, self.key, self.workspace, now=int(self.clock()))
+                prior = previous["report"]["batches"]
+                if not isinstance(prior, list) or len(prior) != previous["report"]["revision"]:
+                    raise StorageError("REPORT_EVIDENCE_MISSING")
+                if canonical(incoming["report"]["batches"][:len(prior)]) != canonical(prior):
+                    raise StorageError("REPORT_HISTORY_CONFLICT")
+            else:
+                _authenticate(raw, self.key, self.workspace, now=int(self.clock()))
             stages = [n for n in names if STAGE.fullmatch(n)]
             for name in stages:
                 item = os.open(name, os.O_RDONLY | os.O_NONBLOCK | NOFOLLOW, dir_fd=fd)

@@ -123,7 +123,7 @@ def test_signed_false_evidence_cannot_reproduce(setup,damage):
         value["statistical_inference"]["findings"][0]["observed_measurement"]="999"
     else:
         b["coverage"]["received_rows"]=1
-    with pytest.raises((StorageError,ValueError),match="REPORT_REPRODUCTION_MISMATCH|SOURCE_SIZE_MISMATCH|SOURCE_DIGEST_MISMATCH|FLOW_SCHEMA_MAPPING_REQUIRED"):
+    with pytest.raises(StorageError,match="REPORT_REPRODUCTION_MISMATCH|SOURCE_SIZE_MISMATCH|SOURCE_DIGEST_MISMATCH|FLOW_SCHEMA_MAPPING_REQUIRED"):
         adapter.verify(signed(value,private),public,WS,now=NOW)
 
 
@@ -228,3 +228,33 @@ def test_real_cli_build_verify_accept(setup,tmp_path):
     assert json.loads(subprocess.check_output([*args,"verify",*common],timeout=30))["reproduced"]
     assert json.loads(subprocess.check_output([*args,"accept",*common,"--accepted-root",str(root)],timeout=30))["accepted"]
     assert (root/adapter.ACCEPTED).read_bytes()==raw
+
+
+def test_newer_signed_fork_cannot_replace_accepted_history(setup,tmp_path):
+    _,private,public,root,value=setup
+    original=signed(value,private)
+    authority=adapter.ReportAuthority(root,WS,public,clock=lambda:NOW)
+    authority.accept(original)
+    other=provision(tmp_path,"fork")
+    put(other,history=[91,95,100,105,110])
+    desc,_,raw=synthetic_batch()
+    other[2].commit_partition(other[1].issue(WS,"second","commit"),"second",{**desc,"batch_id":"second"},raw)
+    fork=signed(report(other,2),private)
+    assert adapter.verify(fork,public,WS,now=NOW)["reproduced"]
+    with pytest.raises(StorageError,match="REPORT_HISTORY_CONFLICT"):
+        authority.accept(fork)
+    assert (root/adapter.ACCEPTED).read_bytes()==original
+
+
+def test_missing_and_unsafe_key_files_are_not_accepted(tmp_path):
+    with pytest.raises(StorageError,match="REPORT_EVIDENCE_MISSING"):
+        adapter.read_private_file(tmp_path/"missing.der",adapter.MAX_KEY)
+    private,_=keys()
+    key=tmp_path/"key.der";key.write_bytes(private);key.chmod(0o644)
+    with pytest.raises(StorageError,match="UNSAFE_STORAGE_PATH"):
+        adapter.read_private_file(key,adapter.MAX_KEY)
+    key.chmod(0o600)
+    alias=tmp_path/"alias.der";alias.symlink_to(key)
+    with pytest.raises(StorageError,match="REPORT_EVIDENCE_MISSING"):
+        adapter.read_private_file(alias,adapter.MAX_KEY)
+    assert adapter.read_private_file(key,adapter.MAX_KEY)==private

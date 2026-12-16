@@ -54,7 +54,7 @@ MINIMUM = {
     "tests/test_api.py": 21,
     "tests/test_readiness.py": 12,
     "tests/test_review.py": 7,
-    "tests/test_export.py": 20,
+    "tests/test_export.py": 22,
 }
 
 
