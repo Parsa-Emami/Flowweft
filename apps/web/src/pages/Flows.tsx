@@ -85,7 +85,7 @@ export function Flows({page}:{page:ReviewPage}){
       <CountBars title="Statistical inference counts" counts={statCounts}/>
       <CountBars title="Analyst classification counts" counts={labelCounts}/>
       <table aria-label="Flow review table" className="quality-table"><thead><tr><th scope="col">Observed flow</th><th scope="col">Statistical inference</th><th scope="col">Analyst classification</th></tr></thead>
-        <tbody>{rows.map(r=><tr key={r.observed.flow_id}><th scope="row"><time>{r.observed.event_time_utc}</time><br/>{r.observed.transport} · {BigInt(r.observed.orig_bytes)+BigInt(r.observed.resp_bytes)} bytes
+        <tbody>{rows.map(r=><tr key={r.observed.flow_id}><th scope="row"><time>{r.observed.event_time_utc}</time><br/>{r.observed.transport} · {(BigInt(r.observed.orig_bytes)+BigInt(r.observed.resp_bytes)).toString()} bytes
           <details><summary>Inspect flow</summary><p>Flow ID: {r.observed.flow_id}</p><p>{r.observed.src_ip}:{r.observed.src_port} → {r.observed.dst_ip}:{r.observed.dst_port}</p>
           <p>Duration: {r.observed.duration_ms} ms · Origin: {r.observed.orig_bytes} bytes / {r.observed.orig_packets} packets · Response: {r.observed.resp_bytes} bytes / {r.observed.resp_packets} packets</p></details></th>
           <td>{inference(r.inference_status)}{r.inference&&<details><summary>Explain finding</summary><p>{r.inference.explanation}</p><p>Measurement: {r.inference.observed_measurement} bytes; threshold: {rational(r.inference.threshold)} bytes; score: {rational(r.inference.score)}</p>

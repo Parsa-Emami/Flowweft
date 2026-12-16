@@ -7,7 +7,7 @@ import pytest
 
 from flowweft.http import api
 from flowweft.labels.service import LabelService
-from flowweft.storage.metadata import StorageError
+from flowweft.storage.metadata import StorageError, canonical
 from test_api import invoke
 from test_baseline import provision, put, detect, WS, WINDOW
 
@@ -100,7 +100,7 @@ def test_provider_failure_and_corrupt_label_no_partial_success(setup,monkeypatch
     label(setup,out["items"][0]["observed"]["flow_id"])
     journal=labels/"labels.json"; original=journal.read_bytes()
     state=json.loads(original); state["events"][0]["request"]["classification"]="benign"
-    journal.write_text(json.dumps(state))
+    journal.write_bytes(canonical(state))
     assert invoke({"grant":grant(setup,label_revision=1)})[1]["error_code"]=="LABEL_JOURNAL_CORRUPT"
     journal.write_bytes(original)
     from flowweft.analytics import query
