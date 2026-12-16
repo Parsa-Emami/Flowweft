@@ -12,7 +12,7 @@ from time import monotonic
 from typing import TypedDict
 
 from flowweft.core.identity import FlowIndex, IdentityError
-from flowweft.storage.metadata import MANIFEST, StorageError, digest
+from flowweft.storage.metadata import MANIFEST, StorageError, canonical, digest
 from flowweft.storage.parquet import ParquetStore, MAX_PARTITION, _provider
 
 DUCKDB_VERSION = "2.0.1"
@@ -133,12 +133,15 @@ def _execute(connection, duckdb, sql: str, params: list, budget: QueryBudget):
     return rows
 
 
-def _snapshot(store: ParquetStore, budget: QueryBudget):
+def _snapshot(store: ParquetStore, budget: QueryBudget, *, lineage: dict | None = None):
     """Capture immutable data and provenance under one existing writer lock."""
     pa, pq = _provider()
     index = FlowIndex(limit=MAX_INPUT_ROWS)
     facts = []
     partition_ids = []
+    if lineage is not None:
+        lineage.clear()
+        lineage.update(partitions=[], observations={})
     with store._locked() as fd:
         budget.check()
         import os
@@ -162,6 +165,9 @@ def _snapshot(store: ParquetStore, budget: QueryBudget):
             if len(raw) != record["partition_size"] or digest(raw) != key:
                 raise StorageError("STORAGE_CORRUPT")
             partition_ids.append(key)
+            if lineage is not None:
+                lineage["partitions"].append({"partition_id": key, **{field: record[field] for field in (
+                    "batch_id", "revision", "source_sha256", "result_sha256", "partition_rows")}})
             table = pq.ParquetFile(pa.BufferReader(raw)).read(use_threads=False)
             budget.check()
             for row in table.to_pylist():
@@ -176,7 +182,15 @@ def _snapshot(store: ParquetStore, budget: QueryBudget):
                 except IdentityError as error:
                     raise StorageError(error.code) from None
                 if unique:
-                    facts.append({key: row[key] for key in PROJECTION})
+                    observed = {key: row[key] for key in PROJECTION}
+                    facts.append(observed)
+                    if lineage is not None:
+                        lineage["observations"][row["flow_id"]] = {
+                            **{field: row[field] for field in ("workspace_id", "data_source_id", "batch_id",
+                                "input_digest_sha256", "mapping_version", "parser_version", "source_row_number")},
+                            "partition_id": record["partition_sha256"], "result_sha256": record["result_sha256"],
+                            "observed_fact_sha256": digest(canonical(observed)),
+                        }
         if index.count + index.duplicates != input_rows:
             raise StorageError("STORAGE_CORRUPT")
         revision = state["revision"]

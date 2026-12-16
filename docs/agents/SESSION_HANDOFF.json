@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "c87a82dc7e23f1ded6392cb812e2e2c256dc73db",
-  "scope": "C16 exact acceptance recorded and synchronized with C15",
+  "base_commit": "29e81e43c318c7fa6cce9d7b0f03042dfeeb93e0",
+  "scope": "C17 exact lineage acceptance recorded; C16 merged",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -19,13 +19,14 @@
     "C13",
     "C14",
     "C15",
-    "C16"
+    "C16",
+    "C17"
   ],
   "commands": [],
-  "validation_results": "C15 230 and C16 249 Python, respective phase tests 21 and 19, 4/4 CI each, 9 browser PASS; new evidence head CI pending.",
+  "validation_results": "C17 4/4 CI, 270 Python, 21 phase tests, 9 browser and clean clone PASS; evidence head CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C17",
-  "next_command": "Review C15 and C16 evidence head CI, merge in order, verify C17 independently",
-  "continuation": "C16 heuristic uncalibrated; C17 exact lineage gate candidate."
+  "next_task": "C18",
+  "next_command": "Review C17 evidence head CI and merge; independently verify C18",
+  "continuation": "C18 analyst labels must remain separate from immutable flows and split metadata."
 }

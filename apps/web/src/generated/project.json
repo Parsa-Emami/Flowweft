@@ -214,7 +214,7 @@
       "id": "C17",
       "title": "feat(lineage): bind inference to exact source and detector",
       "stage": "domain",
-      "status": "planned",
+      "status": "verified",
       "acceptance": [
         "Missing or mismatched feature schema prevents inference."
       ],

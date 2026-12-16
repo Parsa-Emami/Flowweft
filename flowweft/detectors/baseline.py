@@ -11,6 +11,7 @@ from typing import TypedDict
 
 from flowweft.analytics import query as analytics
 from flowweft.features.extract import extract_features, SCHEMA_SCOPE
+from flowweft.core.lineage import bind_features
 from flowweft.storage.metadata import StorageError, canonical, digest
 from flowweft.storage.parquet import ParquetStore
 
@@ -91,10 +92,18 @@ def detect(store: ParquetStore, token: str | None, *, baseline_start: str,
     budget = analytics.QueryBudget(monotonic() + timeout_ms / 1000, cancelled or Event())
     budget.check()
     # Trusted in-process delegation occurs only after the detector grant is consumed.
+    capture: dict = {}
     features = extract_features(
         store, store.authority.issue(store.workspace, SCHEMA_SCOPE, "features"),
-        timeout_ms=timeout_ms, cancelled=budget.cancelled,
+        timeout_ms=timeout_ms, cancelled=budget.cancelled, _lineage=capture,
     )
+    binding = bind_features(features, capture, store.workspace, check=budget.check)
+    binding_hash = digest(canonical(binding))
+    policy = {"detector_id": DETECTOR_ID, "detector_version": VERSION, "metric": "total_bytes",
+              "grouping": "transport", "center": "median", "deviation": "MAD",
+              "multiplier": 3, "scale_floor_bytes": 1, "minimum_samples": MIN_SAMPLES,
+              "comparison": "strict-greater-than", "window": "adjacent-half-open"}
+    policy_hash = digest(canonical(policy))
     budget.check()
     groups: dict[str, list[int]] = {}
     evaluation = []
@@ -153,6 +162,8 @@ def detect(store: ParquetStore, token: str | None, *, baseline_start: str,
                                      "feature_schema_sha256": features["feature_schema_sha256"],
                                      "feature_table_sha256": features["feature_table_sha256"],
                                      "partition_ids": features["partition_ids"],
+                                     "source_binding_sha256": binding_hash,
+                                     "detector_policy_sha256": policy_hash,
                                      "finding": finding}))
         if len(findings) >= MAX_FINDINGS:
             raise StorageError("BASELINE_OUTPUT_LIMIT")
@@ -165,6 +176,10 @@ def detect(store: ParquetStore, token: str | None, *, baseline_start: str,
         "partition_ids": features["partition_ids"],
         "feature_schema_sha256": features["feature_schema_sha256"],
         "feature_table_sha256": features["feature_table_sha256"],
+        "lineage": {"schema_version": 1, "source_binding_sha256": binding_hash,
+                    "detector_policy_sha256": policy_hash, "detector_policy": policy,
+                    "partitions": binding["partitions"],
+                    "finding_sources": {f["flow_id"]: binding["observations"][f["flow_id"]] for f in findings}},
         "window": window, "minimum_samples": MIN_SAMPLES,
         "baseline_sample_count": sum(map(len, groups.values())),
         "evaluated_count": evaluated, "skipped_insufficient_history": skipped,
