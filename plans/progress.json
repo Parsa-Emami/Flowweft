@@ -150,10 +150,12 @@
     },
     {
       "id": "C17",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Candidate: frozen feature-schema gate before inference, same locked snapshot source references, exact table/observation validation, detector policy and inference binding hash. C15-C16 evidence recorded; final merges and exact C17 CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C17.json"
+      ],
+      "source_identity": "sha256:8b0f567a314f84d0ecd0e2625f707dd6349d529d0da883755fb4a92c857370a3",
+      "notes": "Exact C17 CI 4/4; 270 Python (21 lineage tests), 9 browser, clean clone, schema gate and exact source binding passed."
     },
     {
       "id": "C18",
