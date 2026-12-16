@@ -228,3 +228,27 @@ def test_scope_cancellation_and_output_limit(storage, monkeypatch):
     monkeypatch.setattr(adapter, "MAX_FINDINGS", 1)
     with pytest.raises(StorageError, match="BASELINE_OUTPUT_LIMIT"):
         detect(storage)
+
+
+def test_even_history_exact_fraction_and_boundary(storage):
+    # median 100.5, MAD 1.5, threshold 105 exactly
+    put(storage, history=[98,99,100,101,102,103], evaluation=[105,106])
+    out = detect(storage)
+    assert out["evaluated_count"] == 2 and out["finding_count"] == 1
+    finding = out["findings"][0]
+    assert finding["baseline"]["median"] == {"numerator": "201", "denominator": "2"}
+    assert finding["baseline"]["mad"] == {"numerator": "3", "denominator": "2"}
+    assert finding["threshold"] == {"numerator": "105", "denominator": "1"}
+    assert finding["observed_measurement"] == "106"
+    assert finding["score"] == {"numerator": "11", "denominator": "3"}
+
+
+def test_baseline_models_are_protocol_specific(storage):
+    extra = [(i, 1000+i*10, "udp") for i in range(5)] + [(12, 1081, "udp")]
+    put(storage, extra=extra)
+    out = detect(storage)
+    udp = [f for f in out["findings"] if f["transport"] == "udp"]
+    assert len(udp) == 1
+    assert udp[0]["threshold"] == {"numerator": "1050", "denominator": "1"}
+    assert udp[0]["baseline"]["sample_count"] == 5
+    assert out["baseline_sample_count"] == 10 and out["evaluated_count"] == 4

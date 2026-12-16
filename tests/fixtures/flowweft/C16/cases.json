@@ -51,5 +51,31 @@
     "STORAGE_CORRUPT",
     "ACCESS_DENIED",
     "BASELINE_OUTPUT_LIMIT"
-  ]
+  ],
+  "even_history": {
+    "history": [
+      98,
+      99,
+      100,
+      101,
+      102,
+      103
+    ],
+    "evaluation": [
+      105,
+      106
+    ],
+    "median": {
+      "numerator": "201",
+      "denominator": "2"
+    },
+    "mad": {
+      "numerator": "3",
+      "denominator": "2"
+    },
+    "threshold": 105,
+    "findings": [
+      106
+    ]
+  }
 }
