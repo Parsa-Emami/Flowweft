@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-16",
+  "commit_id": "C18",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Separate local analyst classifications, exact source references, durable history, revision CAS, real SIGKILL recovery and immutable observation/inference invariant",
+  "implementation_commit": "974007cfd611d638999fef57902a03b2c9608593",
+  "tested_merge_commit": "255ddde0008b60b8c6be452832f7bbd75fa3cd51",
+  "source_tree": "df55da9b362638d87af2fa976cea6cc90f6e2f7e",
+  "source_identity": "sha256:618f87608f2d1d4f305303202fcfbfdd03efd0b8302a133833880f70f69b25fb",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "Linux x86_64 GitHub-hosted runner; C28 hardware profile unmeasured",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C18/README.md",
+        "bytes": 245,
+        "sha256": "795914e64f5fb0d1ab3ee033bdfd2b92e3f117ab7f87f540a409ff6a346bd9cd"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C18/cases.json",
+        "bytes": 608,
+        "sha256": "9e7eea6b037dc2e3176ee93ad7404f65983996f92c4d35dd5e228e0224fd0b07"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49732379033,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49732379033"
+    },
+    {
+      "command": "uv run --frozen python scripts/run_engine_tests.py",
+      "exit_code": 0,
+      "workflow_run_id": 49732379033,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49732379033"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49732379033,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49732379033"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49732379033,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49732379033"
+    }
+  ],
+  "results": {
+    "python_tests": 294,
+    "phase_tests": 24,
+    "browser_tests": 9,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "runtime_artifact": {
+      "id": 16969071483,
+      "digest": "sha256:7870fe7049ef93cd6b9f7d2cf8f775bcc50fb2485809f63984492ea41e194498"
+    },
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49732379201,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49732379201"
+    },
+    {
+      "id": 49732379041,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49732379041"
+    },
+    {
+      "id": 49732379114,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49732379114"
+    },
+    {
+      "id": 49732379033,
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49732379033"
+    }
+  ],
+  "limitations": [
+    "Local owner CLI; no dedicated browser label editor. No train/test store yet; separate sentinel test proves nonmutation, not actual split implementation. Injected label ENOSPC, not physical power-loss. Evidence head requires fresh CI."
+  ],
+  "next_task": "C19"
+}

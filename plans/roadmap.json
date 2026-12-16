@@ -1599,7 +1599,7 @@
       "id": "C18",
       "stage": "domain",
       "title": "feat(labels): record analyst classifications separately",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C17"
       ],
