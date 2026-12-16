@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "reference": {
+    "earliest": "2025-10-09T08:53:20.125Z",
+    "latest": "2025-10-09T08:53:22.500Z",
+    "checked": "2025-10-09T08:53:30.000Z",
+    "age_ms": 7500,
+    "unique": 3,
+    "rejected": 0
+  },
+  "mixed": {
+    "rejected": 1,
+    "reason": "INVALID_DURATION"
+  },
+  "negative": [
+    "SOURCE_DIGEST_MISMATCH",
+    "ROW_COUNT_MISMATCH",
+    "CANCELLED",
+    "ENGINE_PROVIDER_UNAVAILABLE"
+  ],
+  "mobile_width": 360
+}

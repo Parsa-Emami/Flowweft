@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "fe677188a2eb714a2b983955741adf66138b227f",
-  "scope": "C19 exact private API acceptance recorded; C18 merged",
+  "base_commit": "813fb69529ee2ff84118eb1e8d208992bdbfb323",
+  "scope": "C20 full-source import readiness candidate after C19 evidence",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -25,10 +25,10 @@
     "C19"
   ],
   "commands": [],
-  "validation_results": "C19 4/4 CI, 315 Python, 21 API tests, 10 browser and clean clone PASS; evidence head CI pending.",
+  "validation_results": "C18 merged; C19 exact 4/4 CI, 315 Python/21 API tests, 10 browser and clean clone PASS. C19 evidence head and C20 exact CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C20",
-  "next_command": "Review C19 evidence head CI and merge; verify C20 independently",
-  "continuation": "Local owner scope only; no protected paths changed."
+  "next_command": "Review C19 evidence head CI and merge; verify C20 engine/browser CI and record exact acceptance",
+  "continuation": "Read-only preview, no processing authorization or protected file changes. C21 separate anomaly/analyst labels UI remains planned."
 }

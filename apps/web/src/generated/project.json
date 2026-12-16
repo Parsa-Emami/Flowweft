@@ -250,7 +250,7 @@
       "id": "C20",
       "title": "feat(ui): guide mapping and show batch coverage",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "User sees units, rejected rows, data age and mapping preview before processing."
       ],

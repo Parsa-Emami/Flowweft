@@ -177,10 +177,10 @@
     },
     {
       "id": "C20",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: full-source mapping and quality preview, exact valid-event age, units, provider readiness, typed keyboard/table mobile UI and tests. C19 verified evidence; final merge and C20 CI pending."
     },
     {
       "id": "C21",

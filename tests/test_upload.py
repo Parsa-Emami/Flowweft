@@ -31,7 +31,7 @@ def header(value):
 
 
 def invoke(source, value=None, *, chunks=None, disconnect=False, extra=None,
-           query=b"", encoded=None):
+           query=b"", encoded=None, route="/api/v1/import/upload"):
     value = descriptor(source) if value is None else value
     messages = []
     parts = list(chunks if chunks is not None else [source])
@@ -49,7 +49,7 @@ def invoke(source, value=None, *, chunks=None, disconnect=False, extra=None,
         messages.append(message)
     scope = {"type": "http", "asgi": {"version": "3.0", "spec_version": "2.3"},
              "http_version": "1.1", "method": "POST", "scheme": "http",
-             "path": "/api/v1/import/upload", "raw_path": b"/api/v1/import/upload",
+             "path": route, "raw_path": route.encode(),
              "query_string": query, "headers": headers,
              "client": ("127.0.0.1", 40000), "server": ("127.0.0.1", 4174)}
     asyncio.run(app(scope, receive, send))

@@ -11,10 +11,11 @@ const mappingRoute = '/api/v1/import/schema';
 const uploadRoute = '/api/v1/import/upload';
 const normalizeRoute = '/api/v1/import/normalize';
 const identityRoute = '/api/v1/import/identity';
+const readinessRoute = '/api/v1/import/readiness';
 const maxUploadBytes = 16 * 1024 * 1024;
 const storageDemoRoute = '/api/v1/storage/demo/commit';
 const privateReadRoute = '/api/v1/private/read';
-const postRoutes = new Set([privateReadRoute, storageDemoRoute, contractRoute, mappingRoute, uploadRoute, normalizeRoute, identityRoute]);
+const postRoutes = new Set([privateReadRoute, storageDemoRoute, contractRoute, mappingRoute, uploadRoute, normalizeRoute, identityRoute, readinessRoute]);
 const maxContractBytes = 65536;
 const engineRoutes = new Set(['/api/v1/health', '/api/v1/version']);
 
@@ -104,7 +105,7 @@ function proxyUpload(req, res, target, reject, path) {
       res.setHeader('Connection', 'close'); reject(status, code);
     }
   }
-  const timer = setTimeout(() => stop(408, 'TIME_LIMIT_EXCEEDED'), 14000);
+  const timer = setTimeout(() => stop(408, 'TIME_LIMIT_EXCEEDED'), path === readinessRoute ? 17000 : 14000);
   req.on('data', chunk => {
     total += chunk.length;
     if (total > maxUploadBytes) stop(413, 'SIZE_LIMIT_EXCEEDED');
@@ -152,9 +153,9 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
       const isPrivate = path === privateReadRoute;
       const maximum = isDemo || isPrivate ? 256 : maxContractBytes;
       const reject = (status, error_code) => send(status, JSON.stringify({
-        schema_version: 1, kind: isPrivate ? 'private-api-error' : isDemo ? 'storage-demo-error' : path === identityRoute ? 'identity-error' : path === normalizeRoute ? 'normalization-error' : path === uploadRoute ? 'upload-error' : path === mappingRoute ? 'mapping-error' : 'validation-error', status: 'rejected', error_code,
-        ...(isDemo || isPrivate ? {} : { scope: path === identityRoute ? 'identity-only' : path === normalizeRoute ? 'normalization-only' : path === uploadRoute ? 'upload-only' : path === mappingRoute ? 'schema-only' : 'contract-only' }), committed: false,
-        ...([uploadRoute, normalizeRoute, identityRoute].includes(path) ? { retained: false } : {}),
+        schema_version: 1, kind: isPrivate ? 'private-api-error' : isDemo ? 'storage-demo-error' : path === readinessRoute ? 'readiness-error' : path === identityRoute ? 'identity-error' : path === normalizeRoute ? 'normalization-error' : path === uploadRoute ? 'upload-error' : path === mappingRoute ? 'mapping-error' : 'validation-error', status: 'rejected', error_code,
+        ...(isDemo || isPrivate ? {} : { scope: path === readinessRoute ? 'readiness-only' : path === identityRoute ? 'identity-only' : path === normalizeRoute ? 'normalization-only' : path === uploadRoute ? 'upload-only' : path === mappingRoute ? 'schema-only' : 'contract-only' }), committed: false,
+        ...([uploadRoute, normalizeRoute, identityRoute, readinessRoute].includes(path) ? { retained: false } : {}),
         ...(path === mappingRoute ? { fields: [] } : {}),
       }));
       if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); reject(405, 'INVALID_CONTRACT'); return; }
@@ -162,7 +163,7 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
       const origin = req.headers.origin;
       if ((isDemo || isPrivate || origin !== undefined) && origin !== 'http://' + req.headers.host) { reject(403, 'INVALID_ORIGIN'); return; }
       if (isPrivate && (req.headers['content-encoding'] || req.headers['content-disposition'])) { reject(400, 'API_INVALID_REQUEST'); return; }
-      if ([uploadRoute, normalizeRoute, identityRoute].includes(path)) {
+      if ([uploadRoute, normalizeRoute, identityRoute, readinessRoute].includes(path)) {
         if (!engineTarget) { reject(503, 'ENGINE_UNAVAILABLE'); return; }
         proxyUpload(req, res, engineTarget, reject, path); return;
       }

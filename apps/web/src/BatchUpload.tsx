@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { parseCoverage, type CoverageView } from './lib/coverage';
+import { Imports, parseReadiness, type QualityView } from './pages/Imports';
 
 const maximum = 16 * 1024 * 1024;
 type PreviewRow = { source_row_number: number; original: Record<string, string>; normalized: Record<string, string | number> | null; reason_code: string | null; invalid_field: string | null; timezone_ambiguous: boolean; timestamp_unit: string; duration_unit: string };
@@ -7,7 +8,7 @@ export function BatchUpload({ available }: { available: boolean }) {
   const [source, setSource] = useState<File | null>(null);
   const [descriptor, setDescriptor] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ ok: boolean; text: string; rows?: PreviewRow[]; ids?: string[]; coverage?: CoverageView } | null>(null);
+  const [result, setResult] = useState<{ ok: boolean; text: string; rows?: PreviewRow[]; ids?: string[]; coverage?: CoverageView; quality?: QualityView } | null>(null);
   const current = useRef<AbortController | null>(null);
   const generation = useRef(0);
   useEffect(() => () => { generation.current++; current.current?.abort(); }, []);
@@ -16,7 +17,7 @@ export function BatchUpload({ available }: { available: boolean }) {
     current.current?.abort(); current.current = null;
     setBusy(false); setResult(null);
   }
-  async function upload(normalize = false, identify = false) {
+  async function upload(normalize = false, identify = false, readiness = false) {
     if (!source || !descriptor || !available || current.current) return;
     if (!source.size || source.size > maximum || descriptor.size > 6144) {
       setResult({ ok: false, text: 'SIZE_LIMIT_EXCEEDED' }); return;
@@ -24,22 +25,27 @@ export function BatchUpload({ available }: { available: boolean }) {
     const id = ++generation.current;
     const abort = new AbortController();
     current.current = abort; setBusy(true); setResult(null);
-    const timer = setTimeout(() => abort.abort(), 17000);
+    const timer = setTimeout(() => abort.abort(), readiness ? 19000 : 17000);
     try {
       const raw = new Uint8Array(await descriptor.arrayBuffer());
       const encoded = btoa(String.fromCharCode(...raw)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       if (encoded.length > 8192) throw new Error('SIZE_LIMIT_EXCEEDED');
       if (id !== generation.current) return;
-      const response = await fetch(identify ? '/api/v1/import/identity' : normalize ? '/api/v1/import/normalize' : '/api/v1/import/upload', {
+      const response = await fetch(readiness ? '/api/v1/import/readiness' : identify ? '/api/v1/import/identity' : normalize ? '/api/v1/import/normalize' : '/api/v1/import/upload', {
         method: 'POST', body: source, headers: {
           'Content-Type': 'application/octet-stream', 'X-Flowweft-Descriptor': encoded,
         }, cache: 'no-store', credentials: 'omit', signal: abort.signal,
       });
       const value = await response.json();
       if (id !== generation.current) return;
-      if (value?.schema_version !== 1 || value?.scope !== (identify ? 'identity-only' : normalize ? 'normalization-only' : 'upload-only') ||
+      if (value?.schema_version !== 1 || value?.scope !== (readiness ? 'readiness-only' : identify ? 'identity-only' : normalize ? 'normalization-only' : 'upload-only') ||
           value?.committed !== false || value?.retained !== false) throw new Error('ENGINE_UNAVAILABLE');
-      if (identify && response.ok && value.kind === 'identity-receipt' && value.status === 'preview_complete' &&
+      if (readiness && response.ok) {
+        const selected = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw));
+        const quality = parseReadiness(value, selected);
+        if (!quality || value.source_bytes !== source.size) throw new Error('ENGINE_UNAVAILABLE');
+        setResult({ ok: true, text: 'Pre-processing review complete; no batch committed.', quality });
+      } else if (identify && response.ok && value.kind === 'identity-receipt' && value.status === 'preview_complete' &&
           value.source_bytes === source.size &&
           [value.row_count, value.unique_count, value.duplicate_count, value.rejected_count].every(
             n => Number.isInteger(n) && n >= 0 && n <= 10000) && value.row_count > 0 &&
@@ -68,7 +74,7 @@ export function BatchUpload({ available }: { available: boolean }) {
           typeof value.input_digest_sha256 === 'string' && /^[a-f0-9]{64}$/.test(value.input_digest_sha256)) {
         setResult({ ok: true, text: 'Received and verified ' + value.row_count + ' rows (' + value.source_bytes +
           ' bytes). Temporary bytes released; no batch committed.' });
-      } else if (!response.ok && value.kind === (identify ? 'identity-error' : normalize ? 'normalization-error' : 'upload-error') && value.status === 'rejected' &&
+      } else if (!response.ok && value.kind === (readiness ? 'readiness-error' : identify ? 'identity-error' : normalize ? 'normalization-error' : 'upload-error') && value.status === 'rejected' &&
           typeof value.error_code === 'string' && /^[A-Z_]{1,64}$/.test(value.error_code)) {
         setResult({ ok: false, text: value.error_code });
       } else throw new Error('ENGINE_UNAVAILABLE');
@@ -94,12 +100,16 @@ export function BatchUpload({ available }: { available: boolean }) {
         onChange={event => { reset(); setDescriptor(event.target.files?.[0] ?? null); event.target.value = ''; }}/>
     </label>
     <p className="muted">{descriptor?.name ?? 'No descriptor selected'}</p>
-    <button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(); }}>Verify full transfer</button>
+    {!available && <p className="muted">Local engine unavailable — pre-processing review requires the pinned providers.</p>}
+    {(!source || !descriptor) && <p className="muted">Select both source and descriptor before pre-processing review.</p>}
+    <button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(false, false, true); }}>Review import readiness</button>
+    {' '}<button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(); }}>Verify full transfer</button>
     {' '}<button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(true); }}>Preview normalized flows</button>
     {' '}<button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(false, true); }}>Preview unique flows</button>
     {' '}{busy && <button type="button" onClick={() => { reset(); setResult({ ok: false, text: 'CANCELLED' }); }}>Cancel transfer</button>}
     {busy && <p role="status">Receiving and checking source…</p>}
     {result && <p role={result.ok ? 'status' : 'alert'} className={result.ok ? 'preview' : 'error'}>{result.text}</p>}
+    {result?.quality && <Imports quality={result.quality}/>}
     {result?.ids && <section aria-label="Flow identity examples"><h3>Stable flow IDs (up to 3)</h3><ul>{result.ids.map(id => <li key={id}><code style={{ overflowWrap: 'anywhere' }}>{id}</code></li>)}</ul></section>}
     {result?.coverage && <section aria-label="Source coverage">
       <h3>Declared source coverage</h3>
