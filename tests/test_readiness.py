@@ -79,7 +79,7 @@ def test_reordered_duplicates_keep_range():
 @pytest.mark.parametrize("change, expected", [
     ({"input_digest_sha256": "0"*64}, "SOURCE_DIGEST_MISMATCH"),
     ({"row_count": 4}, "ROW_COUNT_MISMATCH"),
-    ({"duration_unit": "guess"}, "FLOW_SCHEMA_MAPPING_REQUIRED"),
+    ({"duration_unit": "guess"}, "INVALID_CONTRACT"),
 ])
 def test_invalid_source_no_readiness(change, expected):
     code, result = ask(CSV, descriptor(CSV, **change))
