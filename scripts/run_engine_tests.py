@@ -33,6 +33,7 @@ REQUIRED = {
     "tests/test_review.py",
     "tests/test_export.py",
     "tests/test_privacy.py",
+    "tests/test_retention.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
@@ -57,6 +58,7 @@ MINIMUM = {
     "tests/test_review.py": 7,
     "tests/test_export.py": 22,
     "tests/test_privacy.py": 18,
+    "tests/test_retention.py": 17,
 }
 
 
