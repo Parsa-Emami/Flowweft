@@ -64,7 +64,7 @@ def build_batch(source: bytes, descriptor: object, budget: Budget | None = None)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary", "job-start", "job-resume", "query", "features", "baseline"))
+    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary", "job-start", "job-resume", "query", "features", "baseline", "label-record", "label-list"))
     parser.add_argument("--store", type=Path, required=True, help="Existing private 0700 store")
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--input-root", type=Path)
@@ -82,12 +82,31 @@ def main() -> int:
     parser.add_argument("--baseline-end")
     parser.add_argument("--evaluation-end")
     parser.add_argument("--detector-version", type=int, default=1)
+    parser.add_argument("--labels", type=Path, help="Existing separate private label directory")
+    parser.add_argument("--label-operation")
+    parser.add_argument("--flow-id")
+    parser.add_argument("--classification", choices=("benign", "suspicious", "confirmed_attack", "unknown"))
+    parser.add_argument("--previous-label-id")
     args = parser.parse_args()
     try:
         authority = LocalAuthority()
         from flowweft.storage.parquet import ParquetStore
         store = ParquetStore(args.store, args.workspace, authority)
-        if args.action == "baseline":
+        if args.action in ("label-record", "label-list"):
+            if args.labels is None:
+                raise UploadError("MISSING_INPUT")
+            from flowweft.labels.service import LabelService, LIST_SCOPE
+            service = LabelService(store, args.labels)
+            if args.action == "label-list":
+                receipt = service.list_labels(authority.issue(args.workspace, LIST_SCOPE, "label-read"))
+            else:
+                if None in (args.label_operation, args.flow_id, args.classification):
+                    raise UploadError("MISSING_INPUT")
+                receipt = service.record(authority.issue(args.workspace, args.label_operation, "label-write"),
+                                         args.label_operation, {"flow_id": args.flow_id,
+                                             "classification": args.classification,
+                                             "previous_label_id": args.previous_label_id})
+        elif args.action == "baseline":
             if None in (args.baseline_start, args.baseline_end, args.evaluation_end):
                 raise UploadError("MISSING_INPUT")
             from flowweft.detectors.baseline import detect, SCOPE

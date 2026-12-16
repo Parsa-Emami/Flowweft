@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "classes": [
+    "benign",
+    "suspicious",
+    "confirmed_attack",
+    "unknown"
+  ],
+  "crash_points": [
+    [
+      "before_label_replace",
+      0
+    ],
+    [
+      "after_label_replace",
+      1
+    ],
+    [
+      "after_label_sync",
+      1
+    ]
+  ],
+  "negative": [
+    "LABEL_INVALID_REQUEST",
+    "LABEL_FLOW_NOT_FOUND",
+    "LABEL_STALE_REVISION",
+    "LABEL_JOURNAL_CORRUPT",
+    "LABEL_SOURCE_MISMATCH",
+    "IDEMPOTENCY_CONFLICT",
+    "LABEL_LIMIT",
+    "ACCESS_DENIED",
+    "UNSAFE_STORAGE_PATH",
+    "PARTITION_PROVIDER_UNAVAILABLE"
+  ]
+}

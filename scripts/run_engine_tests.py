@@ -27,6 +27,7 @@ REQUIRED = {
     "tests/test_features.py",
     "tests/test_baseline.py",
     "tests/test_lineage.py",
+    "tests/test_labels.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
@@ -45,6 +46,7 @@ MINIMUM = {
     "tests/test_features.py": 21,
     "tests/test_baseline.py": 19,
     "tests/test_lineage.py": 21,
+    "tests/test_labels.py": 24,
 }
 
 
