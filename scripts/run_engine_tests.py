@@ -21,6 +21,7 @@ REQUIRED = {
     "tests/test_normalize.py",
     "tests/test_identity.py",
     "tests/test_quarantine.py",
+    "tests/test_partition_commit.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
@@ -33,6 +34,7 @@ MINIMUM = {
     "tests/test_normalize.py": 20,
     "tests/test_identity.py": 11,
     "tests/test_quarantine.py": 16,
+    "tests/test_partition_commit.py": 16,
 }
 
 

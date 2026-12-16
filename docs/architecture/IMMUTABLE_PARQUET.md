@@ -1,0 +1,16 @@
+# C12 — immutable observed-flow partitions (candidate)
+
+The explicit local owner `partition-commit` action consumes the existing scoped C05 capability, derives the complete C10/C11 result from the exact source bytes, and encodes observed rows through pinned PyArrow 26.0.1. The v1 Parquet adapter uses a closed typed Arrow layout (UTF-8 canonical fields, int64 ports, counters and duration, nullable service), including zero-row partitions, stable ordering and uncompressed bounded row groups. Inference fields do not enter it. The content hash is the partition ID. Source bytes, complete result envelope including duplicate/quarantine accounting, and partition bytes are independently hash-checked, fsynced and published before a **single** manifest replacement and directory fsync. No independent sidecar authority or two-step publication exists.
+
+The compatible local file port reads legacy manifest v1 and additive manifest v2. Only a new partition commit writes v2; v1 legacy operations remain readable and are not silently promoted. Old binaries fail closed on v2, so retain the updated reader and use forward repair if new data was accepted. No SQL schema or migration changes. A fresh operation for an already committed legacy batch is rejected; no destructive conversion. New partition entries record format, hash, size and observed row count. Recovery verifies all references, complete result lineage, exact partition schema/values and all row accounting before cleaning recognized private orphan blobs/stages. Missing or corrupt data is an explicit error. Existing C05 quota includes partition bytes; each partition is limited to 16 MiB, each source to 10,000 rows by C04. Content-addressed files are never overwritten.
+
+Only a trusted local owner can commit, list verified partition receipts or read an individual partition with a single-use workspace+batch grant. No HTTP write or arbitrary path is added. The current browser retains C07-C11 previews and the existing C05 synthetic write boundary. This is a real engine CLI integration, not the full browser ingestion pipeline. Cross-batch duplicate observations retain batch provenance; use the C10 workspace index for unique counts, not the sum of partition rows. The next phase owns job checkpoints; C14 owns the query projection. Recovery proof is process kill and isolated tmpfs ENOSPC, not physical power loss or full backup/restore.
+
+```sh
+uv run --frozen python -m flowweft.importers.identity_batch partition-commit --store /private/store --workspace ws-c04-synthetic --input-root /private/input --source flows.csv --descriptor descriptor.json
+uv run --frozen python -m flowweft.importers.identity_batch partition-summary --store /private/store --workspace ws-c04-synthetic
+uv run --frozen python -m pytest tests/test_partition_commit.py
+npm run test:runtime
+```
+
+Provision existing private owner-controlled directories and the exact matching C04 descriptor and C01 source. The C12 CI adds real kernel ENOSPC on a second isolated 2 MiB tmpfs; prior C05 probe is unchanged by default. The new tests exercise real Parquet/DuckDB, zero rows, legacy compatibility, actual SIGKILL before/after publication, repeat/lost ACK, corrupted/missing/symlink or wrong-schema partition, unavailable provider and authorization. C12 is a candidate until exact CI and dependency merge acceptance are complete.

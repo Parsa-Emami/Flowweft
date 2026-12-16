@@ -116,7 +116,7 @@ class LocalAuthority:
     def issue(self, workspace: str, operation: str, action: str, *, ttl: float = 30) -> str:
         if not self.available or os.geteuid() != self._uid:
             raise StorageError("IDENTITY_UNAVAILABLE")
-        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover", "coverage"):
+        if not _id(workspace) or not _id(operation) or action not in ("commit", "recover", "coverage", "partition-read"):
             raise StorageError("ACCESS_DENIED")
         if not 0 < ttl <= 60:
             raise StorageError("ACCESS_DENIED")
@@ -263,7 +263,7 @@ class MetadataStore:
         state = _decode(self._read(fd, MANIFEST, MAX_MANIFEST))
         if (not isinstance(state, dict) or set(state) != {"schema_version", "workspace_id",
                                                          "revision", "operations"}
-                or type(state["schema_version"]) is not int or state["schema_version"] != 1
+                or type(state["schema_version"]) is not int or state["schema_version"] not in (1, 2)
                 or type(state["revision"]) is not int or not isinstance(state["operations"], dict)):
             raise StorageError("STORAGE_CORRUPT")
         if state["workspace_id"] != self.workspace:
@@ -274,10 +274,13 @@ class MetadataStore:
         referenced: dict[str, int] = {}
         batches = set()
         revisions = set()
+        base_fields = {"batch_id", "revision", "source_sha256", "source_size",
+                       "result_sha256", "result_size", "job_status"}
+        partition_fields = {"partition_sha256", "partition_size", "partition_rows", "partition_format"}
+        partitioned = 0
         for key, record in ops.items():
             if (not _id(key) or not isinstance(record, dict)
-                    or set(record) != {"batch_id", "revision", "source_sha256", "source_size",
-                                       "result_sha256", "result_size", "job_status"}
+                    or set(record) not in (base_fields, base_fields | partition_fields)
                     or not _id(record["batch_id"]) or record["batch_id"] in batches
                     or type(record["revision"]) is not int
                     or not 1 <= record["revision"] <= state["revision"]
@@ -285,13 +288,24 @@ class MetadataStore:
                 raise StorageError("STORAGE_CORRUPT")
             batches.add(record["batch_id"])
             revisions.add(record["revision"])
-            for kind, limit in (("source", MAX_SOURCE), ("result", MAX_RESULT)):
+            kinds = [("source", MAX_SOURCE), ("result", MAX_RESULT)]
+            if "partition_sha256" in record:
+                from flowweft.storage.parquet import FORMAT, MAX_PARTITION, MAX_ROWS
+                if (state["schema_version"] != 2 or record["partition_format"] != FORMAT
+                        or type(record["partition_rows"]) is not int
+                        or not 0 <= record["partition_rows"] <= MAX_ROWS):
+                    raise StorageError("STORAGE_CORRUPT")
+                partitioned += 1
+                kinds.append(("partition", MAX_PARTITION))
+            for kind, limit in kinds:
                 sha, size = record[kind + "_sha256"], record[kind + "_size"]
                 if not _hash(sha) or type(size) is not int or not 1 <= size <= limit:
                     raise StorageError("STORAGE_CORRUPT")
                 if sha in referenced and referenced[sha] != size:
                     raise StorageError("STORAGE_CORRUPT")
                 referenced[sha] = size
+        if state["schema_version"] == 2 and partitioned == 0:
+            raise StorageError("STORAGE_CORRUPT")
         if sum(referenced.values()) > MAX_TOTAL:
             raise StorageError("STORAGE_CORRUPT")
         # Check all referenced bytes before touching orphan files or acknowledging.
@@ -316,6 +330,13 @@ class MetadataStore:
                     or descriptor["input_digest_sha256"] != record["source_sha256"]
                     or descriptor["source_bytes"] != record["source_size"]):
                 raise StorageError("STORAGE_CORRUPT")
+            if "partition_sha256" in record:
+                from flowweft.storage.parquet import verify_partition
+                rows = envelope["result"]["observations"]
+                if record["partition_rows"] != len(rows):
+                    raise StorageError("STORAGE_CORRUPT")
+                verify_partition(self._read(fd, "blob-" + record["partition_sha256"],
+                                            record["partition_size"]), rows)
         # Validate orphan file type/owner before cleanup. Never delete arbitrary names.
         orphans = [n for n in names if STAGE.fullmatch(n) or
                    (BLOB.fullmatch(n) and n[5:] not in referenced)]
@@ -406,6 +427,11 @@ class MetadataStore:
     def commit(self, token: str | None, operation_id: str, descriptor: object,
                result: object, source: bytes) -> Receipt:
         self.authority.consume(token, self.workspace, operation_id, "commit")
+        return self._commit(operation_id, descriptor, result, source)
+
+    def _commit(self, operation_id: str, descriptor: object, result: object,
+                source: bytes, *, partition: bytes | None = None) -> Receipt:
+        """Internal trusted path: caller has already consumed the scoped grant."""
         if not _id(operation_id):
             raise StorageError("ACCESS_DENIED")
         try:
@@ -423,12 +449,20 @@ class MetadataStore:
         if len(envelope) > MAX_RESULT:
             raise StorageError("STORAGE_LIMIT")
         source_sha, result_sha = digest(source), digest(envelope)
+        partition_sha = None
+        if partition is not None:
+            from flowweft.storage.parquet import FORMAT, MAX_PARTITION, verify_partition
+            if type(partition) is not bytes or not 1 <= len(partition) <= MAX_PARTITION:
+                raise StorageError("STORAGE_LIMIT")
+            verify_partition(partition, result["observations"])
+            partition_sha = digest(partition)
         with self._locked() as fd:
             state = self._manifest(fd)
             ops = state["operations"]
             previous = ops.get(operation_id)
             if previous is not None:
-                if (previous["source_sha256"], previous["result_sha256"]) != (source_sha, result_sha):
+                if (previous["source_sha256"], previous["result_sha256"], previous.get("partition_sha256")) != (
+                        source_sha, result_sha, partition_sha):
                     raise StorageError("IDEMPOTENCY_CONFLICT")
                 return self._receipt(operation_id, previous, "replayed")
             if any(v["batch_id"] == batch["batch_id"] for v in ops.values()):
@@ -436,8 +470,10 @@ class MetadataStore:
             if len(ops) >= MAX_OPERATIONS:
                 raise StorageError("STORAGE_LIMIT")
             sizes = {v[k + "_sha256"]: v[k + "_size"] for v in ops.values()
-                     for k in ("source", "result")}
+                     for k in ("source", "result", "partition") if k + "_sha256" in v}
             sizes.update({source_sha: len(source), result_sha: len(envelope)})
+            if partition_sha is not None:
+                sizes[partition_sha] = len(partition)
             if sum(sizes.values()) > MAX_TOTAL:
                 raise StorageError("STORAGE_LIMIT")
             # A new batch must not introduce conflicting observed facts under an existing ID.
@@ -450,12 +486,20 @@ class MetadataStore:
                 raise StorageError(error.code) from None
             self._ensure_blob(fd, source)
             self._ensure_blob(fd, envelope)
+            if partition_sha is not None:
+                if self._ensure_blob(fd, partition) != partition_sha:
+                    raise StorageError("STORAGE_CORRUPT")
+                self.checkpoint("after_partition_sync")
             self.checkpoint("after_blobs_sync")
             revision = state["revision"] + 1
             record = {"batch_id": batch["batch_id"], "revision": revision,
                       "source_sha256": source_sha, "source_size": len(source),
                       "result_sha256": result_sha, "result_size": len(envelope),
                       "job_status": "committed"}
+            if partition_sha is not None:
+                record.update(partition_sha256=partition_sha, partition_size=len(partition),
+                              partition_rows=len(result["observations"]), partition_format=FORMAT)
+                state["schema_version"] = 2
             ops[operation_id] = record
             state["revision"] = revision
             self._publish_manifest(fd, state)
@@ -463,7 +507,13 @@ class MetadataStore:
 
     def _receipt(self, operation_id: str, record: dict,
                  status: Literal["committed", "replayed"]) -> Receipt:
-        return {"schema_version": 1, "status": status, "workspace_id": self.workspace,
-                "operation_id": operation_id, "batch_id": record["batch_id"],
-                "revision": record["revision"], "source_sha256": record["source_sha256"],
-                "result_sha256": record["result_sha256"]}
+        receipt = {"schema_version": 1, "status": status, "workspace_id": self.workspace,
+                   "operation_id": operation_id, "batch_id": record["batch_id"],
+                   "revision": record["revision"], "source_sha256": record["source_sha256"],
+                   "result_sha256": record["result_sha256"]}
+        if "partition_sha256" in record:
+            receipt.update(partition_id=record["partition_sha256"],
+                           partition_sha256=record["partition_sha256"],
+                           partition_rows=record["partition_rows"],
+                           partition_format=record["partition_format"])
+        return receipt

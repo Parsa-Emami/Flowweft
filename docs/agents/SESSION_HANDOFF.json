@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "3bd218cf4d9371afb372371b36d454a239f0b8c1",
-  "scope": "Preserve individually accepted C07 on main and C08-C11 exact-tree evidence; reconcile concurrent merge without changing executable source.",
+  "base_commit": "188a3a22b2579640d3164f5bdb8c6d1b7eff33ea",
+  "scope": "C12 immutable Parquet candidate based on verified C11 branch; dependency main merge pending.",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -17,10 +17,10 @@
     "C11"
   ],
   "commands": [],
-  "validation_results": "C07-C11 historical acceptance 20/20; final b17a5c8 CI 4/4 passed. Main advanced to verified C07. Reconciled merge requires fresh CI.",
+  "validation_results": "C08-C11 verified historical acceptance; C11 current Web rerun after external Microsoft apt 403. C12 exact CI not yet executed.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C12",
-  "next_command": "Review exact evidence-head CI and merge C07-C11 atomically to main; only then begin C12.",
-  "continuation": "Preserve phase evidence and all merged history; do not claim release readiness. Browser storage write remains synthetic-owner scoped."
+  "next_command": "npm run validate:plan && npm run test:runtime; review real C12 ENOSPC workflow",
+  "continuation": "Merge C08-C11 only after final CI, then reconcile C12 to main; verify exact C12 evidence before marking verified. No database schema, migration, env or Dockerfile change."
 }

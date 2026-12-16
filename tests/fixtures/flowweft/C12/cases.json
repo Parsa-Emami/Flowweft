@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provider": "pyarrow@26.0.1",
+  "format": "parquet-v1",
+  "valid": {
+    "rows": 3,
+    "orig_bytes": 832,
+    "resp_bytes": 3200,
+    "manifest_version": 2,
+    "revision": 1
+  },
+  "all_rejected": {
+    "rows": 0,
+    "quarantine": 1
+  },
+  "crash_points": [
+    [
+      "after_partition_sync",
+      1
+    ],
+    [
+      "before_manifest_replace",
+      1
+    ],
+    [
+      "after_manifest_replace",
+      2
+    ],
+    [
+      "after_manifest_sync",
+      2
+    ]
+  ],
+  "negative": [
+    "STORAGE_CORRUPT",
+    "STORAGE_FULL",
+    "IDEMPOTENCY_CONFLICT",
+    "ACCESS_DENIED",
+    "PARTITION_NOT_FOUND",
+    "SOURCE_DIGEST_MISMATCH",
+    "PARTITION_PROVIDER_UNAVAILABLE"
+  ]
+}

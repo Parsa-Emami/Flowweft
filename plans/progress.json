@@ -105,10 +105,10 @@
     },
     {
       "id": "C12",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: real typed immutable Parquet partitions integrated into single C05 manifest, legacy compatibility, source-derived commits, recovery and kernel ENOSPC test. C08-C11 branch verified; main merge and exact C12 CI/evidence pending."
     },
     {
       "id": "C13",
