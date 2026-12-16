@@ -1691,7 +1691,7 @@
       "id": "C19",
       "stage": "domain",
       "title": "feat(api): expose private batches summaries and findings",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C18"
       ],

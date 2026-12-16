@@ -168,10 +168,12 @@
     },
     {
       "id": "C19",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Candidate: opt-in owner-granted private API, exact workspace/revision/object/view/page authorization, real summaries and findings, bounded browser integration and tests. C18 evidence recorded; final merge and C19 CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C19.json"
+      ],
+      "source_identity": "sha256:08d713dfaef101a64c21995bbb755a7ef5dc2d3b3ef62c5fc3c87a58440ea9a9",
+      "notes": "Exact C19 CI 4/4; 315 Python (21 API tests), 10 browser including actual private API, clean clone and object authorization passed."
     },
     {
       "id": "C20",
