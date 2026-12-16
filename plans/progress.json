@@ -159,10 +159,10 @@
     },
     {
       "id": "C18",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: separate durable analyst label journal, exact observed source binding, closed classifications, CAS revisions, scoped owner grants, atomic recovery and replay. C17 evidence recorded; final merge and C18 CI pending."
     },
     {
       "id": "C19",

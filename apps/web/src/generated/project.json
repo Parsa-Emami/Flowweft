@@ -226,7 +226,7 @@
       "id": "C18",
       "title": "feat(labels): record analyst classifications separately",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Analyst label cannot mutate flow observations or train/test split metadata."
       ],

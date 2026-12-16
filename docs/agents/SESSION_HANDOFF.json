@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "29e81e43c318c7fa6cce9d7b0f03042dfeeb93e0",
-  "scope": "C17 exact lineage acceptance recorded; C16 merged",
+  "base_commit": "d466756d32cbf366fa7ce139c417a4406508833f",
+  "scope": "C18 separate analyst label candidate after C17 verified evidence",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -23,10 +23,10 @@
     "C17"
   ],
   "commands": [],
-  "validation_results": "C17 4/4 CI, 270 Python, 21 phase tests, 9 browser and clean clone PASS; evidence head CI pending.",
+  "validation_results": "C16 merged; C17 4/4 CI, 270 Python/21 lineage tests, 9 browser and clean clone passed. C17 evidence head and C18 CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C18",
-  "next_command": "Review C17 evidence head CI and merge; independently verify C18",
-  "continuation": "C18 analyst labels must remain separate from immutable flows and split metadata."
+  "next_command": "Review C17 evidence head CI and merge, validate C18 exact CI before acceptance",
+  "continuation": "No train/test split store introduced. C19 owns private API. No protected files changed."
 }
