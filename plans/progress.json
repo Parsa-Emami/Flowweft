@@ -114,10 +114,12 @@
     },
     {
       "id": "C13",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Candidate: authenticated bounded local checkpoint, scoped single writer, deterministic partition recovery, revision CAS and real process kill tests. C12 evidence recorded; C13 exact CI and acceptance pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C13.json"
+      ],
+      "source_identity": "sha256:79f96dac88e1dbd8556fb16b651a32b71c4ed6ffed223f67806ea35a96b00cca",
+      "notes": "Exact C13 CI 4/4; 186 Python (17 job tests), 9 browser, real process kill and deterministic hash replay, HMAC and stale revision checks, clean clone passed."
     },
     {
       "id": "C14",

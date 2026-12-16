@@ -166,7 +166,7 @@
       "id": "C13",
       "title": "feat(jobs): checkpoint single writer batch processing",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Crash resumes from safe checkpoint with same final partition hashes."
       ],
