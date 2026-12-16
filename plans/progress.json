@@ -65,7 +65,7 @@
         "docs/evidence/C07.json"
       ],
       "source_identity": "sha256:948dce31739bd4a06054aa5139d22a37887dd1bab59b4d163b7538c2386cc290",
-      "notes": "Integrated exact-tree acceptance passed: 4/4 workflows, 84 Python (22 phase tests), 5 browser, clean clone and source integrity. Explicit CSV/Zeek mapping, semantic fields, version/shape/type/unit/size/path and packet mismatch rejection, cancellation preserving committed data. No durable ingestion claimed."
+      "notes": "Exact CSV/Zeek schema-only candidate passed 22 mapping tests, 84 Python tests overall, five browser tests and clean clone. No authoritative data committed."
     },
     {
       "id": "C08",

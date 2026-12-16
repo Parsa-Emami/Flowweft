@@ -1,44 +1,50 @@
 {
   "schema_version": 1,
   "project": "FlowWeft",
-  "date": "2026-12-15",
   "commit_id": "C07",
+  "date": "2026-12-15",
   "passed": true,
   "planning_template": false,
-  "scope": "Explicit CSV/Zeek mapping, semantic fields, version/shape/type/unit/size/path and packet mismatch rejection, cancellation preserving committed data. No durable ingestion claimed.",
+  "scope": "Explicit CSV and Zeek connection-log mapping and schema preview; no authoritative ingestion or arbitrary file paths from browser.",
+  "source_identity": "sha256:948dce31739bd4a06054aa5139d22a37887dd1bab59b4d163b7538c2386cc290",
   "implementation_commit": "f804c5b3f41cb5f358744ee3d6fecbee48791cf7",
   "tested_merge_commit": "e7a92968ef85e894c29280fe9bb428984d8ce4a6",
   "source_tree": "a1e7d5944f07926af1fe1c878fba58a4520859dd",
-  "source_identity": "sha256:948dce31739bd4a06054aa5139d22a37887dd1bab59b4d163b7538c2386cc290",
-  "versions": {
+  "environment": {
+    "platform": "Linux x86_64 / glibc 2.43",
     "python": "3.15.3",
     "node": "24.19.0",
     "npm": "11.17.0",
     "uv": "0.13.13",
-    "duckdb": "2.0.1",
-    "pyarrow": "26.0.1",
-    "fastapi": "0.166.0",
-    "uvicorn": "0.56.0",
-    "pytest": "9.2.0"
+    "hardware": "Not measured; reserved for C28"
   },
-  "hardware": "Linux x86_64 GitHub-hosted runner; C28 hardware acceptance unmeasured.",
   "fixtures": {
     "license": "CC0-1.0",
     "files": [
       {
         "path": "tests/fixtures/flowweft/C07/README.md",
-        "bytes": 223,
-        "sha256": "d485af4e3b681ec6aec48311a3767f5b9530009a3ea93b53cd91d87c92a59ddd"
+        "sha256": "d485af4e3b681ec6aec48311a3767f5b9530009a3ea93b53cd91d87c92a59ddd",
+        "bytes": 223
       },
       {
         "path": "tests/fixtures/flowweft/C07/mapping.json",
-        "bytes": 548,
-        "sha256": "c62ed18ac3765f62fc11ec866e6309616cd267ff3feadca73822c61331ca6b94"
+        "sha256": "c62ed18ac3765f62fc11ec866e6309616cd267ff3feadca73822c61331ca6b94",
+        "bytes": 548
       },
       {
         "path": "tests/fixtures/flowweft/C07/negative.json",
-        "bytes": 1011,
-        "sha256": "3381296940e7bc414b3dfb91f38f09413601de27d06959cf52fc05f7dcaea004"
+        "sha256": "3381296940e7bc414b3dfb91f38f09413601de27d06959cf52fc05f7dcaea004",
+        "bytes": 1011
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/flows.csv",
+        "sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5",
+        "bytes": 383
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/conn.log",
+        "sha256": "382567b786c9eec05b7056fc51880ca2d741cdc3bad476af5a4e38ff6f23774e",
+        "bytes": 718
       }
     ]
   },
@@ -46,29 +52,17 @@
     {
       "command": "npm run validate:plan",
       "exit_code": 0,
-      "workflow_run_id": 49496468330,
-      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468330"
+      "workflow_run_id": 49496468373,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468373"
     },
     {
-      "command": "unchanged C03-C05 engine tests",
+      "command": "repository contracts",
       "exit_code": 0,
-      "workflow_run_id": 49496468330,
-      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468330"
+      "workflow_run_id": 49496468334,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468334"
     },
     {
-      "command": "actual Python contract validator from Node",
-      "exit_code": 0,
-      "workflow_run_id": 49496468330,
-      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468330"
-    },
-    {
-      "command": "signed synthetic evidence negative cases",
-      "exit_code": 0,
-      "workflow_run_id": 49496468330,
-      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468330"
-    },
-    {
-      "command": "uv run --frozen python scripts/run_engine_tests.py",
+      "command": "npm run test:runtime",
       "exit_code": 0,
       "workflow_run_id": 49496468330,
       "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468330"
@@ -86,47 +80,29 @@
       "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468330"
     },
     {
-      "command": "record exact runtime evidence",
+      "command": "npm run check",
       "exit_code": 0,
-      "workflow_run_id": 49496468330,
-      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468330"
+      "workflow_run_id": 49496468354,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468354"
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "workflow_run_id": 49496468354,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468354"
     }
   ],
   "results": {
-    "workflow_job": 152375640569,
     "python_tests": 84,
-    "phase_tests": 22,
+    "mapping_tests": 22,
     "browser_tests": 5,
-    "unchanged_engine_tests": 50,
-    "clean_clone": "PASS",
-    "source_integrity": "PASS",
+    "clean_clone": "passed",
+    "coverage": [
+      "Explicit CSV/Zeek semantics and units; unknown mapping, unsupported formats and packet-shaped records rejected.",
+      "Malformed/oversized inputs, unsafe local paths, symlinks and duplicate JSON keys rejected.",
+      "Interrupted and repeated mapping do not mutate prior authoritative storage."
+    ],
     "core_ready": false
   },
-  "ci_runs": [
-    {
-      "id": 49496468373,
-      "conclusion": "success",
-      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468373"
-    },
-    {
-      "id": 49496468334,
-      "conclusion": "success",
-      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468334"
-    },
-    {
-      "id": 49496468330,
-      "conclusion": "success",
-      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468330"
-    },
-    {
-      "id": 49496468354,
-      "conclusion": "success",
-      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49496468354"
-    }
-  ],
-  "limitations": [
-    "Scope restricted to phase acceptance and local supported workflow; no hosted or general multi-user auth, production release or full engine readiness.",
-    "Historical exact source tree; integrated evidence metadata head requires fresh CI before main merge."
-  ],
   "next_task": "C08"
 }

@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-15",
-  "base_commit": "77a15247ecd4c8806479af898b723c1a75fdfc99",
-  "scope": "C07-C11 formal per-phase acceptance, dependency-ordered integrated stack, C01-C06 already merged to main.",
+  "base_commit": "3bd218cf4d9371afb372371b36d454a239f0b8c1",
+  "scope": "Preserve individually accepted C07 on main and C08-C11 exact-tree evidence; reconcile concurrent merge without changing executable source.",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -17,7 +17,7 @@
     "C11"
   ],
   "commands": [],
-  "validation_results": "Each synchronized C07-C11 head passed 4/4 workflows. Integrated C11 passed 153 Python and 9 browser tests; evidence metadata head requires new CI before main merge.",
+  "validation_results": "C07-C11 historical acceptance 20/20; final b17a5c8 CI 4/4 passed. Main advanced to verified C07. Reconciled merge requires fresh CI.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C12",
