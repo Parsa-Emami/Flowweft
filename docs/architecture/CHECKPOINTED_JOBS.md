@@ -1,0 +1,16 @@
+# C13 — checkpointed single-writer jobs (candidate)
+
+The trusted local owner invokes `job-start` or `job-resume` using the existing bounded CSV/Zeek source and descriptor, a separately provisioned private job directory and a separate 32-byte owner key. One active checkpoint per job directory is serialized by the existing nonblocking filesystem lock. The normal C12 store retains its independent writer lock and sole authoritative manifest. A checkpoint is **not** a committed batch.
+
+Start validates the exact source and produces the complete C10/C11 result and expected C12 partition hash. It atomically fsyncs a bounded canonical JSON checkpoint containing result, operation, workspace, descriptor/source hashes, store and job inode binding, authority revision, format/provider version and a one-hour expiry. A domain-separated HMAC-SHA256 authenticates that checkpoint; only the configured trusted local secret can authenticate it. This is symmetric local integrity, not public-key signing or a release signature. No key is written into the checkpoint, receipt, repo or browser. Resume validates the tag and scope, exact input, expiry, typed result and deterministic Parquet hash; it skips normalization. The C12 writer checks the expected revision under the same lock as publication, refusing stale new work. An already committed identical operation is replayed without mutation even after an ACK is lost. After durable commit the worker removes the checkpoint and fsyncs the directory. Incomplete private stages are cleaned on restart; unknown paths fail closed. There is no auto-retry, arbitrary file path from HTTP, background scheduler, or general browser write.
+
+Example, with fresh private directories controlled by the same local owner:
+```sh
+mkdir -m 700 /private/jobs /private/keys
+umask 077
+uv run --frozen python -c 'import secrets; from pathlib import Path; p=Path("/private/keys/job.key"); f=p.open("xb"); f.write(secrets.token_bytes(32)); f.close()'
+uv run --frozen python -m flowweft.importers.identity_batch job-start --store /private/store --workspace ws-c04-synthetic --jobs /private/jobs --job-key /private/keys/job.key --input-root /private/input --source flows.csv --descriptor descriptor.json
+# After interruption at or after durable checkpoint publication, use the same arguments with job-resume.
+```
+
+The owner must keep the key directory separate from both store and jobs, protect the key, and never share it. Expired, wrong-key, invalid or stale pending checkpoints fail closed; retain them for diagnosis and use a fresh private job directory for an explicitly reviewed new attempt. The old committed manifest is not replaced by a checkpoint. The local UID remains the trust boundary; a malicious same-UID owner can manipulate keys and files. Clock accuracy is assumed; physical power-loss and full restore remain later gates. No new upstream dependency, schema migration, public signer or external key service. Tests cover actual subprocess SIGKILL at four boundaries, exact hash replay, source and signer mismatch, missing/expired checkpoint, stale revision, grant and lock contention, injected ENOSPC and CLI across fresh processes. C12 has separate real kernel ENOSPC evidence. C13 exact CI/evidence and C12 main merge remain pending.

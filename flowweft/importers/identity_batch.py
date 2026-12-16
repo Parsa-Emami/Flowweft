@@ -64,13 +64,15 @@ def build_batch(source: bytes, descriptor: object, budget: Budget | None = None)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary"))
+    parser.add_argument("action", choices=("commit", "summary", "coverage", "partition-commit", "partition-summary", "job-start", "job-resume"))
     parser.add_argument("--store", type=Path, required=True, help="Existing private 0700 store")
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--input-root", type=Path)
     parser.add_argument("--source")
     parser.add_argument("--descriptor")
     parser.add_argument("--batch", help="Committed batch ID for coverage")
+    parser.add_argument("--jobs", type=Path, help="Existing separate private job directory")
+    parser.add_argument("--job-key", type=Path, help="Separate private owner-provisioned 32-byte HMAC key")
     args = parser.parse_args()
     try:
         authority = LocalAuthority()
@@ -93,7 +95,14 @@ def main() -> int:
                 raise StorageError("ACCESS_DENIED")
             source = read_private_input(args.input_root, args.source, MAX_UPLOAD_BYTES)
             operation = "identity-" + hashlib.sha256(canonical(descriptor)).hexdigest()
-            if args.action == "partition-commit":
+            if args.action in ("job-start", "job-resume"):
+                if args.jobs is None or args.job_key is None:
+                    raise UploadError("MISSING_INPUT")
+                from flowweft.jobs.worker import JobWorker, read_job_key
+                worker = JobWorker(store, args.jobs, read_job_key(args.job_key))
+                receipt = worker.run(authority.issue(args.workspace, operation, "commit"),
+                                     operation, descriptor, source, resume=args.action == "job-resume")
+            elif args.action == "partition-commit":
                 receipt = store.commit_partition(authority.issue(args.workspace, operation, "commit"),
                                                  operation, descriptor, source)
             else:

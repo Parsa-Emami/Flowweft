@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "4d2689a922fc866defe9bd2792e6a96229ae07e4",
-  "scope": "C12 exact source acceptance recorded",
+  "base_commit": "71aeb2b3d29620e4b39d476ce8c12ea373c2b4c1",
+  "scope": "C13 exact checkpoint acceptance recorded; C12 merged",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -15,13 +15,14 @@
     "C09",
     "C10",
     "C11",
-    "C12"
+    "C12",
+    "C13"
   ],
   "commands": [],
-  "validation_results": "C12 4/4 CI; 169 Python, 9 browser, real kernel ENOSPC, clean clone PASS. Evidence head CI pending.",
+  "validation_results": "C13 4/4 CI, 186 Python, 17 phase tests, 9 browser and clean clone PASS; evidence head CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C13",
-  "next_command": "Verify C12 evidence head CI and merge; validate C13 checkpoint candidate",
-  "continuation": "No C13 verified claim before exact CI and dependency merge."
+  "next_task": "C14",
+  "next_command": "Review evidence head CI and merge C13 before C14 acceptance",
+  "continuation": "C14 exact query acceptance must be independently verified."
 }
