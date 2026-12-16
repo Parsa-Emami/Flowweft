@@ -1139,7 +1139,7 @@
       "id": "C13",
       "stage": "domain",
       "title": "feat(jobs): checkpoint single writer batch processing",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C12"
       ],

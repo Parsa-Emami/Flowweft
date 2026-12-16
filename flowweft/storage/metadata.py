@@ -430,7 +430,9 @@ class MetadataStore:
         return self._commit(operation_id, descriptor, result, source)
 
     def _commit(self, operation_id: str, descriptor: object, result: object,
-                source: bytes, *, partition: bytes | None = None) -> Receipt:
+                source: bytes, *, partition: bytes | None = None,
+                expected_revision: int | None = None,
+                expected_binding: list[int] | None = None) -> Receipt:
         """Internal trusted path: caller has already consumed the scoped grant."""
         if not _id(operation_id):
             raise StorageError("ACCESS_DENIED")
@@ -457,6 +459,10 @@ class MetadataStore:
             verify_partition(partition, result["observations"])
             partition_sha = digest(partition)
         with self._locked() as fd:
+            if expected_binding is not None:
+                info = os.fstat(fd)
+                if [info.st_dev, info.st_ino] != expected_binding:
+                    raise StorageError("UNSAFE_STORAGE_PATH")
             state = self._manifest(fd)
             ops = state["operations"]
             previous = ops.get(operation_id)
@@ -465,6 +471,8 @@ class MetadataStore:
                         source_sha, result_sha, partition_sha):
                     raise StorageError("IDEMPOTENCY_CONFLICT")
                 return self._receipt(operation_id, previous, "replayed")
+            if expected_revision is not None and state["revision"] != expected_revision:
+                raise StorageError("JOB_STALE_REVISION")
             if any(v["batch_id"] == batch["batch_id"] for v in ops.values()):
                 raise StorageError("BATCH_CONFLICT")
             if len(ops) >= MAX_OPERATIONS:

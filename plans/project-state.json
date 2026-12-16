@@ -19,10 +19,11 @@
     "C09 candidate: deterministic normalized flow preview with original values and units, rejected row reasons and timezone ambiguity, no persistence or identity; acceptance pending",
     "C10 candidate: frozen stable identity, duplicate/conflict checks, actual trusted local commit and workspace restart summary; browser preview remains nonpersistent; acceptance pending",
     "C11 candidate: exact source-row quality coverage, quarantine reasons, validated browser report and source-rechecked local committed coverage; acceptance pending",
-    "C12 candidate: pinned typed Parquet, single atomic source/result/partition manifest, legacy v1 reader compatibility and local owner CLI; exact acceptance pending"
+    "C12 candidate: pinned typed Parquet, single atomic source/result/partition manifest, legacy v1 reader compatibility and local owner CLI; exact acceptance pending",
+    "C13 candidate: authenticated normalized checkpoint, owner CLI, revision-guarded commit and restart/replay; exact acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C12",
+  "next_task": "C13",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "crash_points": [
+    [
+      "before_checkpoint_publish",
+      false,
+      0
+    ],
+    [
+      "after_checkpoint_sync",
+      true,
+      0
+    ],
+    [
+      "before_manifest_replace",
+      true,
+      0
+    ],
+    [
+      "after_job_commit",
+      true,
+      1
+    ]
+  ],
+  "negative": [
+    "JOB_CHECKPOINT_MISSING",
+    "JOB_CHECKPOINT_UNTRUSTED",
+    "JOB_CHECKPOINT_EXPIRED",
+    "JOB_STALE_REVISION",
+    "JOB_PENDING",
+    "ACCESS_DENIED",
+    "JOB_SIGNER_UNAVAILABLE",
+    "SOURCE_DIGEST_MISMATCH"
+  ],
+  "expected": {
+    "partition_rows": 3,
+    "final_revision": 1
+  }
+}

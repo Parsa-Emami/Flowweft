@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "4d2689a922fc866defe9bd2792e6a96229ae07e4",
-  "scope": "C12 exact source acceptance recorded",
+  "base_commit": "a982ed5cf13e3520ba6fc2376b5b3418668923aa",
+  "scope": "C13 checkpointed local worker candidate after verified C12 evidence",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -18,10 +18,10 @@
     "C12"
   ],
   "commands": [],
-  "validation_results": "C12 4/4 CI; 169 Python, 9 browser, real kernel ENOSPC, clean clone PASS. Evidence head CI pending.",
+  "validation_results": "C12 exact 4/4 CI, 169 Python and 9 browser, kernel ENOSPC PASS. C13 exact CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C13",
-  "next_command": "Verify C12 evidence head CI and merge; validate C13 checkpoint candidate",
-  "continuation": "No C13 verified claim before exact CI and dependency merge."
+  "next_command": "Review exact C13 runtime and web CI, capture acceptance evidence; merge dependency first.",
+  "continuation": "HMAC is local symmetric integrity, not a production release signature. C14 owns query projection. No protected files changed."
 }

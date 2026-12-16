@@ -114,10 +114,10 @@
     },
     {
       "id": "C13",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: authenticated bounded local checkpoint, scoped single writer, deterministic partition recovery, revision CAS and real process kill tests. C12 evidence recorded; C13 exact CI and acceptance pending."
     },
     {
       "id": "C14",
