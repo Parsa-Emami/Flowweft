@@ -30,7 +30,7 @@
     "C20 candidate: full-source pre-processing mapping, units, valid-event age and coverage, provider checks, keyboard/mobile browser review; acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C20",
+  "next_task": "C21",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }

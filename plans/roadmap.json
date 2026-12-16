@@ -1783,7 +1783,7 @@
       "id": "C20",
       "stage": "domain",
       "title": "feat(ui): guide mapping and show batch coverage",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C19"
       ],

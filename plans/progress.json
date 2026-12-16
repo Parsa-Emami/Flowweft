@@ -177,10 +177,12 @@
     },
     {
       "id": "C20",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Candidate: full-source mapping and quality preview, exact valid-event age, units, provider readiness, typed keyboard/table mobile UI and tests. C19 verified evidence; final merge and C20 CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C20.json"
+      ],
+      "source_identity": "sha256:d3a9b6a72e3b937cd08c85a99abbd6e845ac988acbcafc7281c5da17620c5f8d",
+      "notes": "Exact corrected C20 CI 4/4; 327 Python (12 readiness tests), 13 browser (3 readiness tests), clean clone and source integrity passed."
     },
     {
       "id": "C21",
