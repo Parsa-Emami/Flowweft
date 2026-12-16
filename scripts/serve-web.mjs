@@ -13,7 +13,8 @@ const normalizeRoute = '/api/v1/import/normalize';
 const identityRoute = '/api/v1/import/identity';
 const maxUploadBytes = 16 * 1024 * 1024;
 const storageDemoRoute = '/api/v1/storage/demo/commit';
-const postRoutes = new Set([storageDemoRoute, contractRoute, mappingRoute, uploadRoute, normalizeRoute, identityRoute]);
+const privateReadRoute = '/api/v1/private/read';
+const postRoutes = new Set([privateReadRoute, storageDemoRoute, contractRoute, mappingRoute, uploadRoute, normalizeRoute, identityRoute]);
 const maxContractBytes = 65536;
 const engineRoutes = new Set(['/api/v1/health', '/api/v1/version']);
 
@@ -36,8 +37,8 @@ function proxyEngine(req, res, target, path, send, body = null) {
     port: Number(target.port),
     path,
     method: body === null ? 'GET' : 'POST',
-    headers: { host: target.host, accept: 'application/json', ...(body === null ? {} : { 'content-type': 'application/json', 'content-length': body.length }), ...(path === storageDemoRoute ? { origin: 'http://' + target.host } : {}) },
-    timeout: 2500,
+    headers: { host: target.host, accept: 'application/json', ...(body === null ? {} : { 'content-type': 'application/json', 'content-length': body.length }), ...([storageDemoRoute, privateReadRoute].includes(path) ? { origin: 'http://' + target.host } : {}) },
+    timeout: path === privateReadRoute ? 14000 : 2500,
   }, response => {
     const headers = {
       'Content-Type': response.headers['content-type'] ?? 'application/json; charset=utf-8',
@@ -148,17 +149,19 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
     }
     if (postRoutes.has(path)) {
       const isDemo = path === storageDemoRoute;
-      const maximum = isDemo ? 256 : maxContractBytes;
+      const isPrivate = path === privateReadRoute;
+      const maximum = isDemo || isPrivate ? 256 : maxContractBytes;
       const reject = (status, error_code) => send(status, JSON.stringify({
-        schema_version: 1, kind: isDemo ? 'storage-demo-error' : path === identityRoute ? 'identity-error' : path === normalizeRoute ? 'normalization-error' : path === uploadRoute ? 'upload-error' : path === mappingRoute ? 'mapping-error' : 'validation-error', status: 'rejected', error_code,
-        ...(isDemo ? {} : { scope: path === identityRoute ? 'identity-only' : path === normalizeRoute ? 'normalization-only' : path === uploadRoute ? 'upload-only' : path === mappingRoute ? 'schema-only' : 'contract-only' }), committed: false,
+        schema_version: 1, kind: isPrivate ? 'private-api-error' : isDemo ? 'storage-demo-error' : path === identityRoute ? 'identity-error' : path === normalizeRoute ? 'normalization-error' : path === uploadRoute ? 'upload-error' : path === mappingRoute ? 'mapping-error' : 'validation-error', status: 'rejected', error_code,
+        ...(isDemo || isPrivate ? {} : { scope: path === identityRoute ? 'identity-only' : path === normalizeRoute ? 'normalization-only' : path === uploadRoute ? 'upload-only' : path === mappingRoute ? 'schema-only' : 'contract-only' }), committed: false,
         ...([uploadRoute, normalizeRoute, identityRoute].includes(path) ? { retained: false } : {}),
         ...(path === mappingRoute ? { fields: [] } : {}),
       }));
       if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); reject(405, 'INVALID_CONTRACT'); return; }
       if ((req.url ?? '').includes('?')) { reject(400, 'INVALID_CONTRACT'); return; }
       const origin = req.headers.origin;
-      if ((isDemo || origin !== undefined) && origin !== 'http://' + req.headers.host) { reject(403, 'INVALID_ORIGIN'); return; }
+      if ((isDemo || isPrivate || origin !== undefined) && origin !== 'http://' + req.headers.host) { reject(403, 'INVALID_ORIGIN'); return; }
+      if (isPrivate && (req.headers['content-encoding'] || req.headers['content-disposition'])) { reject(400, 'API_INVALID_REQUEST'); return; }
       if ([uploadRoute, normalizeRoute, identityRoute].includes(path)) {
         if (!engineTarget) { reject(503, 'ENGINE_UNAVAILABLE'); return; }
         proxyUpload(req, res, engineTarget, reject, path); return;

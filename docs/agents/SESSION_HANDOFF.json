@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "974007cfd611d638999fef57902a03b2c9608593",
-  "scope": "C18 exact analyst classification acceptance recorded; C17 merged",
+  "base_commit": "51592865ea4a8bb4efac2581d23a98ee9a1246c5",
+  "scope": "C19 private object-scoped read API candidate after C18 evidence",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -24,10 +24,10 @@
     "C18"
   ],
   "commands": [],
-  "validation_results": "C18 4/4 CI, 294 Python, 24 label tests, 9 browser and clean clone PASS; evidence head CI pending.",
+  "validation_results": "C17 merged; C18 exact 4/4, 294 Python/24 label tests, 9 browser and clean clone PASS. C18 evidence head and C19 exact CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C19",
-  "next_command": "Review C18 evidence head CI and merge; verify C19 private API independently",
-  "continuation": "No train/test store yet; no protected paths changed."
+  "next_command": "Review C18 evidence head CI and merge, validate C19 exact CI and browser integration",
+  "continuation": "Local owner only; no arbitrary SQL/paths, no remote hosting or protected file changes."
 }

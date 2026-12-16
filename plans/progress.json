@@ -168,10 +168,10 @@
     },
     {
       "id": "C19",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: opt-in owner-granted private API, exact workspace/revision/object/view/page authorization, real summaries and findings, bounded browser integration and tests. C18 evidence recorded; final merge and C19 CI pending."
     },
     {
       "id": "C20",

@@ -25,10 +25,11 @@
     "C15 candidate: deterministic versioned feature rows, exact rational calculations, semantic table hash and partition provenance, owner CLI; acceptance pending",
     "C16 candidate: exact median/MAD statistical inference, non-overlapping windows, thresholds and score, immutable provenance, local owner CLI; acceptance pending",
     "C17 candidate: frozen schema and exact feature/source/detector lineage gate, read-only inference bindings; acceptance pending",
-    "C18 candidate: isolated durable analyst classifications, source-bound append history and CAS/replay, local owner CLI; acceptance pending"
+    "C18 candidate: isolated durable analyst classifications, source-bound append history and CAS/replay, local owner CLI; acceptance pending",
+    "C19 candidate: opt-in private read API with one-use exact object/revision/page grants, typed browser views and actual query/inference; acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C18",
+  "next_task": "C19",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }

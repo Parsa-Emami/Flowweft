@@ -238,7 +238,7 @@
       "id": "C19",
       "title": "feat(api): expose private batches summaries and findings",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Pagination and object authorization work; raw SQL and arbitrary paths are not accepted."
       ],
