@@ -43,13 +43,13 @@
     {
       "flow_id": "4b05f60ac315b2b688c817296768621b92fa50f939d42f61769ee512c853f81c",
       "total_bytes": "192",
-      "total_packets": "3",
+      "total_packets": "2",
       "bytes_per_second": {
         "numerator": "192000",
         "denominator": "10"
       },
       "packets_per_second": {
-        "numerator": "3000",
+        "numerator": "2000",
         "denominator": "10"
       },
       "response_byte_share": {
