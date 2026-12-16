@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "summary": {
+    "flow_count": 3,
+    "orig_bytes": "832",
+    "resp_bytes": "3200"
+  },
+  "by_transport": [
+    {
+      "transport": "tcp",
+      "flow_count": 2,
+      "orig_bytes": "768",
+      "resp_bytes": "3072"
+    },
+    {
+      "transport": "udp",
+      "flow_count": 1,
+      "orig_bytes": "64",
+      "resp_bytes": "128"
+    }
+  ],
+  "negative": [
+    "QUERY_SHAPE_NOT_ALLOWED",
+    "QUERY_INPUT_LIMIT",
+    "QUERY_DEADLINE_EXCEEDED",
+    "QUERY_CANCELLED",
+    "QUERY_MEMORY_LIMIT",
+    "QUERY_NO_PARTITIONS",
+    "QUERY_LEGACY_PARTITIONS",
+    "QUERY_PROVIDER_UNAVAILABLE",
+    "ACCESS_DENIED",
+    "STORAGE_CORRUPT"
+  ]
+}

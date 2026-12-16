@@ -123,10 +123,10 @@
     },
     {
       "id": "C14",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: bounded allowlisted DuckDB query engine, verified snapshot, duplicate suppression, deterministic totals, cancellation and deadline, scoped CLI. Exact C14 CI and C13 main merge pending."
     },
     {
       "id": "C15",
