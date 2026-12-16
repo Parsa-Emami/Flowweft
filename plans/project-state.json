@@ -25,7 +25,7 @@
     "C15 candidate: deterministic versioned feature rows, exact rational calculations, semantic table hash and partition provenance, owner CLI; acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C14",
+  "next_task": "C15",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }
