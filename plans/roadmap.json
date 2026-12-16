@@ -1981,7 +1981,7 @@
       "id": "C22",
       "stage": "domain",
       "title": "feat(export): create reproducible report bundles",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C21"
       ],

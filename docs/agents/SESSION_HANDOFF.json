@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "da650c2885eb0bc9459d44a712732ff618d241e9",
-  "scope": "C21 exact flow review acceptance; C20 merged",
+  "base_commit": "f1463c3865b3e6811652a88eb9b256fe4db61a0b",
+  "scope": "C22 reproducible signed report candidate after C21 verified and merged",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -27,10 +27,10 @@
     "C21"
   ],
   "commands": [],
-  "validation_results": "C21 exact 4/4 CI, 334 Python, 7 review tests, 15 browser, clean clone PASS; evidence head CI pending.",
+  "validation_results": "C21 exact 4/4 final CI merged; C22 tests defined, exact CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C22",
-  "next_command": "Review exact C21 evidence-head CI and merge before starting C22",
-  "continuation": "C21 read-only local-owner view, no protected paths changed."
+  "next_command": "Validate C22 exact engine/browser/contract/plan CI, fix failures and record source-bound acceptance",
+  "continuation": "C22 unredacted private data; C23 owns privacy. No protected paths changed."
 }
