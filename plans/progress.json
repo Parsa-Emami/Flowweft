@@ -195,10 +195,10 @@
     },
     {
       "id": "C22",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: canonical source-bearing private report, real offline reproduction, pinned Ed25519 trust, time validity, separate monotonic atomic acceptance and CLI. C21 merged; C22 exact CI pending."
     },
     {
       "id": "C23",

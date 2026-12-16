@@ -274,7 +274,7 @@
       "id": "C22",
       "title": "feat(export): create reproducible report bundles",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Bundle includes source hashes, mappings, schema, detector version and limitations."
       ],
