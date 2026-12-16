@@ -24,6 +24,7 @@ REQUIRED = {
     "tests/test_partition_commit.py",
     "tests/test_jobs.py",
     "tests/test_query.py",
+    "tests/test_features.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 7,
@@ -39,6 +40,7 @@ MINIMUM = {
     "tests/test_partition_commit.py": 16,
     "tests/test_jobs.py": 16,
     "tests/test_query.py": 23,
+    "tests/test_features.py": 21,
 }
 
 

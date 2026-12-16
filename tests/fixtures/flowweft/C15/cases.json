@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "feature_schema": {
+    "id": "flowweft-observed-flow",
+    "version": 1
+  },
+  "reference": [
+    {
+      "flow_id": "bd502e36b19c0dd4f071dcaa6b0e21ac844dab1b41edcaaae68c971440ec7098",
+      "total_bytes": "2560",
+      "total_packets": "14",
+      "bytes_per_second": {
+        "numerator": "2560000",
+        "denominator": "125"
+      },
+      "packets_per_second": {
+        "numerator": "14000",
+        "denominator": "125"
+      },
+      "response_byte_share": {
+        "numerator": "2048",
+        "denominator": "2560"
+      }
+    },
+    {
+      "flow_id": "5f394b371469153e521b64ddcd91997acd83d81ecf839fba3b3c44504d97870f",
+      "total_bytes": "1280",
+      "total_packets": "9",
+      "bytes_per_second": {
+        "numerator": "1280000",
+        "denominator": "50"
+      },
+      "packets_per_second": {
+        "numerator": "9000",
+        "denominator": "50"
+      },
+      "response_byte_share": {
+        "numerator": "1024",
+        "denominator": "1280"
+      }
+    },
+    {
+      "flow_id": "4b05f60ac315b2b688c817296768621b92fa50f939d42f61769ee512c853f81c",
+      "total_bytes": "192",
+      "total_packets": "3",
+      "bytes_per_second": {
+        "numerator": "192000",
+        "denominator": "10"
+      },
+      "packets_per_second": {
+        "numerator": "3000",
+        "denominator": "10"
+      },
+      "response_byte_share": {
+        "numerator": "128",
+        "denominator": "192"
+      }
+    }
+  ],
+  "negative": [
+    "FEATURE_SCHEMA_UNSUPPORTED",
+    "FEATURE_INVALID_OBSERVATION",
+    "FEATURE_INPUT_LIMIT",
+    "FEATURE_OUTPUT_LIMIT",
+    "QUERY_NO_PARTITIONS",
+    "QUERY_LEGACY_PARTITIONS",
+    "QUERY_CANCELLED",
+    "QUERY_DEADLINE_EXCEEDED",
+    "PARTITION_PROVIDER_UNAVAILABLE",
+    "ACCESS_DENIED",
+    "STORAGE_CORRUPT"
+  ]
+}

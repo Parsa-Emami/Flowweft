@@ -21,7 +21,8 @@
     "C11 candidate: exact source-row quality coverage, quarantine reasons, validated browser report and source-rechecked local committed coverage; acceptance pending",
     "C12 candidate: pinned typed Parquet, single atomic source/result/partition manifest, legacy v1 reader compatibility and local owner CLI; exact acceptance pending",
     "C13 candidate: authenticated normalized checkpoint, owner CLI, revision-guarded commit and restart/replay; exact acceptance pending",
-    "C14 candidate: bounded read-only DuckDB query projection, exact observed aggregates, deterministic limits, cancellation and authorized CLI; acceptance pending"
+    "C14 candidate: bounded read-only DuckDB query projection, exact observed aggregates, deterministic limits, cancellation and authorized CLI; acceptance pending",
+    "C15 candidate: deterministic versioned feature rows, exact rational calculations, semantic table hash and partition provenance, owner CLI; acceptance pending"
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
   "next_task": "C14",

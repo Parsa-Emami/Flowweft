@@ -190,7 +190,7 @@
       "id": "C15",
       "title": "feat(features): version deterministic feature extraction",
       "stage": "domain",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Identical partition and schema produce identical feature table."
       ],

@@ -130,10 +130,10 @@
     },
     {
       "id": "C15",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Independent C15 candidate: versioned exact deterministic features over verified C14 snapshot, schema/table hash, zero-denominator semantics, provenance, read-only owner CLI and tests. C14 final acceptance and C15 exact CI pending."
     },
     {
       "id": "C16",

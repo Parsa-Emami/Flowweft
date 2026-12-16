@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-16",
-  "base_commit": "87662caa1654f43fbf660020f1d69931a52ab455",
-  "scope": "C14 bounded analytical query candidate after verified C13 evidence",
+  "base_commit": "dd28d2a88692f15f549b37122764caa2ff9c1f1c",
+  "scope": "C15 independent deterministic feature candidate; C13 merged, C14 exact acceptance pending",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -19,10 +19,10 @@
     "C13"
   ],
   "commands": [],
-  "validation_results": "C13 exact 4/4, 186 Python and 9 browser PASS; C14 exact CI pending.",
+  "validation_results": "C14 engine tests passed; full CI and formal acceptance pending. C15 exact CI pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C14",
-  "next_command": "Review exact C14 engine and web CI; record acceptance only after all pass and merge C13 first",
-  "continuation": "C14 local CLI only; provider memory limit is not a process RSS limit; C15 feature extraction remains planned."
+  "next_command": "Close C14 exact CI and evidence, merge dependency and reconcile C15; run exact C15 CI",
+  "continuation": "No C15 verified claim until C14 and C15 acceptance. C16 statistical detection remains planned. No protected paths changed."
 }
