@@ -38,7 +38,7 @@ MAX_GRANT = 4096
 MAX_PAGE = 50
 MAX_OFFSET = 1000
 READ_LOCK = Lock()
-VIEWS = ("batches", "batch", "summary", "findings")
+VIEWS = ("batches", "batch", "summary", "findings", "review")
 
 
 class ReadScope(TypedDict):
@@ -51,7 +51,8 @@ class ReadScope(TypedDict):
 
 
 def validate_scope(value: object) -> ReadScope:
-    if (not isinstance(value, dict) or set(value) != set(ReadScope.__annotations__)
+    extra = {"label_revision", "label_binding"} if isinstance(value, dict) and value.get("view") == "review" else set()
+    if (not isinstance(value, dict) or set(value) != set(ReadScope.__annotations__) | extra
             or not isinstance(value["view"], str) or value["view"] not in VIEWS
             or type(value["revision"]) is not int or not 1 <= value["revision"] <= 128
             or type(value["offset"]) is not int or not 0 <= value["offset"] <= MAX_OFFSET
@@ -65,7 +66,13 @@ def validate_scope(value: object) -> ReadScope:
         raise StorageError("API_INVALID_SCOPE")
     if view == "summary" and (value["offset"] != 0 or value["limit"] != 1):
         raise StorageError("API_INVALID_SCOPE")
-    if view == "findings":
+    if view == "review":
+        binding = value["label_binding"]
+        if (type(value["label_revision"]) is not int or not 0 <= value["label_revision"] <= 256
+                or not isinstance(binding, list) or len(binding) != 2
+                or any(type(v) is not int or v < 0 for v in binding)):
+            raise StorageError("API_INVALID_SCOPE")
+    if view in ("findings", "review"):
         window = value["window"]
         if not isinstance(window, dict) or set(window) != {"baseline_start", "baseline_end", "evaluation_end"}:
             raise StorageError("API_INVALID_SCOPE")
@@ -103,11 +110,18 @@ def _grant_state(port: MetadataStore, fd: int, binding: list[int]):
     return names
 
 
-def issue(root: Path, grants: Path, workspace: str, scope: object, *, clock=time) -> str:
+def issue(root: Path, grants: Path, workspace: str, scope: object, *, clock=time, labels: Path | None = None) -> str:
     scope = validate_scope(scope)
     if not _id(workspace):
         raise StorageError("ACCESS_DENIED")
     store_id, grant_id = _bindings(root, grants)
+    if scope["view"] == "review":
+        if labels is None or not labels.is_absolute():
+            raise StorageError("IDENTITY_UNAVAILABLE")
+        _bindings(root, labels)
+        _bindings(grants, labels)
+        if list(_directory(labels)) != scope["label_binding"]:
+            raise StorageError("ACCESS_DENIED")
     token = secrets.token_hex(32)
     record = {"schema_version": 1, "workspace_id": workspace, "scope": scope,
               "store_binding": store_id, "grant_binding": grant_id,
@@ -172,12 +186,19 @@ def _page(rows: list, scope: ReadScope) -> dict:
             "offset": offset, "limit": limit, "next_offset": next_offset}
 
 
-def read_scope(store: ParquetStore, scope: ReadScope) -> dict:
+def read_scope(store: ParquetStore, scope: ReadScope, *, labels: Path | None = None) -> dict:
     # Trusted in-process delegation after the external grant is consumed.
     view = scope["view"]
     base = {"schema_version": 1, "kind": "private-api-receipt",
             "workspace_id": store.workspace, "revision": scope["revision"],
             "view": view, "committed": False}
+    if view == "review":
+        if labels is None or not labels.is_absolute():
+            raise StorageError("IDENTITY_UNAVAILABLE")
+        from flowweft.analytics.review import review
+        data = review(store, labels, scope)
+        rows = data.pop("rows")
+        return {**base, "data_kind": "flow-review", **data, **_page(rows, scope)}
     if view in ("batch", "batches"):
         with store._locked() as fd:
             if MANIFEST not in os.listdir(fd):
@@ -215,14 +236,17 @@ def read_scope(store: ParquetStore, scope: ReadScope) -> dict:
                                 for f in page["items"]}}
 
 
-def execute(root: Path, grants: Path, workspace: str, token: object):
+def execute(root: Path, grants: Path, workspace: str, token: object, labels: Path | None = None):
     if not READ_LOCK.acquire(blocking=False):
         raise StorageError("STORAGE_BUSY")
     try:
         scope = consume(root, grants, workspace, token)
         # Only owner-provisioned paths enter the actual provider.
         store = ParquetStore(root, workspace, LocalAuthority())
-        return read_scope(store, scope)
+        if scope["view"] == "review" and labels is not None:
+            _bindings(root, labels)
+            _bindings(grants, labels)
+        return read_scope(store, scope, labels=labels)
     finally:
         READ_LOCK.release()
 
@@ -261,7 +285,9 @@ async def private_read(request: Request):
         value = decode_descriptor(bytes(raw), Budget.start())
         if not isinstance(value, dict) or set(value) != {"grant"}:
             return failure("ACCESS_DENIED", 403)
-        result = await asyncio.to_thread(execute, Path(root), Path(grants), workspace, value["grant"])
+        labels = os.environ.get("FLOWWEFT_PRIVATE_LABELS")
+        result = await asyncio.to_thread(execute, Path(root), Path(grants), workspace, value["grant"],
+                                         Path(labels) if labels else None)
         return JSONResponse(result, headers={"Cache-Control": "no-store"})
     except (ClientDisconnect, TimeoutError):
         return failure("CANCELLED", 408)
@@ -290,6 +316,8 @@ def main() -> int:
     parser.add_argument("--baseline-start")
     parser.add_argument("--baseline-end")
     parser.add_argument("--evaluation-end")
+    parser.add_argument("--labels", type=Path)
+    parser.add_argument("--label-revision", type=int)
     args = parser.parse_args()
     try:
         if args.action == "revoke":
@@ -303,7 +331,11 @@ def main() -> int:
             scope = {"view": args.view, "revision": args.revision, "batch_id": args.batch,
                      "offset": args.offset, "limit": args.limit if args.limit is not None else (
                          1 if args.view in ("summary", "batch") else 20), "window": window}
-            print(issue(args.store, args.grants, args.workspace, scope))
+            if args.view == "review":
+                if args.labels is None or args.label_revision is None:
+                    raise StorageError("API_INVALID_SCOPE")
+                scope.update(label_revision=args.label_revision, label_binding=list(_directory(args.labels)))
+            print(issue(args.store, args.grants, args.workspace, scope, labels=args.labels))
         return 0
     except StorageError as error:
         print(error.code, file=sys.stderr)

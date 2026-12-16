@@ -186,10 +186,10 @@
     },
     {
       "id": "C21",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Candidate: independent observed/inference/analyst review via scoped revision-bound local API, accessible charts/table and explainable drilldown. C20 verified evidence; final merge and C21 exact CI pending."
     },
     {
       "id": "C22",
