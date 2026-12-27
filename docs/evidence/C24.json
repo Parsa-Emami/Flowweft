@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-27",
+  "commit_id": "C24",
+  "passed": true,
+  "planning_template": false,
+  "scope": "An explicit owner action retires a complete workspace epoch under the writer lock. A durable terminal manifest replaces the active one before cleanup. Recovery returns the same audit receipt.",
+  "implementation_commit": "f27494e5b4bd73092b3647ec79bef324565b345b",
+  "tested_merge_commit": "01ac5c48ae16d1869d0cc08d0d7ba44d00665356",
+  "source_tree": "72f9ba1dc45ed19d744c3ab96511ddd2eef42250",
+  "source_identity": "sha256:890132d110e6248b20aeff63efdf2eeaa2f11988c8c2aa5939140bc197cb9a5b",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "GitHub Actions Linux-7.0.0-1020-azure-x86_64-with-glibc2.43. C28 hardware acceptance remains open.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C24/README.md",
+        "bytes": 186,
+        "sha256": "5f35777d255f27943ef7a552a8bd3930ba3e3e9336f08ce6cb07979566f4bde9"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C24/cases.json",
+        "bytes": 359,
+        "sha256": "7773275caf6b55159b6d1d60ae0948fbcb6cd7b9758707b0cea562d14b526c51"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49789084381,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49789084381/job/153391732012",
+      "output": "Validated 40 detailed tasks, resources, references and progress; no runtime capability inferred."
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "workflow_run_id": 49789084381,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49789084381/job/153391732012",
+      "output": "391 passed, 4 warnings in 30.29s"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49789084381,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49789084381/job/153391732012",
+      "output": "15 passed (16.6s)"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49789084381,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49789084381/job/153391732012",
+      "output": "Real clone, setup, supervised web and engine startup, and clean shutdown passed."
+    },
+    {
+      "command": "uv run --frozen python -m pytest",
+      "exit_code": 0,
+      "environment": "Local Linux x86_64 checkout of the implementation commit, 2026-12-27",
+      "output": "391 passed, 4 warnings in 36.55s"
+    }
+  ],
+  "results": {
+    "python_tests": 391,
+    "phase_tests": 17,
+    "phase_test_path": "tests/test_retention.py",
+    "browser_tests": 15,
+    "phase_browser_tests": 0,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "runtime_artifact": {
+      "id": 16995691586,
+      "digest": "sha256:9d566ef78b33eaf9ccf4c94ad45a7c6f5648cc116c1632aefe3b2a57cd09ae15"
+    },
+    "observations": [
+      "The terminal receipt bound the previous manifest digest, revision, expiry, operation, counts and byte totals without embedding any observed flows or inference.",
+      "Five actual SIGKILL points covered the states before and after replacement, directory sync and cleanup. Repeating after a lost acknowledgement returned the same receipt.",
+      "Conflicting requests, wrong grants, stale revisions, early expiry and unknown files failed safely. Injected ENOSPC at staging preserved the prior manifest."
+    ],
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49789084381,
+      "name": "engine-runtime",
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49789084381"
+    },
+    {
+      "id": 49789084385,
+      "name": "contracts",
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49789084385"
+    },
+    {
+      "id": 49789084357,
+      "name": "plan-consistency",
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49789084357"
+    },
+    {
+      "id": 49789084383,
+      "name": "web-foundation",
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49789084383"
+    }
+  ],
+  "limitations": [
+    "Only an entire local workspace epoch can be retired. External copies, checkpoints and backups remain separate. ENOSPC was injected. Physical quota exhaustion and secure erasure were not measured.",
+    "The 15 browser checks cover existing workflows. This phase adds local engine and CLI functionality. CI results bind to the implementation tree recorded above."
+  ],
+  "next_task": "C25"
+}

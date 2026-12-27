@@ -1981,7 +1981,7 @@
       "id": "C22",
       "stage": "domain",
       "title": "feat(export): create reproducible report bundles",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C21"
       ],
@@ -2073,7 +2073,7 @@
       "id": "C23",
       "stage": "domain",
       "title": "feat(privacy): redact addresses with documented join semantics",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C22"
       ],
@@ -2165,7 +2165,7 @@
       "id": "C24",
       "stage": "domain",
       "title": "feat(retention): expire raw input and derived partitions",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C23"
       ],
