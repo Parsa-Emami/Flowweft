@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "scenario_id": "flowweft.local-workload.v1",
+  "target_rows": 2000,
+  "descriptor_row_limit": 10000,
+  "over_limit_rows": 10001,
+  "window": {
+    "baseline_start": "2026-04-01T00:00:00.000Z",
+    "baseline_end": "2026-04-01T00:00:10.000Z",
+    "evaluation_end": "2026-04-01T00:00:20.000Z"
+  }
+}

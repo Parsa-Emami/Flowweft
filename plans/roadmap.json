@@ -2541,7 +2541,7 @@
       "id": "C28",
       "stage": "private-release",
       "title": "perf(local): measure bounded target and overload workloads",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C27"
       ],

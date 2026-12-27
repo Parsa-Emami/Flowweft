@@ -4,7 +4,7 @@
 
 Open-source local-first web application under [Apache-2.0](LICENSE).
 
-**Current capability:** integrated local web + Python runtime smoke (health/version/provider readiness). **Domain flow parsing, ingestion, analysis and durable storage are not implemented yet.** Passing runtime checks is not a product-readiness claim.
+The browser previews bounded CSV and Zeek batches, including field mapping, row counts and provenance. The local Python engine supports owner-scoped Parquet storage, DuckDB queries and statistical analysis. Private reads use one-use grants. Full clean-host acceptance and the public release are still pending.
 
 ## Requirements
 
@@ -45,7 +45,13 @@ npm run test:clone
 npm run doctor
 ```
 
-The Python dependency graph is committed in `uv.lock` and installed with `uv sync --frozen`. The engine binds only to loopback; the web proxy allows only read-only `GET /api/v1/health` and `GET /api/v1/version`. There is no arbitrary proxy, public engine bind, upload route or domain operation.
+The engine uses the committed Python dependency graph in `uv.lock` and binds to loopback. The gateway allows status reads and specific POST operations. See the [access matrix](tests/release/security-matrix.md) and [local trust model](docs/security/THREAT_MODEL.md) before enabling private reads.
+
+## Measure local capacity
+
+After setup, run `npm run --silent benchmark:local` on Linux x86-64. The command creates a temporary synthetic workspace and writes a JSON report to standard output. It accepts no traffic captures, network targets or workspace arguments. Keep the output outside the checkout when comparing source identities.
+
+The workload checks a 2,000-row commit, query, statistical result and replay after restart. It also measures rejection of a 10,001-row input, cancellation and a busy writer. The [browser test](tests/browser/workload.spec.ts) checks a separate 10,000-row readiness preview. A preview does not persist data. See the [scenario](tests/scenarios/target-workload.json) for the measurement scope. Run the benchmark on the intended host before choosing a batch size.
 
 ## Product roadmap
 

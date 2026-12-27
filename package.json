@@ -17,6 +17,7 @@
     "start": "node scripts/start-local.mjs",
     "test": "node --test tests/web/*.test.mjs",
     "test:engine": "uv run --frozen python -m pytest",
+    "benchmark:local": "node scripts/benchmark-local.mjs",
     "test:browser": "playwright test",
     "package:web": "node scripts/package-web.mjs",
     "validate:plan": "node scripts/roadmap.mjs validate",
