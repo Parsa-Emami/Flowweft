@@ -222,10 +222,10 @@
     },
     {
       "id": "C25",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "C25 local evaluation CLI and synthetic reference available. Full source verification pending."
     },
     {
       "id": "C26",

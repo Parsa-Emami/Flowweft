@@ -2257,7 +2257,7 @@
       "id": "C25",
       "stage": "domain",
       "title": "feat(evaluation): add baseline quality and temporal split harness",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "C24"
       ],

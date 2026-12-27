@@ -31,7 +31,8 @@
     "C21 verified separate observed, statistical and analyst label review with revision-bound grants and accessible drilldown.",
     "C22 verified. The local CLI builds and verifies a signed report offline. Source hashes, parser and mapping versions, feature schema, detector version, coverage and limitations travel with the observations and separate inference.",
     "C23 verified. The local CLI verifies and reproduces a private bundle before exporting a closed projection. A separate workspace-scoped key preserves joins across observations, derived features and findings.",
-    "C24 verified. An explicit owner action retires a complete workspace epoch under the writer lock. A durable terminal manifest replaces the active one before cleanup. Recovery returns the same audit receipt."
+    "C24 verified. An explicit owner action retires a complete workspace epoch under the writer lock. A durable terminal manifest replaces the active one before cleanup. Recovery returns the same audit receipt.",
+    "C25 local CLI compares C16 findings with held-out reference labels and enforces session and time boundaries. Verification pending."
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
   "next_task": "C25",
