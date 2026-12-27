@@ -12,6 +12,22 @@
     "evidence_path": null,
     "note": "C01 freezes the workflow and fixtures only. C03-C30 implement and verify the runtime. This document is not runtime proof."
   },
+  "local_acceptance": {
+    "phase": "C30",
+    "command": "npm run test:clone",
+    "journey": "tests/browser/clone-to-value.spec.ts",
+    "engine_checks": "tests/clone_workflow.py",
+    "profile": "local-owner",
+    "evidence_required": "docs/evidence/private-install.json",
+    "scope": "C01 execution fields preserve the original specification. C30 executes its fixtures on a fresh checkout and records results for that tested tree separately.",
+    "supplementary_history": "Five earlier TCP observations and five earlier UDP observations give each transport a baseline. Only the three C01 observations occupy the evaluation window.",
+    "requires": [
+      "C30_PREVIEWS_OK",
+      "C30_INTERRUPT_RECOVERY_OK",
+      "C30_RESTART_OK",
+      "C30_RESTORE_REPAIR_OK"
+    ]
+  },
   "product_profile": "private-local-batch",
   "scope": {
     "included": [

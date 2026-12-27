@@ -135,7 +135,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       console.log(JSON.stringify({
         ...result,
         start: 'npm start',
-        note: 'C03 provides local runtime health/version only; domain parsing and analysis remain future work.',
+        note: 'Setup checks runtime prerequisites. Use npm run test:clone to exercise the local owner workflow in a fresh checkout.',
       }, null, 2));
     } else throw new Error('Usage: npm run setup [-- --check|--skip-install] or npm run doctor');
   } catch (error) {
