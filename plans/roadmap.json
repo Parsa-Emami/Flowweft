@@ -2634,7 +2634,7 @@
       "id": "C29",
       "stage": "private-release",
       "title": "feat(operations): expose real engine readiness and redacted diagnostics",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C28"
       ],

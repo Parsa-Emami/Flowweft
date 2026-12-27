@@ -38,6 +38,7 @@ REQUIRED = {
     "tests/test_recovery.py",
     "tests/test_security.py",
     "tests/test_local_workload.py",
+    "tests/test_operations_readiness.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 8,
@@ -67,6 +68,7 @@ MINIMUM = {
     "tests/test_recovery.py": 20,
     "tests/test_security.py": 17,
     "tests/test_local_workload.py": 20,
+    "tests/test_operations_readiness.py": 25,
 }
 
 

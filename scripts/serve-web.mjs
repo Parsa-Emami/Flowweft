@@ -2,6 +2,7 @@ import http from 'node:http';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { resolve, relative, extname, isAbsolute } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { validReadiness } from '../apps/web/src/lib/local-readiness.mjs';
 import { validateRuntimeConfig } from '../apps/web/src/lib/runtime-config.mjs';
 
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -17,7 +18,8 @@ const storageDemoRoute = '/api/v1/storage/demo/commit';
 const privateReadRoute = '/api/v1/private/read';
 const postRoutes = new Set([privateReadRoute, storageDemoRoute, contractRoute, mappingRoute, uploadRoute, normalizeRoute, identityRoute, readinessRoute]);
 const maxContractBytes = 65536;
-const engineRoutes = new Set(['/api/v1/health', '/api/v1/version']);
+const diagnosticRoute = '/api/v1/readiness';
+const engineRoutes = new Set([diagnosticRoute, '/api/v1/health', '/api/v1/version']);
 
 export function validateEngineBaseUrl(value) {
   if (value === null || value === undefined || value === '') return null;
@@ -30,6 +32,67 @@ export function validateEngineBaseUrl(value) {
   const port = Number(url.port);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Engine URL port is invalid.');
   return url;
+}
+
+
+const unavailable = Object.freeze({
+  schema_version: 1, kind: 'local-readiness', engine: 'unavailable',
+  providers: 'unavailable', storage: 'unavailable',
+});
+
+function readinessHandler(target, log) {
+  // Log only state transitions. No headers, request data or engine exception text.
+  let previous = '', remaining = 24;
+  return (res, send) => {
+    let finished = false, timer;
+    const finish = (result = unavailable) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      if (res.destroyed || res.writableEnded) return;
+      const { engine, providers, storage } = result;
+      const state = [engine, providers, storage].join('/');
+      if (state !== previous && remaining > 0) {
+        remaining--;
+        previous = state;
+        log(JSON.stringify({ event: 'local_readiness', engine, providers, storage }));
+      }
+      send(state.includes('unavailable') ? 503 : 200, JSON.stringify(result));
+    };
+    if (!target) return finish();
+    const upstream = http.get({
+      hostname: target.hostname, port: Number(target.port), path: diagnosticRoute,
+      headers: { host: target.host, accept: 'application/json' }, agent: false, maxHeaderSize: 4096,
+    }, response => {
+      response.on('error', () => finish());
+      if (![200, 503].includes(response.statusCode) ||
+          response.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+        response.destroy();
+        finish();
+        return;
+      }
+      let size = 0;
+      const chunks = [];
+      response.on('data', chunk => {
+        size += chunk.length;
+        if (size > 1024) {
+          response.destroy();
+          finish();
+        } else chunks.push(chunk);
+      });
+      response.on('end', () => {
+        let body;
+        try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return finish(); }
+        if (!validReadiness(body, response.statusCode) || body.engine !== 'ready') return finish();
+        finish(body);
+      });
+    });
+    upstream.on('error', () => finish());
+    timer = setTimeout(() => { upstream.destroy(); finish(); }, 5000);
+    res.once('close', () => {
+      if (!finished) { finished = true; clearTimeout(timer); upstream.destroy(); }
+    });
+  };
 }
 
 function proxyEngine(req, res, target, path, send, body = null) {
@@ -117,9 +180,10 @@ function proxyUpload(req, res, target, reject, path) {
   req.pipe(upstream); // backpressure; no request-sized buffer in the web proxy
 }
 
-export function createWebServer({ root, config, projectId, engineBaseUrl = null }) {
+export function createWebServer({ root, config, projectId, engineBaseUrl = null, logReadiness = () => {} }) {
   const valid = validateRuntimeConfig(config, projectId);
   const engineTarget = validateEngineBaseUrl(engineBaseUrl);
+  const diagnostics = readinessHandler(engineTarget, logReadiness);
   const publicRoot = resolve(root);
   const within = path => { const diff = relative(publicRoot, path); return diff !== '..' && !diff.startsWith('../') && !isAbsolute(diff); };
   return http.createServer({ requestTimeout: 15000, headersTimeout: 10000, keepAliveTimeout: 5000, maxHeaderSize: 16384 }, async (req, res) => {
@@ -207,6 +271,14 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null 
       if (!engineRoutes.has(path)) { send(404, '{"error":"route_not_implemented"}'); return; }
       if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); send(405, '{"error":"method_not_allowed"}'); return; }
       if ((req.url ?? '').includes('?')) { send(400, '{"error":"query_not_supported"}'); return; }
+      if (path === diagnosticRoute) {
+        if (req.headers['transfer-encoding'] || (req.headers['content-length'] ?? '0') !== '0') {
+          res.setHeader('Connection', 'close');
+          send(400, '{"error":"invalid_request"}');
+          return;
+        }
+        return diagnostics(res, send);
+      }
       if (!engineTarget) { send(503, '{"error":"engine_unavailable"}'); return; }
       proxyEngine(req, res, engineTarget, path, send);
       return;
@@ -240,10 +312,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const product = JSON.parse(await readFile(new URL('../ops/web/brand.json', import.meta.url), 'utf8'));
   const config = JSON.parse(await readFile(resolve(options.config), 'utf8'));
   await stat(resolve(options.root, 'index.html'));
-  const server = createWebServer({ root: options.root, config, projectId: product.slug, engineBaseUrl: options['engine-url'] });
+  const server = createWebServer({ root: options.root, config, projectId: product.slug, engineBaseUrl: options['engine-url'], logReadiness: line => console.log(line) });
   server.maxRequestsPerSocket = 1000;
   server.on('error', error => {
-    console.error(error.message);
+    console.error(JSON.stringify({ event: 'web_failed', code: error.code === 'EADDRINUSE' ? 'PORT_BUSY' : 'LISTEN_FAILED' }));
     process.exitCode = 1;
   });
   server.listen(port, options.host, () => console.log(JSON.stringify({

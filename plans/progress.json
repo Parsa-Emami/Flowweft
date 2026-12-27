@@ -258,10 +258,12 @@
     },
     {
       "id": "C29",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C29.json"
+      ],
+      "source_identity": "sha256:1b192745f81391a6dc844ff0325c847b781db1775bfe4c7f8433d1ca5935e8af",
+      "notes": "C29 verified locally. 25 diagnostics cases, four gateway regressions and three browser journeys exercise provider and read-only store readiness separately."
     },
     {
       "id": "C30",

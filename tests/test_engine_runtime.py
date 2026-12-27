@@ -27,7 +27,8 @@ def read_runtime_fixture(path: Path) -> dict:
     return parse_runtime_fixture(path.read_text())
 
 
-def asgi_get(path: str, host: str = "127.0.0.1", method: str = "GET") -> tuple[int, dict]:
+def asgi_get(path: str, host: str = "127.0.0.1", method: str = "GET", *,
+             query: bytes = b"", headers: tuple = (), no_store: bool = False) -> tuple[int, dict]:
     messages: list[dict] = []
 
     async def receive() -> dict:
@@ -44,13 +45,15 @@ def asgi_get(path: str, host: str = "127.0.0.1", method: str = "GET") -> tuple[i
         "scheme": "http",
         "path": path,
         "raw_path": path.encode(),
-        "query_string": b"",
-        "headers": [(b"host", host.encode())],
+        "query_string": query,
+        "headers": [(b"host", host.encode()), *headers],
         "client": ("127.0.0.1", 40000),
         "server": ("127.0.0.1", 4174),
     }
     asyncio.run(engine.app(scope, receive, send))
     start = next(message for message in messages if message["type"] == "http.response.start")
+    if no_store:
+        assert (b"cache-control", b"no-store") in start["headers"]
     body = b"".join(message.get("body", b"") for message in messages if message["type"] == "http.response.body")
     try:
         payload = json.loads(body or b"{}")

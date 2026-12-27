@@ -7,7 +7,7 @@ test('workspace, local engine status, preview, navigation and roadmap filters wo
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByLabel('Engine status')).toContainText('Local engine online');
-  await expect(page.getByLabel('Engine status')).toContainText('Domain flow analysis is not implemented');
+  await expect(page.getByLabel('Engine status')).toContainText('Use the local CLI to commit a batch.');
   await page.getByLabel('Choose JSON file').setInputFiles({ name: 'example.json', mimeType: 'application/json', buffer: Buffer.from('{"review":"synthetic"}') });
   await expect(page.locator('.preview')).toContainText('example.json');
   await expect(page.locator('.preview')).toContainText('1 top-level fields');
