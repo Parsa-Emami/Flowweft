@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "commit_id": "C32",
+  "date": "2026-12-27",
+  "passed": true,
+  "planning_template": false,
+  "implementation_commit": "ed8ea91ee73069fb3e4a593544610830baffb8de",
+  "local_implementation_commit": "9fab04eea83f52924f777fddbbd2bb53e40eb889",
+  "source_tree": "ce4c80642338650f5cfd37f717f417a475008b53",
+  "source_identity": "sha256:f2a315088fdda48a92dd5a0074f52bcac04242dee30e78d96533985ef8439e00",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "playwright": "1.64.1",
+    "chromium": "158.0.8127.0"
+  },
+  "hardware": "Linux x86_64, loopback and installed dependencies. Clean clone used offline caches. No external hosts or proxy deployment.",
+  "scope": "Gateway HTTP request and cache behavior in local owner and web-only profiles. No public ingress validation.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C32/cases.json",
+        "bytes": 596,
+        "sha256": "8c89fc841b4b56273a0ac0bd085993d00b20ade511dc05b118f62d4b0865e33a"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C04/positive.json",
+        "bytes": 810,
+        "sha256": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/cases.json",
+        "bytes": 1374,
+        "sha256": "5dc297743a53fa7355a3851d09d0cf375c08cf5a661a8a8ed4a530bd120e7995"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/history.csv",
+        "bytes": 988,
+        "sha256": "5e684758e23928bdf103a037cf35eca54aa39bd377e1389c00e77acfcfda2ef5"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "Validated 40 detailed tasks, resources, references and progress; no runtime capability inferred."
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": "Historical evidence and local source identity matched."
+    },
+    {
+      "command": "python3 scripts/validate_repo.py",
+      "exit_code": 0,
+      "output": "Repository validation passed."
+    },
+    {
+      "command": "python3 scripts/plan.py validate",
+      "exit_code": 0,
+      "output": "PLAN VALIDATION PASSED — 40 intents, coverage and progress checked; no application runtime tests performed"
+    },
+    {
+      "command": "npm run verify:engine-lock",
+      "exit_code": 0,
+      "output": "ENGINE LOCK VALID"
+    },
+    {
+      "command": "npm run verify:resources",
+      "exit_code": 0,
+      "output": "RESOURCE LOCK VALID"
+    },
+    {
+      "command": "uv lock --check",
+      "exit_code": 0,
+      "output": "Resolved 23 packages in 0.94ms"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "✓ built in 190ms"
+    },
+    {
+      "command": "npm run doctor",
+      "exit_code": 0,
+      "output": "Prerequisites ready. C03 launcher checks do not certify the product."
+    },
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "output": "5 passed"
+    },
+    {
+      "command": "uv run --frozen python -m pytest tests/test_network_boundaries.py -q",
+      "exit_code": 0,
+      "output": "1 passed in 7.89s"
+    },
+    {
+      "command": "npm run test:contracts",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "node --test --test-concurrency=1 tests/web/*.test.mjs",
+      "exit_code": 0,
+      "output": "55 passed"
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "output": "Packaged web-only release; source dirty=false; engineReady=false"
+    },
+    {
+      "command": "uv run --frozen python -m pytest",
+      "exit_code": 0,
+      "output": "516 passed, 4 warnings in 98.41s (0:01:38)"
+    },
+    {
+      "command": "npm run test:browser -- --workers=1",
+      "exit_code": 0,
+      "output": "22 passed (1.4m)"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "output": "real git clone -> npm run setup -> supervised web+engine -> clean shutdown"
+    }
+  ],
+  "results": {
+    "node_tests": 55,
+    "gateway_tests": 5,
+    "python_tests": 516,
+    "browser_tests": 22,
+    "clean_clone": {
+      "passed": true,
+      "stages": [
+        "C30_PREVIEWS_OK",
+        "C30_INTERRUPT_RECOVERY_OK",
+        "C30_RESTART_OK",
+        "C30_RESTORE_REPAIR_OK"
+      ]
+    },
+    "public_release": false,
+    "observations": [
+      "The initial five tests failed on the prior gateway. Actual listener ports are enforced. Supplied read Origins must match and body-bearing API reads are rejected. Only versioned web bundles are cacheable.",
+      "Clearing, losing or replacing the web index with an unusable entry failed readiness. Restoring the file recovered the service.",
+      "Two distinct local launches each checked the three read routes, GET-only methods and the DuckDB and Parquet readiness probe. Contract validation returned three declared rows without writing a batch or returning observations or findings.",
+      "The existing synthetic workflow kept observations separate from statistical inference across interruption, restart, recovery and repair."
+    ]
+  },
+  "limitations": [
+    "Optional ingress, DNS and TLS were not deployed. Direct engine access is local only. The documented proxy is for a separate web-only profile.",
+    "An earlier full Node run passed all 55 tests. A subsequent parallel run timed out in three tests during high host load. The serial run used the original deadlines. Four existing Python fork warnings remain. The first integration test draft incorrectly expected read HEAD to succeed and a missing schema version to be a generic error. Assertions now cover the existing 405 and both typed invalid envelope responses."
+  ],
+  "next_task": "C33"
+}

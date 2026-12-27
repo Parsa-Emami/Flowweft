@@ -1,6 +1,6 @@
 {
   "project": "FlowWeft",
-  "reviewed_commit": "200f5845b6a8614d17d68e7b2f3f0ad3be5d605a",
+  "reviewed_commit": "ed8ea91ee73069fb3e4a593544610830baffb8de",
   "readiness": "LOCAL_USABLE",
   "core_ready": true,
   "implemented": [
@@ -38,10 +38,11 @@
     "C28 measured 2,000-row local analysis and replay in three runs. Previewing 10,000 rows does not establish durable throughput.",
     "C29 separates local process availability, live providers and read-only owner snapshot integrity. Preview mode does not imply private storage readiness.",
     "C30 verifies the complete reference journey on Linux with real browser, owner tools and embedded providers. Local acceptance is independent of public release.",
-    "C31 produces reproducible unsigned local distribution archives with CycloneDX inventory, notices, provenance and checksums. Extracted web and engine verified on Linux."
+    "C31 produces reproducible unsigned local distribution archives with CycloneDX inventory, notices, provenance and checksums. Extracted web and engine verified on Linux.",
+    "C32 verifies local launch and restart, gateway host, origin and cache behavior and readiness recovery. Private ingress is optional."
   ],
   "engine": "Linux owner workflow verified through clean clone, restart, backup, restore and repair.",
-  "next_task": "C32",
+  "next_task": "C33",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }

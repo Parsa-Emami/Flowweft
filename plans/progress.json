@@ -286,10 +286,13 @@
     },
     {
       "id": "C32",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C32.json",
+        "docs/evidence/domain.json"
+      ],
+      "source_identity": "sha256:f2a315088fdda48a92dd5a0074f52bcac04242dee30e78d96533985ef8439e00",
+      "notes": "Local gateway and two real launches verified. Optional private TLS and hosting are documented only."
     },
     {
       "id": "C33",

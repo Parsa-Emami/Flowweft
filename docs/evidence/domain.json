@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "commit_id": "C32",
+  "date": "2026-12-27",
+  "passed": true,
+  "planning_template": false,
+  "implementation_commit": "ed8ea91ee73069fb3e4a593544610830baffb8de",
+  "local_implementation_commit": "9fab04eea83f52924f777fddbbd2bb53e40eb889",
+  "source_tree": "ce4c80642338650f5cfd37f717f417a475008b53",
+  "source_identity": "sha256:f2a315088fdda48a92dd5a0074f52bcac04242dee30e78d96533985ef8439e00",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "playwright": "1.64.1",
+    "chromium": "158.0.8127.0"
+  },
+  "hardware": "Linux x86_64, loopback and installed dependencies. Clean clone used offline caches. No external hosts or proxy deployment.",
+  "scope": "Local owner and offline web shell only",
+  "owned_domain_required": false,
+  "external_ingress_enabled": false,
+  "tls_provisioned": false,
+  "external_release": false,
+  "commands": [
+    {
+      "command": "node --test tests/web/network-boundaries.test.mjs",
+      "exit_code": 0,
+      "output": "5 passed"
+    },
+    {
+      "command": "uv run --frozen python -m pytest tests/test_network_boundaries.py -q",
+      "exit_code": 0,
+      "output": "1 passed in 7.89s"
+    }
+  ],
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C32/cases.json",
+        "bytes": 596,
+        "sha256": "8c89fc841b4b56273a0ac0bd085993d00b20ade511dc05b118f62d4b0865e33a"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C04/positive.json",
+        "bytes": 810,
+        "sha256": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92"
+      }
+    ]
+  },
+  "results": {
+    "gateway_checks_passed": 5,
+    "independent_local_launches": 2,
+    "read_routes": 3,
+    "missing_version": "UNSUPPORTED_SCHEMA_VERSION",
+    "invalid_envelope": "INVALID_CONTRACT",
+    "foreign_preview": "INVALID_ORIGIN",
+    "valid_preview_committed": false,
+    "valid_descriptor_rows": 3,
+    "observations": [
+      "Optional TLS profile is documented and remains outside the tested ingress boundary. Neither loopback port is a public endpoint.",
+      "The real supervisor was started twice on independent local ports. Valid previews returned a contract receipt with committed=false. Missing or invalid envelopes returned typed errors."
+    ]
+  }
+}

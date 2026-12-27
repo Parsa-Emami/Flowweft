@@ -104,6 +104,7 @@ function proxyEngine(req, res, target, path, send, body = null) {
     headers: { host: target.host, accept: 'application/json', ...(body === null ? {} : { 'content-type': 'application/json', 'content-length': body.length }), ...([storageDemoRoute, privateReadRoute].includes(path) ? { origin: 'http://' + target.host } : {}) },
     timeout: path === privateReadRoute ? 14000 : 2500,
   }, response => {
+    response.on('error', () => res.destroy());
     const headers = {
       'Content-Type': response.headers['content-type'] ?? 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
@@ -180,12 +181,30 @@ function proxyUpload(req, res, target, reject, path) {
   req.pipe(upstream); // backpressure; no request-sized buffer in the web proxy
 }
 
+// Use the same readable, confined index for startup, readiness and normal requests.
+async function publicFile(root, path) {
+  const resource = path === '/' ? '/index.html' : path;
+  const filename = await realpath(resolve(root, '.' + resource));
+  const diff = relative(root, filename);
+  if (diff === '..' || diff.startsWith('../') || isAbsolute(diff) || !(await stat(filename)).isFile()) {
+    throw new Error('Web resource is unavailable.');
+  }
+  const bytes = await readFile(filename);
+  if (resource === '/index.html' && bytes.length === 0) throw new Error('Empty web index.');
+  return { filename, bytes };
+}
+
+function versionedAsset(path) {
+  // Support existing hexadecimal suffixes and Vite's URL-safe build IDs.
+  const token = /^\/assets\/[\w.-]+-([0-9a-fA-F]{3,}|[\w-]{8,})\.(?:js|css)$/.exec(path)?.[1];
+  return Boolean(token && (/^[0-9a-f]+$/i.test(token) || /[A-Z0-9]/.test(token)));
+}
+
 export function createWebServer({ root, config, projectId, engineBaseUrl = null, logReadiness = () => {} }) {
   const valid = validateRuntimeConfig(config, projectId);
   const engineTarget = validateEngineBaseUrl(engineBaseUrl);
   const diagnostics = readinessHandler(engineTarget, logReadiness);
   const publicRoot = resolve(root);
-  const within = path => { const diff = relative(publicRoot, path); return diff !== '..' && !diff.startsWith('../') && !isAbsolute(diff); };
   return http.createServer({ requestTimeout: 15000, headersTimeout: 10000, keepAliveTimeout: 5000, maxHeaderSize: 16384 }, async (req, res) => {
     res.setHeader('Content-Security-Policy', csp);
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -199,7 +218,11 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null,
       res.end(req.method === 'HEAD' ? undefined : body);
     };
     const localAuthority = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::([0-9]{1,5}))?$/i.exec(req.headers.host ?? '');
-    if (!localAuthority || (localAuthority[1] && (Number(localAuthority[1]) < 1 || Number(localAuthority[1]) > 65535))) { send(403, '{"error":"invalid_host"}'); return; }
+    if (!localAuthority || req.headersDistinct.host?.length !== 1 ||
+        Number(localAuthority[1] ?? 80) !== req.socket.localPort) {
+      send(403, '{"error":"invalid_host"}');
+      return;
+    }
     if (!['GET', 'HEAD'].includes(req.method ?? '') && !(req.method === 'POST' && postRoutes.has((req.url ?? '').split('?')[0]))) { res.setHeader('Allow', 'GET, HEAD'); send(405, '{"error":"method_not_allowed"}'); return; }
     let path;
     try {
@@ -208,7 +231,7 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null,
     } catch { send(400, '{"error":"invalid_path"}'); return; }
     if (path === '/healthz') { send(200, '{"status":"ok","scope":"web-shell"}'); return; }
     if (path === '/readyz') {
-      try { await stat(resolve(publicRoot, 'index.html')); send(200, '{"status":"ready","scope":"web-workspace"}'); }
+      try { await publicFile(publicRoot, '/index.html'); send(200, '{"status":"ready","scope":"web-workspace"}'); }
       catch { send(503, '{"status":"not_ready","scope":"web-workspace"}'); }
       return;
     }
@@ -269,16 +292,18 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null,
     }
     if (path === '/api' || path.startsWith('/api/')) {
       if (!engineRoutes.has(path)) { send(404, '{"error":"route_not_implemented"}'); return; }
+      if (req.headers.origin !== undefined && req.headers.origin !== 'http://' + req.headers.host) {
+        send(403, '{"error":"invalid_origin"}');
+        return;
+      }
       if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); send(405, '{"error":"method_not_allowed"}'); return; }
       if ((req.url ?? '').includes('?')) { send(400, '{"error":"query_not_supported"}'); return; }
-      if (path === diagnosticRoute) {
-        if (req.headers['transfer-encoding'] || (req.headers['content-length'] ?? '0') !== '0') {
-          res.setHeader('Connection', 'close');
-          send(400, '{"error":"invalid_request"}');
-          return;
-        }
-        return diagnostics(res, send);
+      if (req.headers['transfer-encoding'] || (req.headers['content-length'] ?? '0') !== '0') {
+        res.setHeader('Connection', 'close');
+        send(400, '{"error":"invalid_request"}');
+        return;
       }
+      if (path === diagnosticRoute) return diagnostics(res, send);
       if (!engineTarget) { send(503, '{"error":"engine_unavailable"}'); return; }
       proxyEngine(req, res, engineTarget, path, send);
       return;
@@ -287,10 +312,9 @@ export function createWebServer({ root, config, projectId, engineBaseUrl = null,
     const asset = path.startsWith('/assets/');
     if (!(asset || ['/', '/index.html', '/icon.svg', '/manifest.webmanifest', '/robots.txt'].includes(path))) { send(404, '{"error":"not_found"}'); return; }
     try {
-      const filename = await realpath(resolve(publicRoot, '.' + (path === '/' ? '/index.html' : path)));
-      if (!within(filename) || !(await stat(filename)).isFile()) { send(404, '{"error":"not_found"}'); return; }
-      const bytes = await readFile(filename);
-      res.writeHead(200, { 'Content-Type': types[extname(filename)] ?? 'application/octet-stream', 'Content-Length': bytes.length, 'Cache-Control': asset ? 'public, max-age=31536000, immutable' : 'no-store' });
+      const { filename, bytes } = await publicFile(publicRoot, path);
+      const immutable = versionedAsset(path) && filename === resolve(publicRoot, '.' + path);
+      res.writeHead(200, { 'Content-Type': types[extname(filename)] ?? 'application/octet-stream', 'Content-Length': bytes.length, 'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'no-store' });
       res.end(req.method === 'HEAD' ? undefined : bytes);
     } catch { send(404, '{"error":"not_found"}'); }
   });
@@ -311,7 +335,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid port.');
   const product = JSON.parse(await readFile(new URL('../ops/web/brand.json', import.meta.url), 'utf8'));
   const config = JSON.parse(await readFile(resolve(options.config), 'utf8'));
-  await stat(resolve(options.root, 'index.html'));
+  try { await publicFile(resolve(options.root), '/index.html'); }
+  catch { throw new Error('A readable, nonempty web index is required inside the selected root.'); }
   const server = createWebServer({ root: options.root, config, projectId: product.slug, engineBaseUrl: options['engine-url'], logReadiness: line => console.log(line) });
   server.maxRequestsPerSocket = 1000;
   server.on('error', error => {
