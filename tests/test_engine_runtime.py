@@ -143,3 +143,18 @@ def test_docs_and_openapi_are_not_exposed_by_the_local_engine() -> None:
 def test_malformed_runtime_fixture_is_rejected_with_a_stable_error() -> None:
     with pytest.raises(ValueError, match="FLOWWEFT_RUNTIME_FIXTURE_INVALID"):
         parse_runtime_fixture('{"schema_version":')
+
+
+def test_c27_documented_engine_operations_have_a_reviewed_access_class():
+    """Require an explicit decision for each new documented path or method."""
+    matrix = parse_runtime_fixture((FIXTURES.parent / "C27" / "surfaces.json").read_text())
+    public = matrix["public_get"]
+    previews = matrix["preview_post"]
+    granted = matrix["grant_post"]
+    paths = public + previews + granted
+    assert len(paths) == len(set(paths))
+    assert set(granted) == {"/api/v1/storage/demo/commit", "/api/v1/private/read"}
+    expected = {path: {"get"} for path in public} | {path: {"post"} for path in previews + granted}
+    # Generate in process. The local server still exposes no schema endpoint.
+    documented = engine.app.openapi()["paths"]
+    assert {path: set(operations) for path, operations in documented.items()} == expected

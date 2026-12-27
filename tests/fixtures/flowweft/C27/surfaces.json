@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "public_get": ["/healthz", "/readyz", "/api/v1/health", "/api/v1/version"],
+  "preview_post": [
+    "/api/v1/contracts/validate",
+    "/api/v1/import/schema",
+    "/api/v1/import/upload",
+    "/api/v1/import/normalize",
+    "/api/v1/import/identity",
+    "/api/v1/import/readiness"
+  ],
+  "grant_post": ["/api/v1/storage/demo/commit", "/api/v1/private/read"]
+}

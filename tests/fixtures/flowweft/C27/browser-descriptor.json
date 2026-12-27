@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "flow-batch",
+  "workspace_id": "ws-c27-browser",
+  "data_source_id": "c27-browser-source",
+  "batch_id": "browser-c27-owned",
+  "input_digest_sha256": "acdad12642e073e3dfb0b0a250b4cf824f4fe8947d7a3c982036ac4551b1365d",
+  "mapping_version": "mapping-v1",
+  "parser_version": "parser-v1",
+  "source_format": "csv-flow",
+  "source_bytes": 573,
+  "row_count": 7,
+  "mapping": {
+    "event_time": "time",
+    "src_ip": "client",
+    "src_port": "from_port",
+    "dst_ip": "server",
+    "dst_port": "to_port",
+    "transport": "protocol",
+    "duration": "seconds",
+    "orig_bytes": "sent",
+    "resp_bytes": "received",
+    "orig_packets": "out_pkts",
+    "resp_packets": "in_pkts",
+    "service": "<mark>service</mark>"
+  },
+  "timestamp_unit": "unix_seconds",
+  "duration_unit": "seconds"
+}

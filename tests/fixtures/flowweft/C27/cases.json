@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "Original local authorization and privacy cases for the synthetic C27 browser batch. No real users or traffic.",
+  "descriptor": "browser-descriptor.json",
+  "source": "browser.csv",
+  "window": {
+    "baseline_start": "2026-04-01T00:00:00.000Z",
+    "baseline_end": "2026-04-01T00:00:10.000Z",
+    "evaluation_end": "2026-04-01T00:00:20.000Z"
+  },
+  "owner": "ws-c27-browser",
+  "other_owner": "ws-c27-other",
+  "operation": "ingest-c27",
+  "other_batch": "unrelated-c27",
+  "commit": {
+    "status": "committed",
+    "revision": 1,
+    "partition_rows": 7,
+    "source_sha256": "acdad12642e073e3dfb0b0a250b4cf824f4fe8947d7a3c982036ac4551b1365d"
+  },
+  "summary": {
+    "flow_count": 7,
+    "orig_bytes": "870",
+    "resp_bytes": "0"
+  },
+  "evaluation": [
+    {
+      "flow_id": "5cc3ea115aa26ded34df19599da1bb23f40bb3c96eeb475db653635097703637",
+      "orig_bytes": "130",
+      "inference_status": "no-statistical-finding",
+      "classification": "suspicious"
+    },
+    {
+      "flow_id": "bcba3bfb345827268990795e5d637e64dbb21e1c5d502f4d83f084eab9427e5f",
+      "orig_bytes": "240",
+      "inference_status": "statistical-anomaly",
+      "classification": null
+    }
+  ],
+  "denied_writes": {
+    "missing": "ACCESS_DENIED",
+    "expired": "ACCESS_DENIED",
+    "wrong_owner": "ACCESS_DENIED",
+    "different_operation": "ACCESS_DENIED",
+    "read_only": "ACCESS_DENIED",
+    "another_issuer": "ACCESS_DENIED",
+    "descriptor_owner": "ACCESS_DENIED",
+    "authority_unavailable": "IDENTITY_UNAVAILABLE"
+  },
+  "request_overrides": [
+    {
+      "workspace_id": "ws-c27-other"
+    },
+    {
+      "batch_id": "unrelated-c27"
+    },
+    {
+      "view": "review"
+    },
+    {
+      "limit": 2
+    },
+    {
+      "provider": "other-store"
+    },
+    {
+      "path": "another-directory"
+    }
+  ],
+  "private_errors": {
+    "denied": [
+      403,
+      "ACCESS_DENIED"
+    ],
+    "disabled": [
+      503,
+      "IDENTITY_UNAVAILABLE"
+    ],
+    "missing_object": [
+      404,
+      "API_OBJECT_NOT_FOUND"
+    ],
+    "stale": [
+      409,
+      "API_STALE_REVISION"
+    ],
+    "unsafe": [
+      403,
+      "UNSAFE_STORAGE_PATH"
+    ]
+  },
+  "privacy": {
+    "unsigned": "REPORT_INVALID_ENVELOPE",
+    "short_key": "PRIVACY_KEY_INVALID"
+  }
+}
