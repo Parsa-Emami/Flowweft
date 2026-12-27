@@ -310,7 +310,7 @@
       "id": "C25",
       "title": "feat(evaluation): add baseline quality and temporal split harness",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Held-out time/session groups avoid leakage; quality report states class counts and data limitations."
       ],

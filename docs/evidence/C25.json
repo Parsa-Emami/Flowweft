@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-27",
+  "commit_id": "C25",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Local Linux implementation verification of F19 with the C15 features and C16 statistical baseline on a committed C12 Parquet partition. The standard-input reference never enters detection.",
+  "implementation_commit": "7453ceb60d53e385e8f7ad965d20194884002f1c",
+  "local_implementation_commit": "f0416221dab15712d24e6a439ac72206d49e3100",
+  "source_tree": "1d87955872d1841179cd5227ec5be8664acea4f9",
+  "source_identity": "sha256:2009ac5e9bfaefa780b983a03defe8b09ba470e5cd9798209fe3531dd730b3c7",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "playwright": "1.64.1",
+    "chromium": "158.0.8127.0"
+  },
+  "hardware": "Linux x86_64. The C28 resource profile remains unmeasured.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C25/README.md",
+        "bytes": 877,
+        "sha256": "5f9fc3a06e0fdb4fe89011f24e146bed339647b5dae14c5cdf6d5fa7376f5b6c"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C25/cases.json",
+        "bytes": 784,
+        "sha256": "1d78786d1c96aaaa1d29f6b70aa2b6e2c127632bc3286572144fe565abd4c07b"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C25/descriptor.json",
+        "bytes": 816,
+        "sha256": "d35a7c1a305cb62e131f6f0b5c778b7fd44285143768edc0fcc181f013406936"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C25/flows.csv",
+        "bytes": 915,
+        "sha256": "f2c6975993b7da7858655903cf31011df0fbbc0b3064262f2c965d726a340a42"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C25/reference.json",
+        "bytes": 1651,
+        "sha256": "337a36cda04fd8420dbd7ff22e8eae9b8dfb02245e09267299628560dff13db4"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "Validated 40 detailed tasks, resources, references and progress; no runtime capability inferred."
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": "Checked historical records and exact local implementation tree."
+    },
+    {
+      "command": "npm run verify:engine-lock",
+      "exit_code": 0,
+      "output": "ENGINE LOCK VALID"
+    },
+    {
+      "command": "uv lock --check",
+      "exit_code": 0,
+      "output": "Resolved 23 packages"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "TypeScript checks and Vite build passed."
+    },
+    {
+      "command": "uv run --frozen python -m pytest",
+      "exit_code": 0,
+      "output": "422 passed, 4 warnings in 39.47s"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "output": "422 passed, 4 warnings in 39.24s"
+    },
+    {
+      "command": "npm run test:contracts",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "41 passed"
+    },
+    {
+      "command": "npm run test:browser -- --workers=2",
+      "exit_code": 0,
+      "output": "15 passed (17.1s)"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "output": "real git clone -> npm run setup -> supervised web+engine -> clean shutdown"
+    },
+    {
+      "command": "uv run --frozen python -m benchmarks.evaluate --store \"$scratch/store\" --workspace ws-c25-synthetic < \"$fixtures/reference.json\"",
+      "exit_code": 0,
+      "output": "Two independent CLI runs produced identical output. See docs/architecture/BASELINE_EVALUATION.md for the complete fixture setup."
+    }
+  ],
+  "results": {
+    "python_tests": 422,
+    "phase_tests": 31,
+    "phase_test_path": "tests/test_temporal_split.py",
+    "browser_tests": 15,
+    "phase_browser_tests": 0,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "core_ready": false,
+    "example_stdout_sha256": "5701631b7c5872e34ecfc6daf9a97f6bffe2ed7ad3796edb00d2ec83f0836417",
+    "split": {
+      "excluded_rows": 1,
+      "held_out_rows": 4,
+      "held_out_sessions": 3,
+      "history_rows": 5,
+      "history_sessions": 4,
+      "window": {
+        "baseline_end": "2025-10-09T08:53:30.000Z",
+        "baseline_start": "2025-10-09T08:53:20.000Z",
+        "evaluation_end": "2025-10-09T08:53:40.000Z",
+        "evaluation_start": "2025-10-09T08:53:30.000Z",
+        "interval": "start-inclusive/end-exclusive"
+      }
+    },
+    "quality": {
+      "confusion": {
+        "false_negative": 1,
+        "false_positive": 1,
+        "true_negative": 1,
+        "true_positive": 1
+      },
+      "evaluated_rows": 4,
+      "excluded_insufficient_history": {},
+      "excluded_unlabelled": 0,
+      "f1": {
+        "denominator": 4,
+        "numerator": 2
+      },
+      "held_out_classes": {
+        "negative": 2,
+        "positive": 2,
+        "unlabelled": 0
+      },
+      "precision": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "predicted_positive_rows": 2,
+      "recall": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "scored_rows": 4,
+      "specificity": {
+        "denominator": 2,
+        "numerator": 1
+      }
+    },
+    "observations": [
+      "Shared sessions, flows crossing a boundary, stale references, missing or repeated rows and a real intervening revision were rejected.",
+      "Reference order preserved the complete result. CSV row order preserved the split and quality while retaining distinct physical partition IDs.",
+      "Changing 115 to 116 bytes crossed the strict threshold and removed a false negative. A different future counter left quality unchanged.",
+      "Over-limit and high-degree inputs returned explicit truncation without scores. Cancellation, elapsed deadline and invalid grants prevented evaluation."
+    ]
+  },
+  "limitations": [
+    "The labels and sessions are synthetic. The reported metrics test arithmetic only. Independent session assignments and label quality remain the evaluator’s responsibility.",
+    "These are local checks. The existing browser suite ran with WEB_TEST_CHROMIUM pointing to Chromium 158. This CLI adds no browser route.",
+    "The full pytest suite emitted four existing warnings about fork in tests/test_storage.py. No hosted CI, production benchmark or release is claimed."
+  ],
+  "next_task": "C26"
+}
