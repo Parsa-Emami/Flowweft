@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "workspace_id": "ws-c25-synthetic",
+  "feature_table_sha256": "0c89f5146f449aba3134ea15250bb6c889c557aca513a2daacbc1d428488756a",
+  "window": {
+    "baseline_start": "2025-10-09T08:53:20.000Z",
+    "baseline_end": "2025-10-09T08:53:30.000Z",
+    "evaluation_end": "2025-10-09T08:53:40.000Z"
+  },
+  "rows": [
+    {
+      "flow_id": "3200a7116943804328574aa9698a304f5b23c5e1be9f5cab7249f1550148bbff",
+      "session_id": "a",
+      "label": null
+    },
+    {
+      "flow_id": "9d11402e68e55f1698d8008463f6a4c2fc672f9d37b54975f7f04b8ec5ed4dc4",
+      "session_id": "a",
+      "label": null
+    },
+    {
+      "flow_id": "2600f1e93f85840d38f2f25c229efd8bc11254ef46f0439becafb06609977619",
+      "session_id": "b",
+      "label": null
+    },
+    {
+      "flow_id": "48f25fe63aa1a540dd3d357904191229667882b26b9dcccc70f04790ea57049b",
+      "session_id": "c",
+      "label": null
+    },
+    {
+      "flow_id": "e317f0dba3a3e11d21643e3bc58549572f60f0d3567b77d6d4df782babd7df2c",
+      "session_id": "d",
+      "label": null
+    },
+    {
+      "flow_id": "a7b28c065d6398cc0384addfccb2e98949db562f9b7383ff51e9b9f9b09510c3",
+      "session_id": "e",
+      "label": "positive"
+    },
+    {
+      "flow_id": "54f240db713dec1d1cb115993e512bbc43df749ea54cf9083ab56ca11e681f4e",
+      "session_id": "f",
+      "label": "negative"
+    },
+    {
+      "flow_id": "d833213ab863e00a97c69831fec559db849772e849288af2d7620c7b75683cdb",
+      "session_id": "g",
+      "label": "positive"
+    },
+    {
+      "flow_id": "60becd9c935fd6b6f39b6cf4d010fbdc7e1c004959b8a48e429e4a3c15289686",
+      "session_id": "g",
+      "label": "negative"
+    }
+  ]
+}

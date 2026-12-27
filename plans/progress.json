@@ -222,10 +222,12 @@
     },
     {
       "id": "C25",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C25.json"
+      ],
+      "source_identity": "sha256:2009ac5e9bfaefa780b983a03defe8b09ba470e5cd9798209fe3531dd730b3c7",
+      "notes": "C25 locally verified on a real Parquet store. 422 Python tests including 31 evaluation tests, 41 web tests, 6 contract tests, 15 browser checks and clean clone passed. Synthetic metrics only."
     },
     {
       "id": "C26",

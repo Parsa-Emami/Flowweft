@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "history_rows": 5,
+  "held_out_rows": 4,
+  "excluded_rows": 1,
+  "history_sessions": 4,
+  "held_out_sessions": 3,
+  "threshold_bytes": 115,
+  "held_out_classes": {
+    "positive": 2,
+    "negative": 2,
+    "unlabelled": 0
+  },
+  "confusion": {
+    "true_positive": 1,
+    "true_negative": 1,
+    "false_positive": 1,
+    "false_negative": 1
+  },
+  "negative": {
+    "training_session_in_holdout": "EVALUATION_SESSION_LEAKAGE",
+    "repeat_flow": "EVALUATION_DUPLICATE_FLOW",
+    "missing_flow": "EVALUATION_REFERENCE_MISMATCH",
+    "stale_snapshot": "EVALUATION_STALE_REFERENCE",
+    "overlap": "EVALUATION_CROSSES_BOUNDARY",
+    "training_label": "EVALUATION_TRAINING_LABEL",
+    "empty_labels": "EVALUATION_NO_SCORED_LABELS"
+  }
+}
