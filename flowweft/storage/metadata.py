@@ -161,17 +161,18 @@ class MetadataStore:
             raise StorageError("UNSAFE_STORAGE_PATH")
 
     @contextmanager
-    def _locked(self):
+    def _locked(self, *, inspect_only: bool = False):
         rootfd = lockfd = None
         try:
             # Root must already be a private directory provisioned by the local owner.
             rootfd = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY | NOFOLLOW)
             self._private(rootfd, directory=True)
-            lockfd = os.open(LOCKFILE, os.O_RDWR | os.O_CREAT | NOFOLLOW | os.O_NONBLOCK,
-                             0o600, dir_fd=rootfd)
+            flags = os.O_RDONLY if inspect_only else os.O_RDWR | os.O_CREAT
+            lockfd = os.open(LOCKFILE, flags | NOFOLLOW | os.O_NONBLOCK, 0o600, dir_fd=rootfd)
             self._private(lockfd)
             try:
-                fcntl.flock(lockfd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                mode = fcntl.LOCK_SH if inspect_only else fcntl.LOCK_EX
+                fcntl.flock(lockfd, mode | fcntl.LOCK_NB)
             except BlockingIOError:
                 raise StorageError("STORAGE_BUSY") from None
             yield rootfd
@@ -247,9 +248,35 @@ class MetadataStore:
             raise StorageError("STORAGE_CORRUPT")
         return key
 
-    def _manifest(self, fd: int, *, check: Callable[[], None] = lambda: None) -> dict:
+    def check_readiness(self, binding: list[int]) -> None:
+        """Verify an existing owner-bound snapshot without publishing, repairing or serving it."""
+        deadline = monotonic() + 1.5
+
+        def check():
+            if monotonic() >= deadline:
+                raise StorageError("STORAGE_CHECK_TIMEOUT")
+
+        with self._locked(inspect_only=True) as fd:
+            info = os.fstat(fd)
+            if [info.st_dev, info.st_ino] != binding:
+                raise StorageError("UNSAFE_STORAGE_PATH")
+            self._manifest(fd, check=check, inspect_only=True)
+
+    def _manifest(self, fd: int, *, check: Callable[[], None] = lambda: None,
+                  inspect_only: bool = False) -> dict:
         check()
-        names = set(os.listdir(fd))
+        if inspect_only:
+            names = set()
+            with os.scandir(fd) as entries:
+                for entry in entries:
+                    check()
+                    names.add(entry.name)
+                    if len(names) > 2 + 3 * MAX_OPERATIONS:
+                        raise StorageError("STORAGE_LIMIT")
+            if MANIFEST not in names or LOCKFILE not in names:
+                raise StorageError("STORAGE_UNAVAILABLE")
+        else:
+            names = set(os.listdir(fd))
         if any(n not in (LOCKFILE, MANIFEST) and not BLOB.fullmatch(n)
                and not STAGE.fullmatch(n) for n in names):
             raise StorageError("UNSAFE_STORAGE_PATH")
@@ -349,6 +376,10 @@ class MetadataStore:
         # Validate orphan file type/owner before cleanup. Never delete arbitrary names.
         orphans = [n for n in names if STAGE.fullmatch(n) or
                    (BLOB.fullmatch(n) and n[5:] not in referenced)]
+        if inspect_only:
+            if orphans:
+                raise StorageError("STORAGE_RECOVERY_REQUIRED")
+            return state
         for name in orphans:
             item = os.open(name, os.O_RDONLY | NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
             try:

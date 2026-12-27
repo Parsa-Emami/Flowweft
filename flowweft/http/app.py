@@ -1,16 +1,16 @@
-"""Loopback-only runtime probes; no domain workflow is implemented in C03."""
+"""Loopback-only runtime probes and local engine routes."""
 
 from __future__ import annotations
 
 import asyncio
 import importlib.metadata
+import os
+from pathlib import Path
 import sys
+from threading import Lock
 from typing import Literal
 
-import duckdb
-import pyarrow as pa
-import pyarrow.parquet as pq
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from starlette.requests import ClientDisconnect
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
@@ -18,7 +18,9 @@ from pydantic import BaseModel, ConfigDict
 
 from flowweft import __version__
 from flowweft.http.storage_demo import router as storage_demo_router
-from flowweft.http.api import router as private_api_router
+from flowweft.http.api import _bindings, router as private_api_router
+from flowweft.analytics.query import _connect
+from flowweft.storage.metadata import LocalAuthority, MetadataStore, StorageError
 from flowweft.contracts import ContractError, MAX_DESCRIPTOR_BYTES, rejected, validate_descriptor
 from flowweft.importers.schema import SchemaError, map_wire, rejected as mapping_rejected
 from flowweft.http.upload import router as upload_router
@@ -62,6 +64,16 @@ class HealthResponse(BaseModel):
     domain_workflow: Literal["not_implemented"] = "not_implemented"
 
 
+class ReadinessResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal[1] = 1
+    kind: Literal["local-readiness"] = "local-readiness"
+    engine: Literal["ready"] = "ready"
+    providers: Literal["ready", "unavailable"]
+    storage: Literal["ready", "unconfigured", "unavailable"]
+
+
 def runtime_versions() -> dict[str, str]:
     """Return installed provider metadata without exposing filesystem details."""
     return {
@@ -75,6 +87,10 @@ def runtime_versions() -> dict[str, str]:
 def probe_providers() -> tuple[bool, str | None]:
     """Exercise the selected local providers and return a stable public error code."""
     try:
+        import duckdb
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
         observed = runtime_versions()
         if observed != EXPECTED_PROVIDERS:
             return False, "ENGINE_PROVIDER_VERSION_MISMATCH"
@@ -82,11 +98,11 @@ def probe_providers() -> tuple[bool, str | None]:
         arrow_table = pa.table({"probe_value": [1]})
         sink = pa.BufferOutputStream()
         pq.write_table(arrow_table, sink, version="2.6")
-        restored = pq.read_table(pa.BufferReader(sink.getvalue()))
+        restored = pq.ParquetFile(pa.BufferReader(sink.getvalue())).read(use_threads=False)
         if restored.to_pylist() != arrow_table.to_pylist():
             return False, "ENGINE_PROVIDER_INTEROP_FAILED"
 
-        connection = duckdb.connect(":memory:")
+        connection = _connect(duckdb)
         try:
             connection.register("flowweft_probe", restored)
             rows = connection.execute(
@@ -144,6 +160,45 @@ def readiness() -> dict[str, str]:
         "scope": "runtime-providers",
         "domain_workflow": "not_implemented",
     }
+
+
+READINESS_LOCK = Lock()
+
+
+def _storage_ready(root: str | None, grants: str | None, workspace: str | None) -> bool:
+    if not root or not grants or not workspace:
+        return False
+    try:
+        binding, _ = _bindings(Path(root), Path(grants))
+        MetadataStore(Path(root), workspace, LocalAuthority()).check_readiness(binding)
+    except (StorageError, OSError, ValueError, RuntimeError):
+        return False
+    return True
+
+
+@app.get("/api/v1/readiness", response_model=ReadinessResponse,
+         responses={503: {"model": ReadinessResponse}})
+def local_readiness(request: Request, response: Response) -> ReadinessResponse:
+    """Probe server-selected resources only. Never initialize a workspace or consume a grant."""
+    response.headers["Cache-Control"] = "no-store"
+    if (request.scope["query_string"] or request.headers.get("transfer-encoding")
+            or request.headers.get("content-length", "0") != "0"):
+        raise HTTPException(status_code=400, detail={"code": "INVALID_REQUEST"},
+                            headers={"Cache-Control": "no-store"})
+    config = tuple(os.environ.get("FLOWWEFT_PRIVATE_" + key) for key in ("ROOT", "GRANTS", "WORKSPACE"))
+    storage = "unconfigured" if all(value is None for value in config) else "unavailable"
+    providers = "unavailable"
+    if READINESS_LOCK.acquire(blocking=False):
+        try:
+            if probe_providers()[0]:
+                providers = "ready"
+            if storage != "unconfigured" and _storage_ready(*config):
+                storage = "ready"
+        finally:
+            READINESS_LOCK.release()
+    if "unavailable" in (providers, storage):
+        response.status_code = 503
+    return ReadinessResponse(providers=providers, storage=storage)
 
 
 @app.get("/api/v1/health", response_model=HealthResponse)

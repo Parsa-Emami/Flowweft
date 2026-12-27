@@ -116,9 +116,9 @@ export async function supervise(options, dependencies = {}) {
     }
   };
   const attach = (name, child) => {
-    child.once('error', error => {
+    child.once('error', () => {
       if (!stopping && !failure) {
-        failure = new Error(name + ' could not start: ' + error.message);
+        failure = new Error(name + ' could not start.');
         wakeExit();
       }
     });
@@ -220,7 +220,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       await supervise(options);
     }
   } catch (error) {
-    console.error(JSON.stringify({ event: 'startup_failed', error: error.message }));
+    const text = String(error.message);
+    const unavailable = /^The (engine|web) port [0-9]{1,5} is unavailable: [A-Z_]+$/.test(text);
+    const safe = unavailable || /^(engine|web) exited unexpectedly \(code=(null|[0-9]+), signal=(null|[A-Z]+)\)\.$/.test(text);
+    const reason = safe ? text : 'Check the local runtime, startup options and port availability.';
+    console.error(JSON.stringify({ event: 'startup_failed', error: reason }));
     process.exitCode = 1;
   }
 }

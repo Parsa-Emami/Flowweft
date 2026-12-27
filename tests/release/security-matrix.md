@@ -9,7 +9,7 @@ temporary owner-controlled storage.
 
 | Surface | Expected behavior | Coverage under tests/ |
 | --- | --- | --- |
-| Health, readiness and version | Report provider failures truthfully. Restrict hosts and keep schema endpoints closed. | test_engine_runtime.py |
+| Health, readiness and version | Report provider and storage failures without exposing owner data. Restrict hosts and keep schema endpoints closed. | test_engine_runtime.py, test_operations_readiness.py, web/engine-readiness.test.mjs |
 | All eight POST routes | Reject wrong methods, query strings and foreign origins. Fail explicitly when the engine is absent. Both grant routes require an origin. | web/access-boundaries.test.mjs |
 | Descriptor validation and schema mapping | Reject ambiguous, oversized or malformed inputs before publication. Preserve literal text. | test_domain_contracts.py, test_schema.py, browser/security.spec.ts |
 | Upload, normalization, identity and readiness | Bind bytes to the descriptor, reject a mismatch and preserve accepted history on interruption. Keep measurements separate from inference. | test_upload.py, test_normalize.py, test_identity.py, test_readiness.py, browser/security.spec.ts |

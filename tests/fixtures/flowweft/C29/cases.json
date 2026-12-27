@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "Original synthetic diagnostics cases reusing the CC0 C27 CSV and descriptor. No credentials or captured traffic.",
+  "batch": {
+    "descriptor": "C27/browser-descriptor.json",
+    "source": "C27/browser.csv",
+    "source_sha256": "acdad12642e073e3dfb0b0a250b4cf824f4fe8947d7a3c982036ac4551b1365d",
+    "workspace_id": "ws-c27-browser",
+    "rows": 7
+  },
+  "sentinel": "synthetic-c29-private-marker",
+  "ready": {"http_status": 200, "providers": "ready", "storage": "ready"},
+  "preview": {"http_status": 200, "providers": "ready", "storage": "unconfigured"},
+  "storage_unavailable": {"http_status": 503, "providers": "ready", "storage": "unavailable"},
+  "providers_unavailable": {"http_status": 503, "providers": "unavailable", "storage": "ready"},
+  "preview_unavailable": {"http_status": 503, "providers": "unavailable", "storage": "unconfigured"},
+  "both_unavailable": {"http_status": 503, "providers": "unavailable", "storage": "unavailable"}
+}

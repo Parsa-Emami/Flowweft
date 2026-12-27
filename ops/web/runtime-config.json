@@ -1,6 +1,7 @@
 {
   "projectId": "flowweft",
   "apiBasePath": "/api",
+  "readinessPath": "/api/v1/readiness",
   "engineEnabled": false,
   "maxPreviewBytes": 1048576
 }
