@@ -1,4 +1,4 @@
-# C22 — reproducible signed private report (candidate)
+# C22 — reproducible signed private report
 
 A report is canonical ASCII JSON with immutable source bytes (base64), exact source/partition/result digests, original mapping and parser versions, observed batch result with coverage and quarantine, separately derived feature schema/table, detector version/policy, inference and explanations, and explicit limitations. Same committed revision and time windows reproduce identical report bytes and SHA-256. The signed envelope adds explicit issuance and expiry times, a pinned Ed25519 public key fingerprint and signature over a domain-separated canonical-body SHA-256. Identical report, key and validity interval produce identical envelope bytes. The trusted key is provisioned independently; a key included in an incoming document never establishes trust. Node's existing pinned crypto provider handles Ed25519, with no new dependency or remote service.
 
@@ -16,4 +16,4 @@ uv run --frozen python -m flowweft.export.bundle build --workspace ws-c04-synthe
 uv run --frozen python -m flowweft.export.bundle verify --workspace ws-c04-synthetic --bundle report.json --trusted-key /private/keys/trust.der
 uv run --frozen python -m flowweft.export.bundle accept --workspace ws-c04-synthetic --bundle report.json --trusted-key /private/keys/trust.der --accepted-root accepted
 ```
-Use a private 0700 working directory; do not redirect over a previously accepted report. Transfer the public trust key independently. Example needs actual C16-style history and evaluation. Source bytes are reproduced in an automatically removed temporary directory; secure erasure is not guaranteed. Exact C22 CI remains required.
+Use a private 0700 working directory; do not redirect over a previously accepted report. Transfer the public trust key independently. Example needs actual C16-style history and evaluation. Source bytes are reproduced in an automatically removed temporary directory; secure erasure is not guaranteed. See the [C22 verification record](../evidence/C22.json).

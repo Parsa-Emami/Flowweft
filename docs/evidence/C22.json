@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-27",
+  "commit_id": "C22",
+  "passed": true,
+  "planning_template": false,
+  "scope": "The local CLI builds and verifies a signed report offline. Source hashes, parser and mapping versions, feature schema, detector version, coverage and limitations travel with the observations and separate inference.",
+  "implementation_commit": "740bafef2f3dca373fe52128d44238d7e2a047c2",
+  "tested_merge_commit": "3692bff350ad43db0a8042c63aa672d90d9bcefc",
+  "source_tree": "b8861bb4bc2ba3b038ba988c1e23e797509cb080",
+  "source_identity": "sha256:08ac9aa44667f0c3fa97770255d9cffb816cae7eb1ec7be1847fcd4705a3d08c",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "hardware": "GitHub Actions Linux-7.0.0-1020-azure-x86_64-with-glibc2.43. C28 hardware acceptance remains open.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C22/README.md",
+        "bytes": 287,
+        "sha256": "6111497b7ebfa120e81017be3b83139bd2238f57b300f4845567f2fcdb6f7dcf"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C22/cases.json",
+        "bytes": 605,
+        "sha256": "76ca11d9d70ffb3f39688dfea5e5fc8009216420f4edf1db90d20af29391d736"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "workflow_run_id": 49787656721,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49787656721/job/153386791665",
+      "output": "Validated 40 detailed tasks, resources, references and progress; no runtime capability inferred."
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "workflow_run_id": 49787656721,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49787656721/job/153386791665",
+      "output": "356 passed, 4 warnings in 26.99s"
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "workflow_run_id": 49787656721,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49787656721/job/153386791665",
+      "output": "15 passed (17.1s)"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "workflow_run_id": 49787656721,
+      "run_url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49787656721/job/153386791665",
+      "output": "Real clone, setup, supervised web and engine startup, and clean shutdown passed."
+    },
+    {
+      "command": "uv run --frozen python -m pytest",
+      "exit_code": 0,
+      "environment": "Local Linux x86_64 checkout of the implementation commit, 2026-12-27",
+      "output": "356 passed, 4 warnings in 30.07s"
+    }
+  ],
+  "results": {
+    "python_tests": 356,
+    "phase_tests": 22,
+    "phase_test_path": "tests/test_export.py",
+    "browser_tests": 15,
+    "phase_browser_tests": 0,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "runtime_artifact": {
+      "id": 16994691533,
+      "digest": "sha256:0bcafec222d3d15dae714dccb8ec330154a938f4e7954681e00c593a746b7e80"
+    },
+    "observations": [
+      "Nine observations and two findings reproduced from the signed synthetic bundle without changing its source manifest.",
+      "Changed bytes, self-rehashed data, missing evidence, wrong signer or workspace, altered history, expiry and replay were rejected.",
+      "Restart recovered a complete revision at all three process-kill points around replace and sync."
+    ],
+    "core_ready": false
+  },
+  "ci_runs": [
+    {
+      "id": 49787656698,
+      "name": "plan-consistency",
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49787656698"
+    },
+    {
+      "id": 49787656798,
+      "name": "contracts",
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49787656798"
+    },
+    {
+      "id": 49787656787,
+      "name": "web-foundation",
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49787656787"
+    },
+    {
+      "id": 49787656721,
+      "name": "engine-runtime",
+      "conclusion": "success",
+      "url": "https://github.com/Parsa-Emami/Flowweft/actions/runs/49787656721"
+    }
+  ],
+  "limitations": [
+    "Private local report including source bytes and addresses. The tests cover process interruption. They do not establish power-loss durability, key rotation or secure erasure.",
+    "The 15 browser checks cover existing workflows. This phase adds local engine and CLI functionality. CI results bind to the implementation tree recorded above."
+  ],
+  "next_task": "C23"
+}
