@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "window": {
+    "baseline_start": "2025-10-09T08:53:20.000Z",
+    "baseline_end": "2025-10-09T08:53:30.000Z",
+    "evaluation_end": "2025-10-09T08:53:40.000Z"
+  },
+  "descriptor": {
+    "schema_version": 1,
+    "kind": "flow-batch",
+    "workspace_id": "ws-c26-synthetic",
+    "data_source_id": "c26-source",
+    "mapping_version": "mapping-v1",
+    "parser_version": "parser-v1",
+    "source_format": "csv-flow",
+    "mapping": {
+      "event_time": "ts",
+      "src_ip": "id.orig_h",
+      "src_port": "id.orig_p",
+      "dst_ip": "id.resp_h",
+      "dst_port": "id.resp_p",
+      "transport": "proto",
+      "duration": "duration",
+      "orig_bytes": "orig_bytes",
+      "resp_bytes": "resp_bytes",
+      "orig_packets": "orig_pkts",
+      "resp_packets": "resp_pkts",
+      "service": "service"
+    },
+    "timestamp_unit": "unix_seconds",
+    "duration_unit": "seconds"
+  },
+  "batches": {
+    "initial": {
+      "batch_id": "c26-initial",
+      "row_count": 6,
+      "source_bytes": 594,
+      "input_digest_sha256": "9b850fd0c3ebccd919b42b19f3040002b81077e9125ec55450b7110251a7af89"
+    },
+    "next": {
+      "batch_id": "c26-next",
+      "row_count": 3,
+      "source_bytes": 361,
+      "input_digest_sha256": "478a0c4a1a68f67101ec800fc03e8d1891c64d0e035127458f705f61ee0440e5"
+    }
+  },
+  "states": {
+    "1": {
+      "flow_count": 6,
+      "orig_bytes": "590",
+      "resp_bytes": "0",
+      "evaluated_count": 1,
+      "findings": []
+    },
+    "2": {
+      "flow_count": 9,
+      "orig_bytes": "1821",
+      "resp_bytes": "0",
+      "evaluated_count": 4,
+      "findings": [
+        116,
+        1000
+      ]
+    }
+  },
+  "crashes": {
+    "after_partition_sync": 1,
+    "after_blobs_sync": 1,
+    "before_manifest_replace": 1,
+    "after_manifest_replace": 2,
+    "after_manifest_sync": 2
+  },
+  "pressure": {
+    "limit-source": {
+      "revision": 1,
+      "errno": "EFBIG",
+      "limit_bytes": 31
+    },
+    "limit-result": {
+      "revision": 1,
+      "errno": "EFBIG",
+      "limit_bytes": 1024
+    },
+    "limit-partition": {
+      "revision": 1,
+      "errno": "EFBIG",
+      "limit_bytes": 4096
+    },
+    "limit-manifest": {
+      "revision": 1,
+      "errno": "EFBIG",
+      "limit_bytes": 31
+    },
+    "full-before-publish": {
+      "revision": 1,
+      "errno": "ENOSPC",
+      "limit_bytes": null
+    },
+    "full-after-sync": {
+      "revision": 2,
+      "errno": "ENOSPC",
+      "limit_bytes": null
+    }
+  },
+  "corruption": [
+    "missing",
+    "truncated",
+    "bit-flip",
+    "wrong-partition"
+  ],
+  "error_codes": {
+    "pressure": "STORAGE_FULL",
+    "corruption": "STORAGE_CORRUPT"
+  }
+}

@@ -32,7 +32,8 @@
     "C22 verified. The local CLI builds and verifies a signed report offline. Source hashes, parser and mapping versions, feature schema, detector version, coverage and limitations travel with the observations and separate inference.",
     "C23 verified. The local CLI verifies and reproduces a private bundle before exporting a closed projection. A separate workspace-scoped key preserves joins across observations, derived features and findings.",
     "C24 verified. An explicit owner action retires a complete workspace epoch under the writer lock. A durable terminal manifest replaces the active one before cleanup. Recovery returns the same audit receipt.",
-    "C25 locally verified held-out baseline evaluation with disjoint time and session groups, exact aggregate metrics and explicit data limitations."
+    "C25 locally verified held-out baseline evaluation with disjoint time and session groups, exact aggregate metrics and explicit data limitations.",
+    "C26 local recovery drill exercises process interruption, disk errors, partition damage and downstream reads. Verification pending."
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
   "next_task": "C26",

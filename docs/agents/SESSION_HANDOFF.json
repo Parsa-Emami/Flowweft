@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-27",
-  "base_commit": "7453ceb60d53e385e8f7ad965d20194884002f1c",
-  "scope": "C25 local acceptance of F19",
+  "base_commit": "f5f101365fe4f62a5340bfc38bedb5e8e4d824cd",
+  "scope": "C26 local recovery tests and two-batch synthetic fixture",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -32,42 +32,13 @@
   ],
   "commands": [
     "npm run validate:plan",
-    "python3 scripts/verify_ci_source.py",
-    "npm run verify:engine-lock",
-    "uv lock --check",
-    "npm run build",
-    "uv run --frozen python -m pytest",
-    "npm run test:runtime",
-    "npm run test:contracts",
-    "npm test",
-    "npm run test:browser -- --workers=2",
-    "npm run test:clone",
-    "uv run --frozen python -m benchmarks.evaluate --store \"$scratch/store\" --workspace ws-c25-synthetic < \"$fixtures/reference.json\""
+    "npm run plan -- next",
+    "uv run --frozen python -m pytest tests/test_recovery.py -q"
   ],
-  "validation_results": "The held-out example was byte-stable across two CLI runs. Local tests passed with 422 Python, 41 web, 6 contract and 15 browser checks plus clean-clone verification.",
+  "validation_results": "20 recovery tests passed locally. Full source verification pending.",
   "protected_paths_changed": [],
   "current_core_ready": false,
   "next_task": "C26",
-  "next_command": "npm run plan -- next",
-  "continuation": "Check the hosted acceptance commit before merging. C26 covers partition corruption, disk pressure and interrupted writes. The project remains below C30 core readiness.",
-  "source_identity": "sha256:2009ac5e9bfaefa780b983a03defe8b09ba470e5cd9798209fe3531dd730b3c7",
-  "changed_paths": [
-    "apps/web/src/generated/project.json",
-    "benchmarks/__init__.py",
-    "benchmarks/evaluate.py",
-    "docs/agents/SESSION_HANDOFF.json",
-    "docs/architecture/BASELINE_EVALUATION.md",
-    "docs/evidence/C25.json",
-    "plans/progress.json",
-    "plans/project-state.json",
-    "plans/requirements.json",
-    "plans/roadmap.json",
-    "scripts/run_engine_tests.py",
-    "tests/fixtures/flowweft/C25/README.md",
-    "tests/fixtures/flowweft/C25/cases.json",
-    "tests/fixtures/flowweft/C25/descriptor.json",
-    "tests/fixtures/flowweft/C25/flows.csv",
-    "tests/fixtures/flowweft/C25/reference.json",
-    "tests/test_temporal_split.py"
-  ]
+  "next_command": "uv run --frozen python -m pytest",
+  "continuation": "Verify the exact source and complete the recovery evidence before advancing C26. The drill covers process death and bounded kernel errors. Power loss and filesystem-wide exhaustion remain unmeasured."
 }

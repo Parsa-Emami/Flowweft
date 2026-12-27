@@ -1,0 +1,4 @@
+ts,uid,id.orig_h,id.orig_p,id.resp_h,id.resp_p,proto,service,duration,orig_bytes,resp_bytes,conn_state,orig_pkts,resp_pkts
+1760000010,c26-5,192.0.2.10,40005,198.51.100.20,443,tcp,ssl,0.125,115,0,SF,6,8
+1760000011,c26-6,192.0.2.10,40006,198.51.100.20,443,tcp,ssl,0.125,116,0,SF,6,8
+1760000012,c26-7,192.0.2.10,40007,198.51.100.20,443,tcp,ssl,0.125,1000,0,SF,6,8

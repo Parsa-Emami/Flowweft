@@ -231,10 +231,10 @@
     },
     {
       "id": "C26",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "C26 local recovery drill covers Parquet corruption, disk errors and killed writers. Full source verification pending."
     },
     {
       "id": "C27",
