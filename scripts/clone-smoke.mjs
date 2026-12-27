@@ -1,5 +1,6 @@
+import { validateJourney } from './check-clone-result.mjs';
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import net from 'node:net';
 import { join, resolve } from 'node:path';
@@ -9,6 +10,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const temp = await mkdtemp(join(tmpdir(), 'oss-clone-'));
 let supervisor;
+const isolated = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+  !key.startsWith('FLOWWEFT_') && !key.startsWith('PLAYWRIGHT_JSON_OUTPUT') && key !== 'PWDEBUG'));
 
 function run(command, args, cwd, options = {}) {
   const result = spawnSync(command, args, {
@@ -39,10 +42,10 @@ async function waitForReady(child, readOutput) {
       try { return JSON.parse(line); } catch { return null; }
     }).find(item => item?.event === 'flowweft_ready');
     if (ready) return ready;
-    if (child.exitCode !== null) throw new Error('Supervisor exited early: ' + output.stderr + output.stdout);
+    if (child.exitCode !== null) throw new Error('Supervisor exited before reporting readiness.');
     await delay(100);
   }
-  throw new Error('Clean clone engine startup timed out: ' + readOutput().stderr);
+  throw new Error('Clean clone engine startup timed out.');
 }
 
 async function stop(child) {
@@ -75,19 +78,27 @@ try {
   run('git', ['clone', '--quiet', '--no-local', '--branch', 'snapshot', source, checkout], temp);
   if (run('git', ['rev-parse', 'HEAD^{tree}'], checkout) !== tree) throw new Error('Cloned tree differs from index');
   if (!process.env.npm_execpath) throw new Error('Invoke through npm run test:clone.');
-  run(process.execPath, [process.env.npm_execpath, 'run', 'setup'], checkout);
+  const state = JSON.parse(await readFile(join(checkout, 'plans/progress.json'), 'utf8'));
+  for (let number = 1; number < 30; number++) {
+    const id = 'C' + String(number).padStart(2, '0');
+    if (state.commits.find(task => task.id === id)?.status !== 'verified') {
+      throw new Error('Missing prerequisite ' + id);
+    }
+  }
+  run(process.execPath, [process.env.npm_execpath, 'run', 'validate:plan'], checkout, { env: isolated });
+  run(process.execPath, [process.env.npm_execpath, 'run', 'setup'], checkout, { env: isolated });
 
   const webPort = await freePort();
   let enginePort = await freePort();
   while (enginePort === webPort) enginePort = await freePort();
   supervisor = spawn(process.execPath, [
     'scripts/start-local.mjs', '--web-port', String(webPort), '--engine-port', String(enginePort),
-  ], { cwd: checkout, stdio: ['ignore', 'pipe', 'pipe'] });
+  ], { cwd: checkout, env: isolated, stdio: ['ignore', 'pipe', 'pipe'] });
   let stdout = '';
   let stderr = '';
   supervisor.stdout.setEncoding('utf8'); supervisor.stderr.setEncoding('utf8');
-  supervisor.stdout.on('data', value => { stdout += value; });
-  supervisor.stderr.on('data', value => { stderr += value; });
+  supervisor.stdout.on('data', value => { stdout = (stdout + value).slice(-8192); });
+  supervisor.stderr.on('data', value => { stderr = (stderr + value).slice(-8192); });
   const ready = await waitForReady(supervisor, () => ({ stdout, stderr }));
   const base = 'http://127.0.0.1:' + webPort;
   const webReady = await fetch(base + '/readyz');
@@ -102,12 +113,24 @@ try {
   const exitCode = await stop(supervisor);
   supervisor = null;
   if (exitCode !== 0) throw new Error('Supervisor did not shut down cleanly.');
+  // Run only the staged checkout. A clean launcher alone is insufficient.
+  const journey = spawnSync(process.execPath, [
+    'node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.c30.config.ts', '--reporter=json',
+  ], { cwd: checkout, env: isolated, encoding: 'utf8', maxBuffer: 2 * 1024 * 1024, timeout: 210_000 });
+  if (journey.status !== 0) {
+    throw new Error('C30 browser test failed. Reproduce with npm run test:journey in a prepared checkout.');
+  }
+  const proof = validateJourney(JSON.parse(journey.stdout));
+  if (run('git', ['write-tree'], checkout) !== tree || run('git', ['status', '--porcelain'], checkout)) {
+    throw new Error('The clean checkout changed during verification.');
+  }
   console.log(JSON.stringify({
     passed: true,
     stagedTree: tree,
     proof: 'real git clone -> npm run setup -> supervised web+engine -> clean shutdown',
-    domainWorkflow: 'not_implemented',
-    coreReady: false,
+    launcherScope: ready.domainWorkflow,
+    domainWorkflow: 'local-owner-verified',
+    journey: proof,
   }));
 } finally {
   if (supervisor && supervisor.exitCode === null) await stop(supervisor);

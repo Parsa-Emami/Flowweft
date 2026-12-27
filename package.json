@@ -19,6 +19,7 @@
     "test:engine": "uv run --frozen python -m pytest",
     "benchmark:local": "node scripts/benchmark-local.mjs",
     "test:browser": "playwright test",
+    "test:journey": "playwright test --config playwright.c30.config.ts",
     "package:web": "node scripts/package-web.mjs",
     "validate:plan": "node scripts/roadmap.mjs validate",
     "verify:engine-lock": "node scripts/verify-engine-lock.mjs",

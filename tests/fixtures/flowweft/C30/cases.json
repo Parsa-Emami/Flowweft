@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "Original synthetic history for the unchanged C01 evaluation rows. Five earlier TCP and five earlier UDP observations use documentation addresses only.",
+  "workspace_id": "ws-c01-synthetic",
+  "history_sha256": "5e684758e23928bdf103a037cf35eca54aa39bd377e1389c00e77acfcfda2ef5",
+  "window": {
+    "baseline_start": "2025-10-09T08:53:10.000Z",
+    "baseline_end": "2025-10-09T08:53:20.000Z",
+    "evaluation_end": "2025-10-09T08:53:25.000Z"
+  },
+  "observed": {"flow_count": 13, "orig_bytes": "2432", "resp_bytes": "8960"},
+  "baseline_sample_count": 10,
+  "evaluated_count": 3,
+  "finding": {
+    "kind": "statistical-anomaly",
+    "flow_id": "bd502e36b19c0dd4f071dcaa6b0e21ac844dab1b41edcaaae68c971440ec7098",
+    "observed_measurement": "2560",
+    "threshold": {"numerator": "1283", "denominator": "1"},
+    "score": {"numerator": "1280", "denominator": "1"}
+  },
+  "errors": {
+    "invalid_mapping": "FLOW_SCHEMA_MAPPING_REQUIRED",
+    "quarantine": "INVALID_DURATION",
+    "missing_history": "BASELINE_INSUFFICIENT_HISTORY",
+    "wrong_schema": "FEATURE_SCHEMA_UNSUPPORTED",
+    "wrong_workspace": "ACCESS_DENIED",
+    "report_tamper": "REPORT_HASH_MISMATCH",
+    "report_replay": "REPORT_STALE_OR_REPLAYED",
+    "incomplete_restore": "STORAGE_CORRUPT",
+    "damaged_partition": "STORAGE_CORRUPT"
+  }
+}

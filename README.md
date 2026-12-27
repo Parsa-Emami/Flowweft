@@ -4,7 +4,7 @@
 
 Open-source local-first web application under [Apache-2.0](LICENSE).
 
-The browser previews bounded CSV and Zeek batches, including field mapping, row counts and provenance. The local Python engine supports owner-scoped Parquet storage, DuckDB queries and statistical analysis. Private reads use one-use grants. Full clean-host acceptance and the public release are still pending.
+The browser previews bounded CSV and Zeek batches, including field mapping, row counts and provenance. The local Python engine supports owner-scoped Parquet storage, DuckDB queries and statistical analysis. Private reads use one-use grants. The [clean clone check](docs/engineering/PRIVATE_INSTALL.md) exercises this local workflow. Public release has separate requirements.
 
 ## Requirements
 
@@ -55,7 +55,7 @@ The workload checks a 2,000-row commit, query, statistical result and replay aft
 
 ## Product roadmap
 
-The first full locally usable product is gated by [C30](plans/commits/C30.md). Complete published OSS v1 is gated by [C40](plans/commits/C40.md). These are future evidence gates, not current capability claims.
+The [local-owner check](plans/commits/C30.md) covers one Linux machine. The [public OSS release](plans/commits/C40.md) also requires published artifacts and a clean installed workflow. Use `npm run plan -- status` for the current evidence count.
 
 - [Commit roadmap](plans/COMMIT_ROADMAP.md)
 - [Clone-to-run guide](docs/engineering/CLONE_TO_RUN.md)

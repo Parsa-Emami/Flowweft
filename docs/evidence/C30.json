@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-27",
+  "commit_id": "C30",
+  "passed": true,
+  "planning_template": false,
+  "implementation_commit": "178b219de08c1171a6054a80dd400c3d6f0bc6d8",
+  "local_implementation_commit": "7a520c66da37fb8faa7f0f80ab416957b15fa0e7",
+  "source_tree": "ed015e012f6860d33b4d21d29b0e66300836c6cd",
+  "source_identity": "sha256:9919f2a075113ae8f06a459256ae45417a8d2f228345da5fa4eb0d374380fa72",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "playwright": "1.64.1",
+    "chromium": "158.0.8127.0"
+  },
+  "hardware": "Linux x86_64. Existing toolchain with cached dependencies. Disposable clean Git checkout, fresh Python environment, loopback listeners, isolated storage roots and browser contexts.",
+  "scope": "Supported local Linux workflow from a clean Git clone. Includes the real engine, browser, owner CLI and owner-side APIs with synthetic fixtures.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C30/cases.json",
+        "bytes": 1374,
+        "sha256": "5dc297743a53fa7355a3851d09d0cf375c08cf5a661a8a8ed4a530bd120e7995"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/history.csv",
+        "bytes": 988,
+        "sha256": "5e684758e23928bdf103a037cf35eca54aa39bd377e1389c00e77acfcfda2ef5"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/conn.log",
+        "bytes": 718,
+        "sha256": "382567b786c9eec05b7056fc51880ca2d741cdc3bad476af5a4e38ff6f23774e"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/expected-output.json",
+        "bytes": 6053,
+        "sha256": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/flows.csv",
+        "bytes": 383,
+        "sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/invalid-mapping.csv",
+        "bytes": 192,
+        "sha256": "469027667eb2f142d340e621f390f373d14528c7a87064a231da200252635530"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/invalid-row.csv",
+        "bytes": 205,
+        "sha256": "328298abd1543021e6d97fb57931a73e6fc4745baba4c308498af393034af946"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/reordered-duplicate.csv",
+        "bytes": 471,
+        "sha256": "1eb1411ee845968acc65c4d94432b3900cab48cfbbb4542155094e473247ba8f"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C04/positive.json",
+        "bytes": 810,
+        "sha256": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "Validated 40 detailed tasks, resources, references and progress; no runtime capability inferred."
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": "Checked historical records and exact local implementation tree."
+    },
+    {
+      "command": "python3 scripts/validate_repo.py",
+      "exit_code": 0,
+      "output": "Checked 151 JSON files and repository contract invariants."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/engineering -p 'test_*.py' -v",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "python3 scripts/plan.py validate",
+      "exit_code": 0,
+      "output": "PLAN VALIDATION PASSED — 40 intents, coverage and progress checked; no application runtime tests performed"
+    },
+    {
+      "command": "npm run verify:resources",
+      "exit_code": 0,
+      "output": "RESOURCE LOCK VALID"
+    },
+    {
+      "command": "npm run verify:engine-lock",
+      "exit_code": 0,
+      "output": "ENGINE LOCK VALID"
+    },
+    {
+      "command": "uv lock --check",
+      "exit_code": 0,
+      "output": "Resolved 23 packages in 0.90ms"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "✓ built in 220ms"
+    },
+    {
+      "command": "npm run doctor",
+      "exit_code": 0,
+      "output": "Prerequisites, lock, built assets and engine dependencies passed. This launcher only checks prerequisites. Its coreReady flag remains false."
+    },
+    {
+      "command": "uv run --frozen python -m pytest tests/test_clone_workflow.py -q",
+      "exit_code": 0,
+      "output": "6 passed in 9.87s"
+    },
+    {
+      "command": "uv run --frozen python -m pytest",
+      "exit_code": 0,
+      "output": "511 passed, 4 warnings in 58.07s"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "output": "511 passed, 4 warnings in 65.82s (0:01:05)"
+    },
+    {
+      "command": "npm run test:contracts",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "npm run test:runtime-evidence",
+      "exit_code": 0,
+      "output": "3 passed"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "50 passed"
+    },
+    {
+      "command": "npm run test:browser -- --workers=2",
+      "exit_code": 0,
+      "output": "22 passed (43.8s)"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "output": "real git clone -> npm run setup -> supervised web+engine -> clean shutdown. The browser journey completed four stages with a fresh checkout and an unchanged Git index."
+    },
+    {
+      "command": "uv run --frozen python scripts/record_runtime_evidence.py",
+      "exit_code": 0,
+      "output": "Matched implementation tree, source, original fixtures and required engine outcomes."
+    },
+    {
+      "command": "npm run package:web",
+      "exit_code": 0,
+      "output": "Packaged web-only release; source dirty=false; engineReady=false"
+    },
+    {
+      "command": "node --input-type=module -e \"import {createWebServer} from './dist/release/scripts/serve-web.mjs'; if (typeof createWebServer !== 'function') process.exit(1);console.log('Packaged gateway loaded')\"",
+      "exit_code": 0,
+      "output": "Packaged gateway loaded"
+    }
+  ],
+  "results": {
+    "python_tests": 511,
+    "phase_tests": 6,
+    "phase_test_path": "tests/test_clone_workflow.py",
+    "browser_tests": 22,
+    "phase_browser_tests": 1,
+    "node_tests": 50,
+    "phase_report_validator_tests": 2,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "core_ready": true,
+    "public_release": false,
+    "clean_install_evidence": "docs/evidence/private-install.json",
+    "prior_records_verified": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C19",
+      "C20",
+      "C21",
+      "C22",
+      "C23",
+      "C24",
+      "C25",
+      "C26",
+      "C27",
+      "C28",
+      "C29"
+    ],
+    "observations": [
+      "Three distinct C01 observations survived duplicate handling. Ten additional synthetic rows supplied the baseline. A single statistical finding reported 2560 against a threshold of 1283. Raw observations and the inference stayed separate.",
+      "After an isolated writer received SIGKILL at the post-partition synchronization checkpoint, the gateway returned 503 until recovery. The reopened store reproduced the accepted report bytes.",
+      "The restored store rejected a missing partition and subsequent damage. Repair from the intact backup reproduced the original signed bytes and owner views. Negative cases included a missing prerequisite, an unavailable provider, bad mapping, quarantine, incomplete history, wrong workspace, altered report and replay.",
+      "The browser used scoped grants and fresh local services. Each launch and shutdown was checked on dynamically allocated ports."
+    ]
+  },
+  "limitations": [
+    "The frozen C01 scenario describes the initial contract. The legacy C03 launcher and doctor flags describe the runtime smoke test only. C30 records the separate workflow and leaves those historical contracts intact.",
+    "The Linux checkout used local Git objects, offline package caches, installed prerequisites and Chromium via WEB_TEST_CHROMIUM. This test does not certify other operating systems or a published release. Pytest warnings are retained in the command summaries.",
+    "The crash test uses an isolated test process and a controlled checkpoint. The signing key was disposable and only signed synthetic data. No production credentials, external services or external attestations were used."
+  ],
+  "next_task": "C31"
+}

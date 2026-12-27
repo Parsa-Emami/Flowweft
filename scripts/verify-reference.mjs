@@ -48,6 +48,14 @@ export async function validateReference({ root, scenario }) {
   }
   if (execution?.evidence_path !== null) fail('C01 specification must not point to fabricated runtime evidence.');
 
+  const local = scenario.local_acceptance;
+  if (local?.phase !== 'C30' || local.command !== 'npm run test:clone' ||
+      local.journey !== 'tests/browser/clone-to-value.spec.ts' || local.engine_checks !== 'tests/clone_workflow.py' ||
+      local.profile !== 'local-owner' || local.evidence_required !== 'docs/evidence/private-install.json' ||
+      JSON.stringify(local.requires) !== JSON.stringify([
+        'C30_PREVIEWS_OK', 'C30_INTERRUPT_RECOVERY_OK', 'C30_RESTART_OK', 'C30_RESTORE_REPAIR_OK',
+      ])) fail('Missing or invalid C30 local acceptance contract.');
+
   const fixtures = Array.isArray(scenario.fixtures) ? scenario.fixtures : [];
   const fixtureById = new Map();
   const seenPaths = new Set();

@@ -1,7 +1,7 @@
 {
   "version": "0.0.0",
   "project": "FlowWeft",
-  "readiness": "WEB_FOUNDATION",
+  "readiness": "LOCAL_USABLE",
   "market_validation": "UNVALIDATED",
   "commits": [
     {
@@ -267,10 +267,13 @@
     },
     {
       "id": "C30",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C30.json",
+        "docs/evidence/private-install.json"
+      ],
+      "source_identity": "sha256:9919f2a075113ae8f06a459256ae45417a8d2f228345da5fa4eb0d374380fa72",
+      "notes": "Verified on Linux x86_64 in a clean clone. Owner workflow, restart, restore, integrity failure and repair passed. C31-C40 remain open."
     },
     {
       "id": "C31",
@@ -350,5 +353,5 @@
     "backend_tests": "not_implemented"
   },
   "roadmap_contract": "clone-to-run-oss-v1",
-  "current_core_ready": false
+  "current_core_ready": true
 }

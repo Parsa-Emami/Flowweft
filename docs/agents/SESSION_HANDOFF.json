@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-27",
-  "base_commit": "c743eccf6d0eefa670747fef782553b7f2d5fbb9",
-  "scope": "C29 diagnostics and read-only store checks",
+  "base_commit": "178b219de08c1171a6054a80dd400c3d6f0bc6d8",
+  "scope": "C30 local owner workflow on Linux",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -32,7 +32,8 @@
     "C26",
     "C27",
     "C28",
-    "C29"
+    "C29",
+    "C30"
   ],
   "commands": [
     "npm run validate:plan",
@@ -45,7 +46,7 @@
     "uv lock --check",
     "npm run build",
     "npm run doctor",
-    "uv run --frozen python -m pytest tests/test_operations_readiness.py -q",
+    "uv run --frozen python -m pytest tests/test_clone_workflow.py -q",
     "uv run --frozen python -m pytest",
     "npm run test:runtime",
     "npm run test:contracts",
@@ -57,21 +58,39 @@
     "npm run package:web",
     "node --input-type=module -e \"import {createWebServer} from './dist/release/scripts/serve-web.mjs'; if (typeof createWebServer !== 'function') process.exit(1);console.log('Packaged gateway loaded')\""
   ],
-  "validation_results": "All 505 Python tests, 48 web checks, 6 contract checks, 21 browser workflows, packaged gateway import and clean-clone verification passed locally.",
+  "validation_results": "All 511 Python tests, 50 web checks, 6 contract checks, 22 browser workflows, packaged gateway import and the independent clean clone passed locally.",
   "protected_paths_changed": [],
-  "current_core_ready": false,
-  "next_task": "C30",
+  "current_core_ready": true,
+  "next_task": "C31",
   "next_command": "npm run plan -- next",
-  "continuation": "Verify hosted CI before merging. Runtime diagnostics do not certify the entire clone-to-value workflow.",
-  "source_identity": "sha256:1b192745f81391a6dc844ff0325c847b781db1775bfe4c7f8433d1ca5935e8af",
+  "continuation": "Verify hosted CI before merging. Public release requires the subsequent gates.",
+  "source_identity": "sha256:9919f2a075113ae8f06a459256ae45417a8d2f228345da5fa4eb0d374380fa72",
   "changed_paths": [
-    "apps/web/src/LocalReadiness.tsx",
+    "README.md",
     "apps/web/src/generated/project.json",
     "docs/agents/SESSION_HANDOFF.json",
-    "docs/evidence/C29.json",
+    "docs/engineering/PRIVATE_INSTALL.md",
+    "docs/evidence/C30.json",
+    "docs/evidence/private-install.json",
+    "package.json",
     "plans/progress.json",
     "plans/project-state.json",
+    "plans/release-gates.json",
     "plans/requirements.json",
-    "plans/roadmap.json"
+    "plans/roadmap.json",
+    "playwright.c30.config.ts",
+    "product/project.json",
+    "scripts/check-clone-result.mjs",
+    "scripts/clone-smoke.mjs",
+    "scripts/oss-bootstrap.mjs",
+    "scripts/run_engine_tests.py",
+    "scripts/verify-reference.mjs",
+    "tests/browser/clone-to-value.spec.ts",
+    "tests/clone_workflow.py",
+    "tests/fixtures/flowweft/C30/cases.json",
+    "tests/fixtures/flowweft/C30/history.csv",
+    "tests/scenarios/clone-to-value.json",
+    "tests/test_clone_workflow.py",
+    "tests/web/clone-result.test.mjs"
   ]
 }

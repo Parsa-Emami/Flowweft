@@ -82,23 +82,23 @@
     ]
   },
   "version": "0.0.0",
-  "status": "WEB_FOUNDATION",
+  "status": "LOCAL_USABLE",
   "source_implemented": true,
   "market_validation": "UNVALIDATED",
-  "assumption": "Browser application first; optional CLI/worker remains an engine adapter. Web foundation does not satisfy domain release gates.",
-  "engine_implemented": false,
+  "assumption": "Browser previews and owner-operated private storage on Linux. C30 covers the local reference workflow only.",
+  "engine_implemented": true,
   "previous_engine_mode": "embedded-private",
   "web_application": {
-    "status": "foundation_implemented",
+    "status": "local_usable",
     "deployment_profile": "private-web",
     "frontend": "React + TypeScript + Vite",
-    "web_runtime": "Node.js static shell; no engine proxy",
-    "default_engine_enabled": false,
+    "web_runtime": "Node.js loopback gateway to a supervised local Python engine",
+    "default_engine_enabled": true,
     "preview_storage": "tab memory only",
     "offline_supported": false,
-    "engine_status": "planned",
+    "engine_status": "local_owner_workflow_verified",
     "source": "apps/web/src/main.tsx",
-    "existing_backend": null
+    "existing_backend": "flowweft/"
   },
   "web_version": "0.0.1",
   "open_source": {
@@ -110,7 +110,7 @@
     "start": "npm start",
     "usable_at": "C30",
     "complete_v1_at": "C40",
-    "core_ready": false,
+    "core_ready": true,
     "architecture": "docs/architecture/ADR-0003-open-source-local-first.md"
   }
 }
