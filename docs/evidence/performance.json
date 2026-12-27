@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "commit_id": "C28",
+  "date": "2026-12-27",
+  "implementation_commit": "cca0704cb576f6aa7a8d8134793486861bd20d02",
+  "source_tree": "d436586fb09551f0e3340a5d2bbf93170aef4f85",
+  "source_identity": "sha256:0df747961eb849de75406e616e56a52a2d26bb016e967db79411674167ca15f6",
+  "scenario_sha256": "5eb03e8713b2ce42a3320b404e7b04193b8d6d92a593ab1d68b171075fdbb0a7",
+  "command": "npm run --silent benchmark:local",
+  "scope": "Measurements from one Linux host. Each run uses a fresh temporary workspace with a synthetic batch. Host resources differ from the planning target. No sustained rate, hardware minimum or production SLO is certified.",
+  "measurement_notes": [
+    "Wall and process CPU cover commit, snapshot, summary and baseline. Replay uses a fresh interpreter. Timings exclude fixture generation and interpreter startup.",
+    "Peak RSS is the Linux process lifetime high water mark. Disk counters describe files after the operation. Free space is on the temporary storage volume.",
+    "The 10,000-row readiness preview passed in Chromium. An exploratory durable commit at 10,000 rows succeeded once but repeat validation returned TIME_LIMIT_EXCEEDED. The full workflow here is restricted to 2,000 rows. The descriptor limit remains 10,000 rows.",
+    "The 10,001-row input is a complete synthetic CSV. Cancellation uses a 5 ms timer. Saturation checks a competing operation under the held writer lock. These are bounded refusal cases."
+  ],
+  "runs": [
+    {
+      "cancellation": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 141974219,
+        "disk_bytes": 2011826,
+        "error_code": "QUERY_CANCELLED",
+        "peak_rss_bytes": 164171776,
+        "status": "rejected",
+        "wall_ns": 141975973
+      },
+      "fixture_identity": "865ca9403c28ea88d985ddd70d77e4ef820676b9626bc8ad26023cdfe6f5a25c",
+      "fixture_license": "CC0-1.0",
+      "hardware": {
+        "free_disk_bytes": 4800114688,
+        "logical_cpus": 9,
+        "machine": "x86_64",
+        "physical_memory_bytes": 10451402752,
+        "release": "6.18.64",
+        "system": "Linux"
+      },
+      "kind": "local-workload",
+      "over_limit": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 130804,
+        "disk_bytes": 2011826,
+        "error_code": "INVALID_CONTRACT",
+        "peak_rss_bytes": 163266560,
+        "rows": 10001,
+        "source_bytes": 670160,
+        "source_sha256": "76da60c9cc7c7dc4b5ae777dc3f85b502edfabe5d5561ae29f592f687db9598d",
+        "status": "rejected",
+        "wall_ns": 132717
+      },
+      "restart": {
+        "allocated_disk_bytes": 2023424,
+        "cancellation": {
+          "allocated_disk_bytes": 2023424,
+          "cpu_ns": 136953235,
+          "disk_bytes": 2011826,
+          "error_code": "QUERY_CANCELLED",
+          "peak_rss_bytes": 164171776,
+          "status": "rejected",
+          "wall_ns": 137150756
+        },
+        "cpu_ns": 2229495693,
+        "disk_bytes": 2011826,
+        "inference": {
+          "baseline_sample_count": 1998,
+          "evaluated_count": 2,
+          "finding_count": 1,
+          "inference_sha256": "4c6cbbcda128a0f961162f141a213482d8f36f38e3799b82aaed48edd3c78b96",
+          "kind": "statistical-inference-receipt",
+          "observed_measurement": "240"
+        },
+        "observed": {
+          "flow_count": 2000,
+          "kind": "observed-query-receipt",
+          "orig_bytes": "200143",
+          "resp_bytes": "0"
+        },
+        "over_limit": {
+          "allocated_disk_bytes": 2023424,
+          "cpu_ns": 132717,
+          "disk_bytes": 2011826,
+          "error_code": "INVALID_CONTRACT",
+          "peak_rss_bytes": 164171776,
+          "rows": 10001,
+          "source_bytes": 670160,
+          "source_sha256": "76da60c9cc7c7dc4b5ae777dc3f85b502edfabe5d5561ae29f592f687db9598d",
+          "status": "rejected",
+          "wall_ns": 134600
+        },
+        "partition_id": "2ab6afb0fddca81203bbbca15ece1e8c6db8b6721a9818395c2078f9ee567bec",
+        "peak_rss_bytes": 164171776,
+        "revision": 1,
+        "rows": 2000,
+        "saturation": {
+          "allocated_disk_bytes": 2023424,
+          "cpu_ns": 1020446,
+          "disk_bytes": 2011826,
+          "error_code": "STORAGE_BUSY",
+          "peak_rss_bytes": 164171776,
+          "status": "rejected",
+          "wall_ns": 1022079
+        },
+        "source_bytes": 134093,
+        "source_sha256": "865ca9403c28ea88d985ddd70d77e4ef820676b9626bc8ad26023cdfe6f5a25c",
+        "status": "replayed",
+        "wall_ns": 2263021157
+      },
+      "saturation": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 833508,
+        "disk_bytes": 2011826,
+        "error_code": "STORAGE_BUSY",
+        "peak_rss_bytes": 164171776,
+        "status": "rejected",
+        "wall_ns": 834750
+      },
+      "schema_version": 1,
+      "source_identity": "sha256:0df747961eb849de75406e616e56a52a2d26bb016e967db79411674167ca15f6",
+      "status": "complete",
+      "target": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 1611495789,
+        "disk_bytes": 2011826,
+        "inference": {
+          "baseline_sample_count": 1998,
+          "evaluated_count": 2,
+          "finding_count": 1,
+          "inference_sha256": "4c6cbbcda128a0f961162f141a213482d8f36f38e3799b82aaed48edd3c78b96",
+          "kind": "statistical-inference-receipt",
+          "observed_measurement": "240"
+        },
+        "observed": {
+          "flow_count": 2000,
+          "kind": "observed-query-receipt",
+          "orig_bytes": "200143",
+          "resp_bytes": "0"
+        },
+        "partition_id": "2ab6afb0fddca81203bbbca15ece1e8c6db8b6721a9818395c2078f9ee567bec",
+        "peak_rss_bytes": 163266560,
+        "revision": 1,
+        "rows": 2000,
+        "source_bytes": 134093,
+        "source_sha256": "865ca9403c28ea88d985ddd70d77e4ef820676b9626bc8ad26023cdfe6f5a25c",
+        "status": "committed",
+        "wall_ns": 1617370469
+      },
+      "versions": {
+        "duckdb": "2.0.1",
+        "pyarrow": "26.0.1",
+        "python": "3.15.3"
+      }
+    },
+    {
+      "cancellation": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 175710329,
+        "disk_bytes": 2011826,
+        "error_code": "QUERY_CANCELLED",
+        "peak_rss_bytes": 161103872,
+        "status": "rejected",
+        "wall_ns": 175768185
+      },
+      "fixture_identity": "865ca9403c28ea88d985ddd70d77e4ef820676b9626bc8ad26023cdfe6f5a25c",
+      "fixture_license": "CC0-1.0",
+      "hardware": {
+        "free_disk_bytes": 4800118784,
+        "logical_cpus": 9,
+        "machine": "x86_64",
+        "physical_memory_bytes": 10451402752,
+        "release": "6.18.64",
+        "system": "Linux"
+      },
+      "kind": "local-workload",
+      "over_limit": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 211814,
+        "disk_bytes": 2011826,
+        "error_code": "INVALID_CONTRACT",
+        "peak_rss_bytes": 161103872,
+        "rows": 10001,
+        "source_bytes": 670160,
+        "source_sha256": "76da60c9cc7c7dc4b5ae777dc3f85b502edfabe5d5561ae29f592f687db9598d",
+        "status": "rejected",
+        "wall_ns": 214498
+      },
+      "restart": {
+        "allocated_disk_bytes": 2023424,
+        "cancellation": {
+          "allocated_disk_bytes": 2023424,
+          "cpu_ns": 146557970,
+          "disk_bytes": 2011826,
+          "error_code": "QUERY_CANCELLED",
+          "peak_rss_bytes": 161861632,
+          "status": "rejected",
+          "wall_ns": 146599020
+        },
+        "cpu_ns": 2044950693,
+        "disk_bytes": 2011826,
+        "inference": {
+          "baseline_sample_count": 1998,
+          "evaluated_count": 2,
+          "finding_count": 1,
+          "inference_sha256": "4c6cbbcda128a0f961162f141a213482d8f36f38e3799b82aaed48edd3c78b96",
+          "kind": "statistical-inference-receipt",
+          "observed_measurement": "240"
+        },
+        "observed": {
+          "flow_count": 2000,
+          "kind": "observed-query-receipt",
+          "orig_bytes": "200143",
+          "resp_bytes": "0"
+        },
+        "over_limit": {
+          "allocated_disk_bytes": 2023424,
+          "cpu_ns": 145326,
+          "disk_bytes": 2011826,
+          "error_code": "INVALID_CONTRACT",
+          "peak_rss_bytes": 161861632,
+          "rows": 10001,
+          "source_bytes": 670160,
+          "source_sha256": "76da60c9cc7c7dc4b5ae777dc3f85b502edfabe5d5561ae29f592f687db9598d",
+          "status": "rejected",
+          "wall_ns": 147439
+        },
+        "partition_id": "2ab6afb0fddca81203bbbca15ece1e8c6db8b6721a9818395c2078f9ee567bec",
+        "peak_rss_bytes": 161861632,
+        "revision": 1,
+        "rows": 2000,
+        "saturation": {
+          "allocated_disk_bytes": 2023424,
+          "cpu_ns": 962770,
+          "disk_bytes": 2011826,
+          "error_code": "STORAGE_BUSY",
+          "peak_rss_bytes": 161861632,
+          "status": "rejected",
+          "wall_ns": 964262
+        },
+        "source_bytes": 134093,
+        "source_sha256": "865ca9403c28ea88d985ddd70d77e4ef820676b9626bc8ad26023cdfe6f5a25c",
+        "status": "replayed",
+        "wall_ns": 2048734096
+      },
+      "saturation": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 1299301,
+        "disk_bytes": 2011826,
+        "error_code": "STORAGE_BUSY",
+        "peak_rss_bytes": 161103872,
+        "status": "rejected",
+        "wall_ns": 1302985
+      },
+      "schema_version": 1,
+      "source_identity": "sha256:0df747961eb849de75406e616e56a52a2d26bb016e967db79411674167ca15f6",
+      "status": "complete",
+      "target": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 1793905966,
+        "disk_bytes": 2011826,
+        "inference": {
+          "baseline_sample_count": 1998,
+          "evaluated_count": 2,
+          "finding_count": 1,
+          "inference_sha256": "4c6cbbcda128a0f961162f141a213482d8f36f38e3799b82aaed48edd3c78b96",
+          "kind": "statistical-inference-receipt",
+          "observed_measurement": "240"
+        },
+        "observed": {
+          "flow_count": 2000,
+          "kind": "observed-query-receipt",
+          "orig_bytes": "200143",
+          "resp_bytes": "0"
+        },
+        "partition_id": "2ab6afb0fddca81203bbbca15ece1e8c6db8b6721a9818395c2078f9ee567bec",
+        "peak_rss_bytes": 161103872,
+        "revision": 1,
+        "rows": 2000,
+        "source_bytes": 134093,
+        "source_sha256": "865ca9403c28ea88d985ddd70d77e4ef820676b9626bc8ad26023cdfe6f5a25c",
+        "status": "committed",
+        "wall_ns": 1798058114
+      },
+      "versions": {
+        "duckdb": "2.0.1",
+        "pyarrow": "26.0.1",
+        "python": "3.15.3"
+      }
+    },
+    {
+      "cancellation": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 183761187,
+        "disk_bytes": 2011826,
+        "error_code": "QUERY_CANCELLED",
+        "peak_rss_bytes": 162107392,
+        "status": "rejected",
+        "wall_ns": 189484380
+      },
+      "fixture_identity": "865ca9403c28ea88d985ddd70d77e4ef820676b9626bc8ad26023cdfe6f5a25c",
+      "fixture_license": "CC0-1.0",
+      "hardware": {
+        "free_disk_bytes": 4800118784,
+        "logical_cpus": 9,
+        "machine": "x86_64",
+        "physical_memory_bytes": 10451402752,
+        "release": "6.18.64",
+        "system": "Linux"
+      },
+      "kind": "local-workload",
+      "over_limit": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 130163,
+        "disk_bytes": 2011826,
+        "error_code": "INVALID_CONTRACT",
+        "peak_rss_bytes": 162107392,
+        "rows": 10001,
+        "source_bytes": 670160,
+        "source_sha256": "76da60c9cc7c7dc4b5ae777dc3f85b502edfabe5d5561ae29f592f687db9598d",
+        "status": "rejected",
+        "wall_ns": 132697
+      },
+      "restart": {
+        "allocated_disk_bytes": 2023424,
+        "cancellation": {
+          "allocated_disk_bytes": 2023424,
+          "cpu_ns": 161607816,
+          "disk_bytes": 2011826,
+          "error_code": "QUERY_CANCELLED",
+          "peak_rss_bytes": 162107392,
+          "status": "rejected",
+          "wall_ns": 161642726
+        },
+        "cpu_ns": 1775135129,
+        "disk_bytes": 2011826,
+        "inference": {
+          "baseline_sample_count": 1998,
+          "evaluated_count": 2,
+          "finding_count": 1,
+          "inference_sha256": "4c6cbbcda128a0f961162f141a213482d8f36f38e3799b82aaed48edd3c78b96",
+          "kind": "statistical-inference-receipt",
+          "observed_measurement": "240"
+        },
+        "observed": {
+          "flow_count": 2000,
+          "kind": "observed-query-receipt",
+          "orig_bytes": "200143",
+          "resp_bytes": "0"
+        },
+        "over_limit": {
+          "allocated_disk_bytes": 2023424,
+          "cpu_ns": 231253,
+          "disk_bytes": 2011826,
+          "error_code": "INVALID_CONTRACT",
+          "peak_rss_bytes": 162107392,
+          "rows": 10001,
+          "source_bytes": 670160,
+          "source_sha256": "76da60c9cc7c7dc4b5ae777dc3f85b502edfabe5d5561ae29f592f687db9598d",
+          "status": "rejected",
+          "wall_ns": 233767
+        },
+        "partition_id": "2ab6afb0fddca81203bbbca15ece1e8c6db8b6721a9818395c2078f9ee567bec",
+        "peak_rss_bytes": 162107392,
+        "revision": 1,
+        "rows": 2000,
+        "saturation": {
+          "allocated_disk_bytes": 2023424,
+          "cpu_ns": 1678764,
+          "disk_bytes": 2011826,
+          "error_code": "STORAGE_BUSY",
+          "peak_rss_bytes": 162107392,
+          "status": "rejected",
+          "wall_ns": 1680656
+        },
+        "source_bytes": 134093,
+        "source_sha256": "865ca9403c28ea88d985ddd70d77e4ef820676b9626bc8ad26023cdfe6f5a25c",
+        "status": "replayed",
+        "wall_ns": 1784012422
+      },
+      "saturation": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 895230,
+        "disk_bytes": 2011826,
+        "error_code": "STORAGE_BUSY",
+        "peak_rss_bytes": 162107392,
+        "status": "rejected",
+        "wall_ns": 896883
+      },
+      "schema_version": 1,
+      "source_identity": "sha256:0df747961eb849de75406e616e56a52a2d26bb016e967db79411674167ca15f6",
+      "status": "complete",
+      "target": {
+        "allocated_disk_bytes": 2023424,
+        "cpu_ns": 1774002654,
+        "disk_bytes": 2011826,
+        "inference": {
+          "baseline_sample_count": 1998,
+          "evaluated_count": 2,
+          "finding_count": 1,
+          "inference_sha256": "4c6cbbcda128a0f961162f141a213482d8f36f38e3799b82aaed48edd3c78b96",
+          "kind": "statistical-inference-receipt",
+          "observed_measurement": "240"
+        },
+        "observed": {
+          "flow_count": 2000,
+          "kind": "observed-query-receipt",
+          "orig_bytes": "200143",
+          "resp_bytes": "0"
+        },
+        "partition_id": "2ab6afb0fddca81203bbbca15ece1e8c6db8b6721a9818395c2078f9ee567bec",
+        "peak_rss_bytes": 162107392,
+        "revision": 1,
+        "rows": 2000,
+        "source_bytes": 134093,
+        "source_sha256": "865ca9403c28ea88d985ddd70d77e4ef820676b9626bc8ad26023cdfe6f5a25c",
+        "status": "committed",
+        "wall_ns": 1801065992
+      },
+      "versions": {
+        "duckdb": "2.0.1",
+        "pyarrow": "26.0.1",
+        "python": "3.15.3"
+      }
+    }
+  ]
+}

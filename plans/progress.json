@@ -249,10 +249,12 @@
     },
     {
       "id": "C28",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C28.json"
+      ],
+      "source_identity": "sha256:0df747961eb849de75406e616e56a52a2d26bb016e967db79411674167ca15f6",
+      "notes": "C28 verified locally for 2,000 durable observations over three fresh stores and replays. The browser separately previewed 10,000 rows. See docs/evidence/performance.json for measured limits."
     },
     {
       "id": "C29",

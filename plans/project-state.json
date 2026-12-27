@@ -1,6 +1,6 @@
 {
   "project": "FlowWeft",
-  "reviewed_commit": "54a2ef982fa161c13fb911233a5bafa5df28568b",
+  "reviewed_commit": "cca0704cb576f6aa7a8d8134793486861bd20d02",
   "readiness": "ENGINE_RUNTIME_SMOKE",
   "core_ready": false,
   "implemented": [
@@ -34,10 +34,11 @@
     "C24 verified. An explicit owner action retires a complete workspace epoch under the writer lock. A durable terminal manifest replaces the active one before cleanup. Recovery returns the same audit receipt.",
     "C25 locally verified held-out baseline evaluation with disjoint time and session groups, exact aggregate metrics and explicit data limitations.",
     "C26 locally verified crash recovery, replay, bounded disk failures and rejection of corrupt partitions by engine and private API readers.",
-    "C27 verified the documented local operations, grant scope, input rendering and separation of observations from derived results on a synthetic batch."
+    "C27 verified the documented local operations, grant scope, input rendering and separation of observations from derived results on a synthetic batch.",
+    "C28 measured 2,000-row local analysis and replay in three runs. Previewing 10,000 rows does not establish durable throughput."
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C28",
+  "next_task": "C29",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }
