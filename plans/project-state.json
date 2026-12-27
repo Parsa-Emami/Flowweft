@@ -1,6 +1,6 @@
 {
   "project": "FlowWeft",
-  "reviewed_commit": "cca0704cb576f6aa7a8d8134793486861bd20d02",
+  "reviewed_commit": "c743eccf6d0eefa670747fef782553b7f2d5fbb9",
   "readiness": "ENGINE_RUNTIME_SMOKE",
   "core_ready": false,
   "implemented": [
@@ -35,10 +35,11 @@
     "C25 locally verified held-out baseline evaluation with disjoint time and session groups, exact aggregate metrics and explicit data limitations.",
     "C26 locally verified crash recovery, replay, bounded disk failures and rejection of corrupt partitions by engine and private API readers.",
     "C27 verified the documented local operations, grant scope, input rendering and separation of observations from derived results on a synthetic batch.",
-    "C28 measured 2,000-row local analysis and replay in three runs. Previewing 10,000 rows does not establish durable throughput."
+    "C28 measured 2,000-row local analysis and replay in three runs. Previewing 10,000 rows does not establish durable throughput.",
+    "C29 separates local process availability, live providers and read-only owner snapshot integrity. Preview mode does not imply private storage readiness."
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C29",
+  "next_task": "C30",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }
