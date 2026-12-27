@@ -1,5 +1,6 @@
-# Replace every __PLACEHOLDER__, run nginx -t, then enable the site.
-# All external traffic is denied until reviewed trusted CIDRs are explicitly added.
+# Optional web-only unit on port 4308. Never route to the owner gateway or engine.
+# Set the host and certificate paths in a separate copy, then run nginx -t.
+# Keep external access denied unless the operator approves a specific CIDR.
 server {
     listen 443 ssl;
     server_name __OWNED_DOMAIN__;
@@ -15,6 +16,8 @@ server {
     location / {
         proxy_pass http://127.0.0.1:4308;
         proxy_set_header Host $proxy_host;
+        proxy_set_header Authorization "";
+        proxy_set_header Cookie "";
         proxy_set_header X-Forwarded-Proto https;
         proxy_set_header X-Forwarded-For $remote_addr;
         proxy_read_timeout 20s;

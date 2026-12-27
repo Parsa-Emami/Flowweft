@@ -277,10 +277,12 @@
     },
     {
       "id": "C31",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C31.json"
+      ],
+      "source_identity": "sha256:36d15898b441503b57b56bc7d02f748885c96c191e8bf3ddeeb382fa62f507ff",
+      "notes": "Verified local source and runtime packaging and unpacked workflow. No public upload or release signature."
     },
     {
       "id": "C32",

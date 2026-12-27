@@ -1,6 +1,6 @@
 # Continue FlowWeft
 
-Current: web foundation; full domain workflow pending.
+The Linux owner workflow is verified through C30. See the [distribution guide](docs/release/ARTIFACTS.md) for local builds and [progress](plans/progress.json) for release evidence.
 
 ```sh
 npm run setup

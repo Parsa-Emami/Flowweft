@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "lock_sha256": {
+    "package-lock.json": "c78ade28b160b0ca26818cfaef41f40a6f7908dd4033538c556683c23cd9f292",
+    "uv.lock": "edc5d06568b47f32957bab98c36970db7e5a7d122b8b2917d0c66c17dad4cb58",
+    "docs/engineering/toolchain-lock.json": "dcc73310dbad9a587e9173ed434dbeef7c603a87a250d9df50bbcc0601aed92f"
+  },
+  "npm": {
+    "react": {
+      "version": "19.3.1",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+      }
+    },
+    "react-dom": {
+      "version": "19.3.1",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+      }
+    },
+    "scheduler": {
+      "version": "0.28.0",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+      }
+    },
+    "rolldown": {
+      "version": "1.2.14",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734",
+        "THIRD-PARTY-LICENSE": "a877291d800ed43692f3f9ae09d8e01cc6f7293ad39d43896059c188ffbb8b7c"
+      }
+    },
+    "vite": {
+      "version": "8.3.4",
+      "license": "MIT",
+      "files": {
+        "LICENSE.md": "a47172e44a86a7e2cd1c16282341f7726ec60caafe3a6166fe3e0602005b6fa6"
+      }
+    }
+  },
+  "pypi": {
+    "annotated-doc": {
+      "version": "0.0.7",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
+      }
+    },
+    "annotated-types": {
+      "version": "0.8.0",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d"
+      }
+    },
+    "anyio": {
+      "version": "4.16.0",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+      }
+    },
+    "click": {
+      "version": "8.5.1",
+      "license": "BSD-3-Clause",
+      "files": {
+        "LICENSE.txt": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      }
+    },
+    "duckdb": {
+      "version": "2.0.1",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "075c33400ffcb0c586dd106a029d3e733e9da3693f8fcb9cebfc651c8a2f14e3"
+      }
+    },
+    "fastapi": {
+      "version": "0.166.0",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e"
+      }
+    },
+    "h11": {
+      "version": "0.16.0",
+      "license": "MIT",
+      "files": {
+        "LICENSE.txt": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+      }
+    },
+    "idna": {
+      "version": "3.21",
+      "license": "BSD-3-Clause",
+      "files": {
+        "LICENSE.md": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+      }
+    },
+    "iniconfig": {
+      "version": "2.3.1",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4"
+      }
+    },
+    "opentelemetry-api": {
+      "version": "1.46.1",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    "packaging": {
+      "version": "26.4",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "files": {
+        "LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      }
+    },
+    "pluggy": {
+      "version": "1.7.0",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606"
+      }
+    },
+    "pyarrow": {
+      "version": "26.0.1",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE.txt": "cd03925a27219d326d622609fbcae6567279af8b8885c33d5969a9e4ef5d7525",
+        "NOTICE.txt": "afd895d61a00101f6d5a41cf518c83865d815e8109e956f512a0ce4ea9738c06"
+      }
+    },
+    "pydantic": {
+      "version": "2.14.4",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+      }
+    },
+    "pydantic-core": {
+      "version": "2.50.5",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+      }
+    },
+    "pygments": {
+      "version": "2.21.0",
+      "license": "BSD-2-Clause",
+      "files": {
+        "AUTHORS": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f",
+        "LICENSE": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+      }
+    },
+    "pytest": {
+      "version": "9.2.0",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b"
+      }
+    },
+    "starlette": {
+      "version": "1.10.0",
+      "license": "BSD-3-Clause",
+      "files": {
+        "LICENSE.md": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
+      }
+    },
+    "typing-extensions": {
+      "version": "4.16.0",
+      "license": "PSF-2.0",
+      "files": {
+        "LICENSE": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+      }
+    },
+    "typing-inspection": {
+      "version": "0.4.5",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3"
+      }
+    },
+    "uvicorn": {
+      "version": "0.56.0",
+      "license": "BSD-3-Clause",
+      "files": {
+        "LICENSE.md": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
+      }
+    }
+  }
+}

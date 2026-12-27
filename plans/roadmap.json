@@ -2837,7 +2837,7 @@
       "id": "C31",
       "stage": "public-release",
       "title": "build(release): package complete reproducible open-source artifacts",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C30"
       ],
@@ -3804,5 +3804,5 @@
   ],
   "updated": "2026-12-27",
   "delivery_contract": "clone-to-run-oss-v1",
-  "status": "C01-C30 verified for local Linux use. C31-C40 remain open."
+  "status": "C01-C31 verified on Linux. C32-C40 remain open."
 }

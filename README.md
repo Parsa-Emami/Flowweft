@@ -53,6 +53,10 @@ After setup, run `npm run --silent benchmark:local` on Linux x86-64. The command
 
 The workload checks a 2,000-row commit, query, statistical result and replay after restart. It also measures rejection of a 10,001-row input, cancellation and a busy writer. The [browser test](tests/browser/workload.spec.ts) checks a separate 10,000-row readiness preview. A preview does not persist data. See the [scenario](tests/scenarios/target-workload.json) for the measurement scope. Run the benchmark on the intended host before choosing a batch size.
 
+## Build a local distribution
+
+From a clean checkout after setup, run `bash scripts/package.sh`. Follow the [artifact guide](docs/release/ARTIFACTS.md) to verify and unpack the source and runtime archives. Each release candidate includes the Python engine, the browser UI, synthetic examples, dependency locks, notices and an inventory. Install the locked Python dependencies on the target host. The separate `npm run package:web` command builds only the web shell.
+
 ## Product roadmap
 
 The [local-owner check](plans/commits/C30.md) covers one Linux machine. The [public OSS release](plans/commits/C40.md) also requires published artifacts and a clean installed workflow. Use `npm run plan -- status` for the current evidence count.

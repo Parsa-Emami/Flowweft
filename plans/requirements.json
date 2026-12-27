@@ -278,7 +278,7 @@
       "mandatory": true,
       "planned_commit": "C31",
       "evidence_path": "docs/evidence/C31.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "N32",
