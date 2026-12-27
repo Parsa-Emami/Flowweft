@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "Synthetic local HTTP cases, using the C04 sample flow descriptor for validation.",
+  "read_routes": ["/api/v1/version", "/api/v1/health", "/api/v1/readiness"],
+  "unrelated_origin": "https://example.invalid",
+  "malformed_descriptor": {},
+  "invalid_envelope": [],
+  "mutable_assets": ["runtime.js", "team-profile.js", "theme.css", "metadata.json", "badge.svg"],
+  "hashed_assets": ["entry-B4rb9dwQ.js", "index-09ac1f23.css"],
+  "expected_errors": {"origin": "invalid_origin", "body": "invalid_request", "host": "invalid_host"}
+}

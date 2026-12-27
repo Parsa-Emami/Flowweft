@@ -1,10 +1,10 @@
-# FlowWeft: clone to run
+# Run FlowWeft on one Linux machine
 
-## Supported local profile
+The owner workspace runs on loopback. You need no domain, TLS certificate, paid account, external database or sibling repository. For an existing local archive, start with [verify and unpack](../release/ARTIFACTS.md) instead.
 
-C03's integrated engine target is Linux x86_64 with glibc 2.28 or newer (including a supported Linux distribution under WSL2). Install Git, Node.js 24.19.0 or newer within Node 24 with npm 11.17.0, CPython 3.15.3 and uv 0.13.13. macOS, native Windows and musl are not certified for the engine runtime yet.
+## Prepare the checkout
 
-## One-command setup and start
+Use Linux x86_64 with glibc 2.28 or newer, including a supported Linux distribution under WSL2. Install Git, Node.js 24.19.0 or newer within Node 24, npm 11.17.0, CPython 3.15.3 as `python3.15` and uv 0.13.13. The [resource guide](RESOURCE_BUILD.md) lists the pinned tools. Native Windows, macOS and musl lack full engine certification.
 
 ```sh
 git clone https://github.com/Parsa-Emami/Flowweft.git
@@ -13,51 +13,42 @@ npm run setup
 npm start
 ```
 
-Open http://127.0.0.1:4173. Setup performs:
+Setup checks the platform and toolchain, installs locked npm dependencies with lifecycle scripts disabled, runs `uv sync --frozen` into `.venv/`, checks provider versions and builds the UI. Provide package access or populated caches for setup. Resolve missing prerequisites and rerun setup on failure.
 
-1. Exact Node/npm/Python/uv/platform checks.
-2. `npm ci --ignore-scripts` against package-lock.json.
-3. `uv sync --frozen` against the committed Python graph into the project-local .venv.
-4. A real import/version/provider probe for FastAPI, Uvicorn, DuckDB and PyArrow.
-5. The production web build.
+Wait for `flowweft_ready` and open **http://127.0.0.1:4173**. The supervisor starts the Python engine at 127.0.0.1:4174, waits for provider readiness and verifies the web gateway and its version route. Ctrl+C stops both services. A busy port, timeout or unexpected child exit triggers cleanup. For different ports, use `npm start -- --web-port 4301 --engine-port 4302` and open the new web address. Keep both listeners on loopback.
 
-No second hidden terminal is required after the documented prerequisites are installed. Setup is idempotent and safe to rerun. It does not install runtimes globally, change the system trust store or delete user files. A partial failure is explicit; fix the reported prerequisite and rerun `npm run setup`.
+## Try the synthetic CSV preview
 
-## Supervised local services
+1. Confirm **Local engine online**. Under **Explicit schema mapping**, choose `tests/fixtures/flowweft/C01/flows.csv`.
+2. Paste the contents of `tests/fixtures/flowweft/C07/mapping.json` into **Explicit mapping JSON** and select **Validate schema mapping**. Expect a validated mapping with no committed data.
+3. Select `tests/fixtures/flowweft/C01/invalid-mapping.csv` with the same mapping and validate again. Expect `FLOW_SCHEMA_MAPPING_REQUIRED: dst_port`.
 
-- Web shell: 127.0.0.1:4173.
-- Python ASGI engine: 127.0.0.1:4174.
-- Same-origin API proxy: only `GET /api/v1/health` and `GET /api/v1/version`.
-- Web health: `/healthz`, `/readyz`.
-- Engine health: `/healthz`, `/readyz` on port 4174.
+Previewing leaves the private store unchanged. The owner workflow uses separate local tools to commit observations and grant access to private views. A statistical finding is an inference. Keep it distinct from source records and analyst labels.
 
-`npm start` starts the engine first, waits for provider readiness, starts the web process, verifies the same-origin version route, and supervises both children. An occupied port, child crash or startup timeout fails closed and terminates any sibling process already started. Ctrl+C/SIGTERM gracefully stops both processes, with a bounded SIGKILL fallback.
+## Check readiness and recovery
+
+With the default ports running, use another terminal in the checkout.
 
 ```sh
-npm start -- --web-port 4301 --engine-port 4302
 npm run doctor
+curl -i http://127.0.0.1:4173/api/v1/readiness
 ```
 
-`npm run doctor` reports the actual selected toolchain, project-local environment, web build and engine preparation. It always reports `coreReady: false` until later product acceptance.
+`storage: unconfigured` is expected in preview mode. Only `storage: ready` indicates a successful check of the selected owner store. For HTTP 503, inspect the [diagnostic checks](../../ops/diagnostics.md) and resolve missing providers or inaccessible storage before retrying. Doctor retains the historical `coreReady: false` flag. Check the [owner workflow evidence](../evidence/C30.json) for the tested scope.
 
-## Current product boundary
-
-C03 implements local process lifecycle, runtime metadata and provider readiness. The UI reports whether the engine is online but explicitly states that domain flow analysis is not implemented. There is no flow-batch ingestion, parser, statistical analysis, report generation, durable storage or authentication in C03. C04 owns typed flow-batch inputs/results; later tasks add domain workflows, storage, isolation and recovery.
-
-`npm run dev` is frontend-only and does not supervise the Python engine. `npm run package:web` remains a web-only artifact and does not bundle the engine. Do not deploy that static artifact as a full engine service.
-
-## Verification
+Stop the services before running the checkout checks.
 
 ```sh
 npm run check
 npx --no-install playwright install chromium
 npm run test:browser
 npm run test:clone
-npm run doctor
 ```
 
-The clone smoke test creates an actual Git clone of the staged/committed source, runs the same setup command, starts both services, calls the same-origin engine API and verifies clean shutdown. It does not certify domain analysis or production isolation.
+The [C30 check](PRIVATE_INSTALL.md) clones the staged Git tree into a disposable directory. It exercises CSV and Zeek handling, scoped browser reads, 13 distinct synthetic observations and one separate inference. It checks an interrupted write, restart, restore to a different root, corruption rejection and repair. Use only its disposable test data.
 
-## Full-product endpoint
+## Choose a package
 
-C30 proves clone-to-value and restart/restore for the complete supported workflow. C40 proves published OSS v1. Hardware planning target remains 2 vCPU / 4096 MiB RAM / 20480 MiB free disk and is not measured until C28. See each task contract and [runtime requirements](../../ops/runtime-requirements.json).
+From a clean prepared Git checkout, run `bash scripts/package.sh` and follow the [C31 guide](../release/ARTIFACTS.md) to verify the unsigned source and runtime archives under `dist/product/`. The runtime includes the browser build. In its extracted `flowweft/` directory, run `uv sync --frozen --python python3.15` and then `npm start`.
+
+`npm run dev` serves only the Vite frontend. `npm run package:web` creates the separate web-only tree in `dist/release/`. See [network boundaries and optional private TLS](../../infra/deployment.md) before considering any ingress. Publication and clean installation of a public OSS release remain separate C40 requirements.
