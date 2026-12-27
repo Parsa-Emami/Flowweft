@@ -64,7 +64,7 @@ export function LocalReadiness({ path, onEngine }: Props) {
     <p role="status" aria-label="Engine status" data-engine-state={version === undefined ? 'checking' : version ? 'online' : 'unavailable'}>
       {version === undefined ? 'Checking the local engine version…' : version
         ? `Local engine online · ${version}. Preview flow files here. Use the local CLI to commit a batch.`
-        : 'Local engine version unavailable. Check that the local engine is running.'}
+        : 'Local engine unavailable. Check that the engine is running and reports its version.'}
     </p>
     <div role="status" aria-label="Service checks" style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 24px' }}>
       <span className={web === false ? 'error' : ''}>Web: {web === undefined ? 'checking' : web ? 'online' : 'unavailable'}</span>
