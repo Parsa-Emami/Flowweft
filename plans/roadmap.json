@@ -6,7 +6,7 @@
       "id": "C01",
       "stage": "foundation",
       "title": "docs(product): freeze the open-source clone-to-value workflow",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [],
       "requirements": [
         "N01"
@@ -96,7 +96,7 @@
       "id": "C02",
       "stage": "foundation",
       "title": "chore(toolchain): lock reproducible open-source resources",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C01"
       ],
@@ -195,7 +195,7 @@
       "id": "C03",
       "stage": "foundation",
       "title": "feat(runtime): implement unified local engine setup and launch",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C02"
       ],
@@ -401,7 +401,7 @@
       "id": "C05",
       "stage": "foundation",
       "title": "feat(storage): prove recoverable local authoritative writes",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C04"
       ],
@@ -2728,7 +2728,7 @@
       "id": "C30",
       "stage": "private-release",
       "title": "test(acceptance): prove full local usability from git clone",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C29"
       ],
@@ -3802,7 +3802,7 @@
       ]
     }
   ],
-  "updated": "2026-10-16",
+  "updated": "2026-12-27",
   "delivery_contract": "clone-to-run-oss-v1",
-  "status": "web foundation only; core tasks remain planned/partial"
+  "status": "C01-C30 verified for local Linux use. C31-C40 remain open."
 }

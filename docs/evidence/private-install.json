@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-27",
+  "commit_id": "C30",
+  "passed": true,
+  "planning_template": false,
+  "implementation_commit": "178b219de08c1171a6054a80dd400c3d6f0bc6d8",
+  "local_implementation_commit": "7a520c66da37fb8faa7f0f80ab416957b15fa0e7",
+  "source_tree": "ed015e012f6860d33b4d21d29b0e66300836c6cd",
+  "source_identity": "sha256:9919f2a075113ae8f06a459256ae45417a8d2f228345da5fa4eb0d374380fa72",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "playwright": "1.64.1",
+    "chromium": "158.0.8127.0"
+  },
+  "hardware": "Linux x86_64. Existing toolchain with cached dependencies. Disposable clean Git checkout, fresh Python environment, loopback listeners, isolated storage roots and browser contexts.",
+  "commands": [
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "output": "real git clone -> npm run setup -> supervised web+engine -> clean shutdown. The browser journey completed four stages with a fresh checkout and an unchanged Git index."
+    }
+  ],
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C30/cases.json",
+        "bytes": 1374,
+        "sha256": "5dc297743a53fa7355a3851d09d0cf375c08cf5a661a8a8ed4a530bd120e7995"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/history.csv",
+        "bytes": 988,
+        "sha256": "5e684758e23928bdf103a037cf35eca54aa39bd377e1389c00e77acfcfda2ef5"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/conn.log",
+        "bytes": 718,
+        "sha256": "382567b786c9eec05b7056fc51880ca2d741cdc3bad476af5a4e38ff6f23774e"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/expected-output.json",
+        "bytes": 6053,
+        "sha256": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/flows.csv",
+        "bytes": 383,
+        "sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/invalid-mapping.csv",
+        "bytes": 192,
+        "sha256": "469027667eb2f142d340e621f390f373d14528c7a87064a231da200252635530"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/invalid-row.csv",
+        "bytes": 205,
+        "sha256": "328298abd1543021e6d97fb57931a73e6fc4745baba4c308498af393034af946"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/reordered-duplicate.csv",
+        "bytes": 471,
+        "sha256": "1eb1411ee845968acc65c4d94432b3900cab48cfbbb4542155094e473247ba8f"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C04/positive.json",
+        "bytes": 810,
+        "sha256": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92"
+      }
+    ]
+  },
+  "command": "npm run test:clone",
+  "exit_code": 0,
+  "results": {
+    "passed": true,
+    "stagedTree": "ed015e012f6860d33b4d21d29b0e66300836c6cd",
+    "proof": "real git clone -> npm run setup -> supervised web+engine -> clean shutdown",
+    "launcherScope": "not_implemented",
+    "domainWorkflow": "local-owner-verified",
+    "journey": {
+      "passed": true,
+      "stages": [
+        "C30_PREVIEWS_OK",
+        "C30_INTERRUPT_RECOVERY_OK",
+        "C30_RESTART_OK",
+        "C30_RESTORE_REPAIR_OK"
+      ]
+    }
+  },
+  "workflow": "tests/scenarios/clone-to-value.json",
+  "fixture": "tests/fixtures/flowweft/C30/cases.json",
+  "evidence": "docs/evidence/C30.json"
+}

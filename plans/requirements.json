@@ -35,7 +35,7 @@
       "mandatory": true,
       "planned_commit": "C04",
       "evidence_path": "docs/evidence/C04.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "N05",
@@ -44,7 +44,7 @@
       "mandatory": true,
       "planned_commit": "C05",
       "evidence_path": "docs/evidence/C05.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "N06",
@@ -53,7 +53,7 @@
       "mandatory": true,
       "planned_commit": "C06",
       "evidence_path": "docs/evidence/C06.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F01",
@@ -62,7 +62,7 @@
       "mandatory": true,
       "planned_commit": "C07",
       "evidence_path": "docs/evidence/C07.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F02",
@@ -71,7 +71,7 @@
       "mandatory": true,
       "planned_commit": "C08",
       "evidence_path": "docs/evidence/C08.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F03",
@@ -80,7 +80,7 @@
       "mandatory": true,
       "planned_commit": "C09",
       "evidence_path": "docs/evidence/C09.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F04",
@@ -89,7 +89,7 @@
       "mandatory": true,
       "planned_commit": "C10",
       "evidence_path": "docs/evidence/C10.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F05",
@@ -98,7 +98,7 @@
       "mandatory": true,
       "planned_commit": "C11",
       "evidence_path": "docs/evidence/C11.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F06",
@@ -107,7 +107,7 @@
       "mandatory": true,
       "planned_commit": "C12",
       "evidence_path": "docs/evidence/C12.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F07",
@@ -116,7 +116,7 @@
       "mandatory": true,
       "planned_commit": "C13",
       "evidence_path": "docs/evidence/C13.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F08",
@@ -125,7 +125,7 @@
       "mandatory": true,
       "planned_commit": "C14",
       "evidence_path": "docs/evidence/C14.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F09",
@@ -134,7 +134,7 @@
       "mandatory": true,
       "planned_commit": "C15",
       "evidence_path": "docs/evidence/C15.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F10",
@@ -143,7 +143,7 @@
       "mandatory": true,
       "planned_commit": "C16",
       "evidence_path": "docs/evidence/C16.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F11",
@@ -152,7 +152,7 @@
       "mandatory": true,
       "planned_commit": "C17",
       "evidence_path": "docs/evidence/C17.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F12",
@@ -161,7 +161,7 @@
       "mandatory": true,
       "planned_commit": "C18",
       "evidence_path": "docs/evidence/C18.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F13",
@@ -170,7 +170,7 @@
       "mandatory": true,
       "planned_commit": "C19",
       "evidence_path": "docs/evidence/C19.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F14",
@@ -179,7 +179,7 @@
       "mandatory": true,
       "planned_commit": "C20",
       "evidence_path": "docs/evidence/C20.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F15",
@@ -188,7 +188,7 @@
       "mandatory": true,
       "planned_commit": "C21",
       "evidence_path": "docs/evidence/C21.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "F16",
@@ -269,7 +269,7 @@
       "mandatory": true,
       "planned_commit": "C30",
       "evidence_path": "docs/evidence/C30.json",
-      "status": "unimplemented"
+      "status": "verified"
     },
     {
       "id": "N31",
