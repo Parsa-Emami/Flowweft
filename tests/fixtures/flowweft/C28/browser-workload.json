@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "The local benchmark generator supplies the same original synthetic CSV bytes to the browser. No captured traffic or personal data is used.",
+  "target": {
+    "row_count": 10000,
+    "source_bytes": 670093,
+    "input_digest_sha256": "6c3a02ec595b59f9e66ff3aa7e16ed25ab9a49564bdb1d27455f993dd5b27494",
+    "http_status": 200
+  },
+  "over_limit": {
+    "row_count": 10001,
+    "source_bytes": 670160,
+    "input_digest_sha256": "76da60c9cc7c7dc4b5ae777dc3f85b502edfabe5d5561ae29f592f687db9598d",
+    "http_status": 422,
+    "error_code": "INVALID_CONTRACT"
+  },
+  "recovery": {
+    "row_count": 3,
+    "source_bytes": 294,
+    "input_digest_sha256": "640ec1baaa461b39c1c839acd892460159df7ae730ab600926d7913a9dd8232e",
+    "http_status": 200
+  }
+}
