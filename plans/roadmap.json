@@ -2935,7 +2935,7 @@
       "id": "C32",
       "stage": "public-release",
       "title": "feat(network): harden local launch and optional private hosting",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C31"
       ],
@@ -3804,5 +3804,5 @@
   ],
   "updated": "2026-12-27",
   "delivery_contract": "clone-to-run-oss-v1",
-  "status": "C01-C31 verified on Linux. C32-C40 remain open."
+  "status": "C01-C32 verified for the Linux owner workflow. C33-C40 remain open."
 }
