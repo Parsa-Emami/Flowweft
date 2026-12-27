@@ -231,10 +231,12 @@
     },
     {
       "id": "C26",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C26.json"
+      ],
+      "source_identity": "sha256:747fb923bfe3672177145c62575d2311a799ae17e0e55a28ba14f29fccead1ae",
+      "notes": "C26 verified locally with 20 recovery tests among 442 Python tests, 41 web tests, 6 contract tests, 15 browser checks and a clean clone. Child file limits and the Linux full device bounded disk pressure."
     },
     {
       "id": "C27",

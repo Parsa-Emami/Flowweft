@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-27",
+  "commit_id": "C26",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Local F20 recovery tests on two synthetic batches through Parquet storage, DuckDB, feature extraction, statistical detection and the private ASGI read endpoint.",
+  "implementation_commit": "c52ffa6b26b824135b62a17622d4cceb36c54c16",
+  "local_implementation_commit": "645f3d99d06b9e6acc4e41892b5f5955104c6e77",
+  "source_tree": "f16f518d26e4becfc0516286b3ea738fdb326607",
+  "source_identity": "sha256:747fb923bfe3672177145c62575d2311a799ae17e0e55a28ba14f29fccead1ae",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "playwright": "1.64.1",
+    "chromium": "158.0.8127.0"
+  },
+  "hardware": "Linux x86_64. The kernel supplied RLIMIT_FSIZE and /dev/full. The C28 resource profile remains unmeasured.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C26/README.md",
+        "bytes": 1279,
+        "sha256": "7136d99aacf633f46da285a20504cd631d71084883c210a7afe303970ec0e61f"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C26/cases.json",
+        "bytes": 2678,
+        "sha256": "f674a6bfdd0d8ff17f0975e35c6061392c235fcbf5ea7bc223af9bfe4886d966"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C26/initial.csv",
+        "bytes": 594,
+        "sha256": "9b850fd0c3ebccd919b42b19f3040002b81077e9125ec55450b7110251a7af89"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C26/next.csv",
+        "bytes": 361,
+        "sha256": "478a0c4a1a68f67101ec800fc03e8d1891c64d0e035127458f705f61ee0440e5"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "Validated 40 detailed tasks, resources, references and progress; no runtime capability inferred."
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": "Checked historical records and exact local implementation tree."
+    },
+    {
+      "command": "python3 scripts/validate_repo.py",
+      "exit_code": 0,
+      "output": "Checked 138 JSON files and repository contract invariants."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/engineering -p 'test_*.py' -v",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "python3 scripts/plan.py validate",
+      "exit_code": 0,
+      "output": "PLAN VALIDATION PASSED — 40 intents, coverage and progress checked; no application runtime tests performed"
+    },
+    {
+      "command": "npm run verify:resources",
+      "exit_code": 0,
+      "output": "RESOURCE LOCK VALID"
+    },
+    {
+      "command": "npm run verify:engine-lock",
+      "exit_code": 0,
+      "output": "ENGINE LOCK VALID"
+    },
+    {
+      "command": "uv lock --check",
+      "exit_code": 0,
+      "output": "Resolved 23 packages in 7ms"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "✓ built in 439ms"
+    },
+    {
+      "command": "npm run doctor",
+      "exit_code": 0,
+      "output": "Prerequisites, lock, built assets and engine dependencies passed. Core readiness remains false."
+    },
+    {
+      "command": "uv run --frozen python -m pytest tests/test_recovery.py -q",
+      "exit_code": 0,
+      "output": "20 passed in 12.92s"
+    },
+    {
+      "command": "uv run --frozen python -m pytest",
+      "exit_code": 0,
+      "output": "442 passed, 4 warnings in 64.91s (0:01:04)"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "output": "442 passed, 4 warnings in 77.45s (0:01:17)"
+    },
+    {
+      "command": "npm run test:contracts",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "npm run test:runtime-evidence",
+      "exit_code": 0,
+      "output": "3 passed"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "41 passed"
+    },
+    {
+      "command": "npm run test:browser -- --workers=2",
+      "exit_code": 0,
+      "output": "15 passed (20.0s)"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "output": "real git clone -> npm run setup -> supervised web+engine -> clean shutdown"
+    },
+    {
+      "command": "uv run --frozen python -c 'import sys, json, tempfile\nfrom pathlib import Path\nsys.path.insert(0, \"tests\")\nfrom test_recovery import WS, ParquetStore, LocalAuthority, commit, check_snapshot\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    store = ParquetStore(root, WS, LocalAuthority())\n    for rev, batch in enumerate((\"initial\", \"next\"), 1):\n        commit(store, batch)\n        facts, analysis = check_snapshot(root, rev)\n        print(json.dumps(dict(revision=rev, partition_ids=facts[\"partition_ids\"], observed=facts[\"rows\"][0], evaluated_count=analysis[\"evaluated_count\"], findings=sorted(int(row[\"observed_measurement\"]) for row in analysis[\"findings\"]), inference_sha256=analysis[\"inference_sha256\"])))'",
+      "exit_code": 0,
+      "output": "Two independent temporary stores produced identical snapshots. See verified_snapshots."
+    }
+  ],
+  "results": {
+    "python_tests": 442,
+    "phase_tests": 20,
+    "phase_test_path": "tests/test_recovery.py",
+    "browser_tests": 15,
+    "phase_browser_tests": 0,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "core_ready": false,
+    "verified_snapshots": [
+      {
+        "revision": 1,
+        "partition_ids": [
+          "c1b7b09ceff44799f5fe544b2f5ce89b3edd3b9df30be8ba4a6d4914206d8f6e"
+        ],
+        "observed": {
+          "flow_count": 6,
+          "orig_bytes": "590",
+          "resp_bytes": "0"
+        },
+        "evaluated_count": 1,
+        "findings": [],
+        "inference_sha256": "dd3bf6aef228a60841b8897282ff37db083b8224e5e3cc51598976e2c5d9213e"
+      },
+      {
+        "revision": 2,
+        "partition_ids": [
+          "c1b7b09ceff44799f5fe544b2f5ce89b3edd3b9df30be8ba4a6d4914206d8f6e",
+          "eb932c93f00911704dab2e6a9cc51b06c4a8d35fbd0fb476b186a345e8c4e2fc"
+        ],
+        "observed": {
+          "flow_count": 9,
+          "orig_bytes": "1821",
+          "resp_bytes": "0"
+        },
+        "evaluated_count": 4,
+        "findings": [
+          116,
+          1000
+        ],
+        "inference_sha256": "4d2ea5ce33adfa05cdde828707a545d1319e583405593baad55b157c99a088f8"
+      }
+    ],
+    "sigkill_restart_revisions": {
+      "after_partition_sync": 1,
+      "after_blobs_sync": 1,
+      "before_manifest_replace": 1,
+      "after_manifest_replace": 2,
+      "after_manifest_sync": 2
+    },
+    "pressure_cases": {
+      "limit-source": {
+        "revision": 1,
+        "errno": "EFBIG",
+        "limit_bytes": 31
+      },
+      "limit-result": {
+        "revision": 1,
+        "errno": "EFBIG",
+        "limit_bytes": 1024
+      },
+      "limit-partition": {
+        "revision": 1,
+        "errno": "EFBIG",
+        "limit_bytes": 4096
+      },
+      "limit-manifest": {
+        "revision": 1,
+        "errno": "EFBIG",
+        "limit_bytes": 31
+      },
+      "full-before-publish": {
+        "revision": 1,
+        "errno": "ENOSPC",
+        "limit_bytes": null
+      },
+      "full-after-sync": {
+        "revision": 2,
+        "errno": "ENOSPC",
+        "limit_bytes": null
+      }
+    },
+    "corruption_per_partition": [
+      "missing",
+      "truncated",
+      "bit-flip",
+      "wrong-partition"
+    ],
+    "observations": [
+      "A real SIGKILL terminated five child writers without receipts. Restart read revision 1 before manifest replacement and revision 2 after replacement.",
+      "Four child-only file limits left short source, result, Parquet or manifest stages and produced EFBIG. The Linux full device returned ENOSPC at two checkpoints. All six writers exited with STORAGE_FULL and empty stdout.",
+      "Recovery removed unreferenced files. All eleven interrupted operations recovered the expected whole revision. Retry and replay ended with exactly two partitions and nine distinct observations. Further replay preserved the manifest bytes, DuckDB totals and inference.",
+      "Missing, shortened, bit-flipped and substituted Parquet bytes on either partition returned STORAGE_CORRUPT through recovery, query, feature extraction, detection and replay. Private summary and findings returned HTTP 422 with no items. Mismatched revisions returned HTTP 409.",
+      "The private read API kept observed totals and statistical findings separate. The added flows changed the observed total from 590 to 1821 bytes. Only the 116 and 1000 byte measurements exceeded the historical threshold."
+    ]
+  },
+  "limitations": [
+    "Process termination tests do not simulate power loss. File limits apply per child and per file. The Linux full device was used at trusted checkpoints. No filesystem was filled or physical quota exhausted.",
+    "The synthetic measurements demonstrate recovery and classification semantics only. The private endpoint was exercised in process. The existing browser suite used WEB_TEST_CHROMIUM with Chromium 158.",
+    "The full Python suite emitted four existing warnings about fork in tests/test_storage.py. No hosted CI, production benchmark or release is claimed."
+  ],
+  "next_task": "C27"
+}
