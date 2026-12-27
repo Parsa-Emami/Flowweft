@@ -2349,7 +2349,7 @@
       "id": "C26",
       "stage": "domain",
       "title": "test(recovery): exercise partition corruption and disk pressure",
-      "status": "in_progress",
+      "status": "verified",
       "depends_on": [
         "C25"
       ],

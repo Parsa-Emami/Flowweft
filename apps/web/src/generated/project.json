@@ -322,7 +322,7 @@
       "id": "C26",
       "title": "test(recovery): exercise partition corruption and disk pressure",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Corrupt partition, full disk and process kill do not yield silently successful analysis."
       ],
