@@ -1,29 +1,31 @@
-import { cp, mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+// SPDX-License-Identifier: Apache-2.0
+import { cp, lstat, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-const output = 'dist/release';
-await rm(output, { recursive: true, force: true }); await mkdir(output, { recursive: true });
-await cp('dist/web', output + '/web', { recursive: true });
-await cp('scripts/serve-web.mjs', output + '/scripts/serve-web.mjs');
-await cp('apps/web/src/lib/runtime-config.mjs', output + '/apps/web/src/lib/runtime-config.mjs');
-await cp('apps/web/src/lib/local-readiness.mjs', output + '/apps/web/src/lib/local-readiness.mjs');
-await cp('ops/web', output + '/ops/web', { recursive: true });
-await cp('LICENSE', output + '/LICENSE');
-await cp('NOTICE', output + '/NOTICE');
-await cp('docs/engineering/WEB_RUNBOOK.md', output + '/README.md');
-let source;
-try { source = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { throw new Error('Package from a git checkout so provenance is explicit.'); }
-const dirty = execFileSync('git', ['status', '--porcelain', '--untracked-files=normal'], { encoding: 'utf8' }).trim() !== '';
-if (dirty) throw new Error('Refusing to package from a dirty source tree. Commit generated source artifacts and rerun the release check.');
-await writeFile(output + '/release.json', JSON.stringify({ sourceCommit: source, dirty, scope: 'web-foundation', engineReady: false }, null, 2) + '\n');
-const files = [];
-async function walk(path, prefix = '') {
-  for (const entry of (await readdir(path, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
-    const name = prefix + entry.name;
-    if (entry.isDirectory()) await walk(join(path, entry.name), name + '/');
-    else files.push(createHash('sha256').update(await readFile(join(path, entry.name))).digest('hex') + '  ' + name);
-  }
+import { checksums, cleanRevision, json, regularFiles, root, withWebBuild } from './release-source.mjs';
+
+// Preserve the CI web-only layout and its explicit scope. It is never the product release.
+const revision = cleanRevision();
+const dist = join(root, 'dist');
+await mkdir(dist, { recursive: true });
+if (!(await lstat(dist)).isDirectory()) throw new Error('Expected a local dist directory.');
+const staged = await mkdtemp(join(dist, '.web-release-'));
+try {
+  await withWebBuild(revision, async ({ source, web }) => {
+    await cp(web, join(staged, 'web'), { recursive: true });
+    for (const name of ['scripts/serve-web.mjs', 'apps/web/src/lib/runtime-config.mjs',
+      'apps/web/src/lib/local-readiness.mjs', 'ops/web', 'LICENSE', 'NOTICE']) {
+      await cp(join(source, name), join(staged, name), { recursive: true });
+    }
+    await cp(join(source, 'docs/engineering/WEB_RUNBOOK.md'), join(staged, 'README.md'));
+    await writeFile(join(staged, 'release.json'), json({
+      sourceCommit: revision.source_commit, dirty: false, scope: 'web-foundation', engineReady: false,
+    }));
+    await writeFile(join(staged, 'SHA256SUMS.txt'), checksums(await regularFiles(staged)));
+  });
+  const output = join(dist, 'release');
+  await rm(output, { recursive: true, force: true });
+  await rename(staged, output);
+} finally {
+  await rm(staged, { recursive: true, force: true });
 }
-await walk(output); await writeFile(output + '/SHA256SUMS.txt', files.join('\n') + '\n');
-console.log('Packaged web-only release; source dirty=' + dirty + '; engineReady=false');
+console.log('Packaged web-only release; source dirty=false; engineReady=false');

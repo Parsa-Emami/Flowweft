@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "Original synthetic release scenarios using the C01 rows and C30 history in the unpacked product.",
+  "observed": {"flow_count": 13, "orig_bytes": "2432", "resp_bytes": "8960"},
+  "statistical_findings": 1,
+  "bad_history": "fixture bytes changed before analysis\n",
+  "bad_history_error": "FIXTURE_HASH_MISMATCH",
+  "quota_bytes": 64,
+  "before_publish": "retain_previous",
+  "lost_ack": "reuse_published",
+  "integrity": "reject_altered_release"
+}

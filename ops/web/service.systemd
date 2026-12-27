@@ -1,5 +1,5 @@
 [Unit]
-Description=FlowWeft web application shell
+Description=FlowWeft web-only workspace (no engine or owner store)
 After=network.target
 
 [Service]
@@ -7,7 +7,8 @@ Type=simple
 User=flowweft-web
 Group=flowweft-web
 WorkingDirectory=/srv/flowweft/current
-ExecStart=/usr/bin/node scripts/serve-web.mjs --root web --port 4308 --config ops/web/runtime-config.json
+# Use the verified dist/release layout. Keep the engine upstream unset.
+ExecStart=/usr/bin/node scripts/serve-web.mjs --root web --port 4308 --config ops/web/runtime-config.json --host 127.0.0.1
 Restart=on-failure
 RestartSec=3
 TimeoutStopSec=15

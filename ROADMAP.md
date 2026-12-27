@@ -2,7 +2,7 @@
 
 [Forty detailed work cards](plans/COMMIT_ROADMAP.md): exact targets, work, dependencies, resources, negative tests, command availability, proof and rollback.
 
-- Current: web foundation only.
+- Current: the [C30 Linux workflow](docs/evidence/C30.json) is verified. Follow the [distribution guide](docs/release/ARTIFACTS.md) to prepare local release candidates.
 - C30: locally usable complete reference workflow/restart/restore on a clean supported host.
 - C40: complete verified and published open-source v1, installed from actual artifacts.
 
