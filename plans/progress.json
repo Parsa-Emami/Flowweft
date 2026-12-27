@@ -213,10 +213,12 @@
     },
     {
       "id": "C24",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C24.json"
+      ],
+      "source_identity": "sha256:890132d110e6248b20aeff63efdf2eeaa2f11988c8c2aa5939140bc197cb9a5b",
+      "notes": "Auditable workspace retirement verified on the implementation tree. All four workflows passed, including 391 Python tests (17 for C24), 15 existing browser checks and a clean clone."
     },
     {
       "id": "C25",

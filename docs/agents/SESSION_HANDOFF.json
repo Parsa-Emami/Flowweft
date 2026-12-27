@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-27",
-  "base_commit": "a28dd13f6233c202eebc5c80a6b98c9f25bb267a",
-  "scope": "C23 verification of pseudonymous report export",
+  "base_commit": "f27494e5b4bd73092b3647ec79bef324565b345b",
+  "scope": "C24 verification of auditable workspace retirement",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -26,7 +26,8 @@
     "C20",
     "C21",
     "C22",
-    "C23"
+    "C23",
+    "C24"
   ],
   "commands": [
     "npm run validate:plan",
@@ -35,19 +36,19 @@
     "npm run test:clone",
     "uv run --frozen python -m pytest"
   ],
-  "validation_results": "All four implementation workflows passed. The engine ran 374 tests including 18 for C23. The 15 existing browser checks and clean clone passed. Local pytest confirmed 374 tests.",
+  "validation_results": "All four implementation workflows passed. The engine ran 391 tests including 17 for C24. The 15 existing browser checks and clean clone passed. Local pytest confirmed 391 tests.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C24",
+  "next_task": "C25",
   "next_command": "npm run plan -- next",
-  "continuation": "Verify the acceptance commit checks and merge PR #39 before advancing to C24. Pseudonymization preserves equality links and counters, so a recipient can correlate records. The projection carries no signature and cannot serve as proof of report acceptance.",
-  "implementation_commit": "c0745254d0a06d6373a40b736762f85a2c7c09fe",
-  "source_identity": "sha256:3addc22f484a60f358c04f0f800c51b2f9e9d5257f62b2016aae2f5ba1f96dc9",
+  "continuation": "Verify the acceptance commit checks and merge PR #40 before advancing to C25. Only an entire local workspace epoch can be retired. External copies, checkpoints and backups remain separate. ENOSPC was injected. Physical quota exhaustion and secure erasure were not measured.",
+  "implementation_commit": "9b7b8d9db748289b287648a1298dbd51d2537bc8",
+  "source_identity": "sha256:890132d110e6248b20aeff63efdf2eeaa2f11988c8c2aa5939140bc197cb9a5b",
   "changed_paths": [
     "apps/web/src/generated/project.json",
     "docs/agents/SESSION_HANDOFF.json",
-    "docs/architecture/PRIVACY_EXPORT.md",
-    "docs/evidence/C23.json",
+    "docs/architecture/RETENTION.md",
+    "docs/evidence/C24.json",
     "plans/progress.json",
     "plans/project-state.json",
     "plans/requirements.json",

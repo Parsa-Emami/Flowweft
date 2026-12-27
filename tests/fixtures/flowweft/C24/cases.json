@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "crash_points": [
+    [
+      "before_manifest_replace",
+      false
+    ],
+    [
+      "after_manifest_replace",
+      true
+    ],
+    [
+      "after_manifest_sync",
+      true
+    ],
+    [
+      "after_retention_unlink",
+      true
+    ],
+    [
+      "after_retention_cleanup_sync",
+      true
+    ]
+  ]
+}
