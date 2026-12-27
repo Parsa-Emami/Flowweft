@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-27",
-  "base_commit": "740bafef2f3dca373fe52128d44238d7e2a047c2",
-  "scope": "C22 verification of reproducible signed private reports",
+  "base_commit": "a28dd13f6233c202eebc5c80a6b98c9f25bb267a",
+  "scope": "C23 verification of pseudonymous report export",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -25,7 +25,8 @@
     "C19",
     "C20",
     "C21",
-    "C22"
+    "C22",
+    "C23"
   ],
   "commands": [
     "npm run validate:plan",
@@ -34,18 +35,19 @@
     "npm run test:clone",
     "uv run --frozen python -m pytest"
   ],
-  "validation_results": "All four implementation workflows passed. The engine ran 356 tests including 22 for C22. The 15 existing browser checks and clean clone passed. Local pytest confirmed 356 tests.",
+  "validation_results": "All four implementation workflows passed. The engine ran 374 tests including 18 for C23. The 15 existing browser checks and clean clone passed. Local pytest confirmed 374 tests.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C23",
+  "next_task": "C24",
   "next_command": "npm run plan -- next",
-  "continuation": "Verify the acceptance commit checks and merge PR #38 before advancing to C23. Private local report including source bytes and addresses. The tests cover process interruption. They do not establish power-loss durability, key rotation or secure erasure.",
-  "source_identity": "sha256:08ac9aa44667f0c3fa97770255d9cffb816cae7eb1ec7be1847fcd4705a3d08c",
+  "continuation": "Verify the acceptance commit checks and merge PR #39 before advancing to C24. Pseudonymization preserves equality links and counters, so a recipient can correlate records. The projection carries no signature and cannot serve as proof of report acceptance.",
+  "implementation_commit": "c0745254d0a06d6373a40b736762f85a2c7c09fe",
+  "source_identity": "sha256:3addc22f484a60f358c04f0f800c51b2f9e9d5257f62b2016aae2f5ba1f96dc9",
   "changed_paths": [
     "apps/web/src/generated/project.json",
     "docs/agents/SESSION_HANDOFF.json",
-    "docs/architecture/REPORT_BUNDLES.md",
-    "docs/evidence/C22.json",
+    "docs/architecture/PRIVACY_EXPORT.md",
+    "docs/evidence/C23.json",
     "plans/progress.json",
     "plans/project-state.json",
     "plans/requirements.json",

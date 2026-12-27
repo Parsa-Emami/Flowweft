@@ -204,10 +204,12 @@
     },
     {
       "id": "C23",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C23.json"
+      ],
+      "source_identity": "sha256:3addc22f484a60f358c04f0f800c51b2f9e9d5257f62b2016aae2f5ba1f96dc9",
+      "notes": "Pseudonymous report export verified on the implementation tree. All four workflows passed, including 374 Python tests (18 for C23), 15 existing browser checks and a clean clone."
     },
     {
       "id": "C24",
