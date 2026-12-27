@@ -195,10 +195,12 @@
     },
     {
       "id": "C22",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C22.json"
+      ],
+      "source_identity": "sha256:08ac9aa44667f0c3fa97770255d9cffb816cae7eb1ec7be1847fcd4705a3d08c",
+      "notes": "Reproducible signed private reports verified on the implementation tree. All four workflows passed, including 356 Python tests (22 for C22), 15 existing browser checks and a clean clone."
     },
     {
       "id": "C23",
