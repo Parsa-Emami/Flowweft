@@ -2441,7 +2441,7 @@
       "id": "C27",
       "stage": "private-release",
       "title": "test(security): prove project abuse and authorization boundaries",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C26"
       ],

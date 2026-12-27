@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "date": "2026-12-27",
+  "commit_id": "C27",
+  "passed": true,
+  "planning_template": false,
+  "scope": "Single-owner local application. Synthetic CSV, real Parquet and DuckDB, durable grants, local gateway and Chromium.",
+  "implementation_commit": "54a2ef982fa161c13fb911233a5bafa5df28568b",
+  "local_implementation_commit": "dc6b8994cee0f44cdc657803e8e32451f8a72c24",
+  "source_tree": "7e9dfca3d87e48e03810ba2370b087aabdb51853",
+  "source_identity": "sha256:b5f959db5040703941377542e8d1ddc11401a97940e0baf349a5191807f2156c",
+  "versions": {
+    "python": "3.15.3",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "uv": "0.13.13",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "playwright": "1.64.1",
+    "chromium": "158.0.8127.0"
+  },
+  "hardware": "Linux x86_64. Private temporary directories on the local test filesystem. Resource limits are a separate C28 task.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C27/browser-cases.json",
+        "bytes": 725,
+        "sha256": "9b293be4b073e7d5893242b9f1c93b7a126d59dca3e63b58504a1dd815068685"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C27/browser-descriptor.json",
+        "bytes": 825,
+        "sha256": "77eaa6c0f7b3c4affb0c43f5d88b60c19f5cb31744c64eb964c857dbea0274a9"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C27/browser.csv",
+        "bytes": 573,
+        "sha256": "acdad12642e073e3dfb0b0a250b4cf824f4fe8947d7a3c982036ac4551b1365d"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C27/cases.json",
+        "bytes": 2307,
+        "sha256": "aea11261e1b643e516514aba139387997c6a730774d0d35fccd00ed03238682f"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C27/surfaces.json",
+        "bytes": 412,
+        "sha256": "1ebf5953e669cac98f2560c58ea95cfabdd682bf2fcfe48e7a8a47103778f84d"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "Validated 40 detailed tasks, resources, references and progress; no runtime capability inferred."
+    },
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": "Checked historical records and exact local implementation tree."
+    },
+    {
+      "command": "python3 scripts/validate_repo.py",
+      "exit_code": 0,
+      "output": "Checked 143 JSON files and repository contract invariants."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests/engineering -p 'test_*.py' -v",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "python3 scripts/plan.py validate",
+      "exit_code": 0,
+      "output": "PLAN VALIDATION PASSED — 40 intents, coverage and progress checked; no application runtime tests performed"
+    },
+    {
+      "command": "npm run verify:resources",
+      "exit_code": 0,
+      "output": "RESOURCE LOCK VALID"
+    },
+    {
+      "command": "npm run verify:engine-lock",
+      "exit_code": 0,
+      "output": "ENGINE LOCK VALID"
+    },
+    {
+      "command": "uv lock --check",
+      "exit_code": 0,
+      "output": "Resolved 23 packages in 1ms"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "✓ built in 205ms"
+    },
+    {
+      "command": "npm run doctor",
+      "exit_code": 0,
+      "output": "Prerequisites, lock, built assets and engine dependencies passed. Core readiness remains false."
+    },
+    {
+      "command": "uv run --frozen python -m pytest tests/test_security.py -q",
+      "exit_code": 0,
+      "output": "17 passed in 0.53s"
+    },
+    {
+      "command": "uv run --frozen python -m pytest",
+      "exit_code": 0,
+      "output": "460 passed, 4 warnings in 48.92s"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "output": "460 passed, 4 warnings in 42.85s"
+    },
+    {
+      "command": "npm run test:contracts",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "npm run test:runtime-evidence",
+      "exit_code": 0,
+      "output": "3 passed"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "42 passed"
+    },
+    {
+      "command": "npm run test:browser -- --workers=2",
+      "exit_code": 0,
+      "output": "17 passed (21.0s)"
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "output": "real git clone -> npm run setup -> supervised web+engine -> clean shutdown"
+    },
+    {
+      "command": "uv run --frozen python scripts/record_runtime_evidence.py",
+      "exit_code": 0,
+      "output": "Matched the implementation tree, source, fixtures and all required engine outcomes."
+    }
+  ],
+  "results": {
+    "python_tests": 460,
+    "phase_tests": 18,
+    "phase_test_paths": [
+      "tests/test_security.py",
+      "tests/test_engine_runtime.py::test_c27_documented_engine_operations_have_a_reviewed_access_class"
+    ],
+    "browser_tests": 17,
+    "phase_browser_tests": 2,
+    "node_tests": 42,
+    "phase_gateway_tests": 1,
+    "clean_clone": "PASS",
+    "source_integrity": "PASS",
+    "core_ready": false,
+    "request_classes": {
+      "schema_version": 1,
+      "license": "CC0-1.0",
+      "public_get": [
+        "/healthz",
+        "/readyz",
+        "/api/v1/health",
+        "/api/v1/version"
+      ],
+      "preview_post": [
+        "/api/v1/contracts/validate",
+        "/api/v1/import/schema",
+        "/api/v1/import/upload",
+        "/api/v1/import/normalize",
+        "/api/v1/import/identity",
+        "/api/v1/import/readiness"
+      ],
+      "grant_post": [
+        "/api/v1/storage/demo/commit",
+        "/api/v1/private/read"
+      ]
+    },
+    "observations": [
+      "The in-process schema matched four read-only status operations, six previews and two grant routes. Each of the eight POST paths returned the expected method, query, origin and no-engine failures. The two grant paths also rejected a missing origin.",
+      "Eight denied commits left empty directories. Valid ingestion produced seven observations. Single-use access stayed bound to the owner, operation and scope. Denial and read-only views left the underlying observation and label snapshots unchanged.",
+      "The 130-byte observation carried only the synthetic analyst classification. The 240-byte observation carried a statistical finding. Neither changed the 870-byte total.",
+      "Chromium displayed the literal column name as text. A changed CSV cleared the earlier preview and returned 422. Missing objects returned 404, a stale revision returned 409 and reused, revoked or unrelated grants returned 403 with no stale view."
+    ]
+  },
+  "limitations": [
+    "Checks cover documented local operations and synthetic fixtures. A process running as the owner and a compromised host are outside the profile.",
+    "Chromium ran via WEB_TEST_CHROMIUM. Pytest emitted four existing fork warnings in tests/test_storage.py. Hosted execution and production approval are separate."
+  ],
+  "next_task": "C28"
+}

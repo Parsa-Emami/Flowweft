@@ -1,6 +1,6 @@
 {
   "project": "FlowWeft",
-  "reviewed_commit": "c52ffa6b26b824135b62a17622d4cceb36c54c16",
+  "reviewed_commit": "54a2ef982fa161c13fb911233a5bafa5df28568b",
   "readiness": "ENGINE_RUNTIME_SMOKE",
   "core_ready": false,
   "implemented": [
@@ -33,10 +33,11 @@
     "C23 verified. The local CLI verifies and reproduces a private bundle before exporting a closed projection. A separate workspace-scoped key preserves joins across observations, derived features and findings.",
     "C24 verified. An explicit owner action retires a complete workspace epoch under the writer lock. A durable terminal manifest replaces the active one before cleanup. Recovery returns the same audit receipt.",
     "C25 locally verified held-out baseline evaluation with disjoint time and session groups, exact aggregate metrics and explicit data limitations.",
-    "C26 locally verified crash recovery, replay, bounded disk failures and rejection of corrupt partitions by engine and private API readers."
+    "C26 locally verified crash recovery, replay, bounded disk failures and rejection of corrupt partitions by engine and private API readers.",
+    "C27 verified the documented local operations, grant scope, input rendering and separation of observations from derived results on a synthetic batch."
   ],
   "engine": "local runtime smoke implemented; domain workflow not implemented",
-  "next_task": "C27",
+  "next_task": "C28",
   "next_command": "npm run plan -- next",
   "full_product_endpoint": "C30 locally usable; C40 full published OSS v1"
 }
