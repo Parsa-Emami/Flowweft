@@ -274,7 +274,7 @@
       "id": "C22",
       "title": "feat(export): create reproducible report bundles",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Bundle includes source hashes, mappings, schema, detector version and limitations."
       ],
@@ -286,7 +286,7 @@
       "id": "C23",
       "title": "feat(privacy): redact addresses with documented join semantics",
       "stage": "domain",
-      "status": "in_progress",
+      "status": "verified",
       "acceptance": [
         "Export supports pseudonymous stable joins with secret mapping excluded."
       ],

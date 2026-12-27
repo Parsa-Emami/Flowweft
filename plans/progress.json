@@ -195,17 +195,21 @@
     },
     {
       "id": "C22",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "Candidate: canonical source-bearing private report, real offline reproduction, pinned Ed25519 trust, time validity, separate monotonic atomic acceptance and CLI. C21 merged; C22 exact CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C22.json"
+      ],
+      "source_identity": "sha256:08ac9aa44667f0c3fa97770255d9cffb816cae7eb1ec7be1847fcd4705a3d08c",
+      "notes": "Reproducible signed private reports verified on the implementation tree. All four workflows passed, including 356 Python tests (22 for C22), 15 existing browser checks and a clean clone."
     },
     {
       "id": "C23",
-      "status": "in_progress",
-      "evidence": [],
-      "source_identity": null,
-      "notes": "C23 candidate committed: closed pseudonymous projection of authenticated, reproduced C22 reports; 18 test cases; stacked on C22 PR #38, whose original head CI passed 4/4. Formal C22 evidence and merge and C23 CI pending."
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C23.json"
+      ],
+      "source_identity": "sha256:3addc22f484a60f358c04f0f800c51b2f9e9d5257f62b2016aae2f5ba1f96dc9",
+      "notes": "Pseudonymous report export verified on the implementation tree. All four workflows passed, including 374 Python tests (18 for C23), 15 existing browser checks and a clean clone."
     },
     {
       "id": "C24",
