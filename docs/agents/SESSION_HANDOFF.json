@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-27",
-  "base_commit": "c52ffa6b26b824135b62a17622d4cceb36c54c16",
-  "scope": "C26 local acceptance of F20",
+  "base_commit": "54a2ef982fa161c13fb911233a5bafa5df28568b",
+  "scope": "C27 local authorization and input handling",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -29,7 +29,8 @@
     "C23",
     "C24",
     "C25",
-    "C26"
+    "C26",
+    "C27"
   ],
   "commands": [
     "npm run validate:plan",
@@ -42,7 +43,7 @@
     "uv lock --check",
     "npm run build",
     "npm run doctor",
-    "uv run --frozen python -m pytest tests/test_recovery.py -q",
+    "uv run --frozen python -m pytest tests/test_security.py -q",
     "uv run --frozen python -m pytest",
     "npm run test:runtime",
     "npm run test:contracts",
@@ -50,29 +51,33 @@
     "npm test",
     "npm run test:browser -- --workers=2",
     "npm run test:clone",
-    "uv run --frozen python -c 'import sys, json, tempfile\nfrom pathlib import Path\nsys.path.insert(0, \"tests\")\nfrom test_recovery import WS, ParquetStore, LocalAuthority, commit, check_snapshot\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    store = ParquetStore(root, WS, LocalAuthority())\n    for rev, batch in enumerate((\"initial\", \"next\"), 1):\n        commit(store, batch)\n        facts, analysis = check_snapshot(root, rev)\n        print(json.dumps(dict(revision=rev, partition_ids=facts[\"partition_ids\"], observed=facts[\"rows\"][0], evaluated_count=analysis[\"evaluated_count\"], findings=sorted(int(row[\"observed_measurement\"]) for row in analysis[\"findings\"]), inference_sha256=analysis[\"inference_sha256\"])))'"
+    "uv run --frozen python scripts/record_runtime_evidence.py"
   ],
-  "validation_results": "All 20 recovery cases passed. Local totals were 442 Python, 41 web, 6 contract and 15 browser checks plus clean-clone verification.",
+  "validation_results": "All 460 Python tests, 42 web checks, 6 contract checks, 17 browser workflows and clean-clone verification passed locally.",
   "protected_paths_changed": [],
   "current_core_ready": false,
-  "next_task": "C27",
+  "next_task": "C28",
   "next_command": "npm run plan -- next",
-  "continuation": "Check the hosted acceptance commit before merging. The tests cover process death and bounded kernel errors. Power loss and filesystem-wide exhaustion remain unmeasured. Core readiness remains open.",
-  "source_identity": "sha256:747fb923bfe3672177145c62575d2311a799ae17e0e55a28ba14f29fccead1ae",
+  "continuation": "Verify hosted CI before merging. Scope is the documented single-owner application on loopback. Resource limits and core readiness remain open.",
+  "source_identity": "sha256:b5f959db5040703941377542e8d1ddc11401a97940e0baf349a5191807f2156c",
   "changed_paths": [
-    "apps/web/src/generated/project.json",
     "docs/agents/SESSION_HANDOFF.json",
-    "docs/evidence/C26.json",
-    "docs/evidence/batch-template.md",
+    "docs/evidence/C27.json",
+    "docs/security/THREAT_MODEL.md",
     "plans/progress.json",
     "plans/project-state.json",
     "plans/requirements.json",
     "plans/roadmap.json",
     "scripts/run_engine_tests.py",
-    "tests/fixtures/flowweft/C26/README.md",
-    "tests/fixtures/flowweft/C26/cases.json",
-    "tests/fixtures/flowweft/C26/initial.csv",
-    "tests/fixtures/flowweft/C26/next.csv",
-    "tests/test_recovery.py"
+    "tests/browser/security.spec.ts",
+    "tests/fixtures/flowweft/C27/browser-cases.json",
+    "tests/fixtures/flowweft/C27/browser-descriptor.json",
+    "tests/fixtures/flowweft/C27/browser.csv",
+    "tests/fixtures/flowweft/C27/cases.json",
+    "tests/fixtures/flowweft/C27/surfaces.json",
+    "tests/release/security-matrix.md",
+    "tests/test_engine_runtime.py",
+    "tests/test_security.py",
+    "tests/web/access-boundaries.test.mjs"
   ]
 }

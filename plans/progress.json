@@ -240,10 +240,12 @@
     },
     {
       "id": "C27",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C27.json"
+      ],
+      "source_identity": "sha256:b5f959db5040703941377542e8d1ddc11401a97940e0baf349a5191807f2156c",
+      "notes": "C27 verified locally. 17 owner tests, one route inventory, one web gateway matrix and two Chromium flows cover the local profile."
     },
     {
       "id": "C28",

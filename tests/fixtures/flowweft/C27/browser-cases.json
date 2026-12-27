@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "Original synthetic browser fixtures. Seven invented TCP observations use documentation addresses. The service header contains literal formatting text. No real traffic or identities.",
+  "window": {
+    "baseline_start": "2026-04-01T00:00:00.000Z",
+    "baseline_end": "2026-04-01T00:00:10.000Z",
+    "evaluation_end": "2026-04-01T00:00:20.000Z"
+  },
+  "summary": "7 flows · 870 origin bytes · 0 response bytes",
+  "finding": "240 observed bytes · statistical anomaly",
+  "negative": {
+    "import_error": "SOURCE_DIGEST_MISMATCH",
+    "missing_batch": "API_OBJECT_NOT_FOUND",
+    "stale_revision": "API_STALE_REVISION",
+    "denied": "ACCESS_DENIED"
+  }
+}
