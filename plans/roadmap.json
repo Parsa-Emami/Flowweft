@@ -3030,7 +3030,7 @@
       "id": "C33",
       "stage": "public-release",
       "title": "test(ux): verify keyboard mobile failures and compatible updates",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C32"
       ],
@@ -3802,7 +3802,7 @@
       ]
     }
   ],
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "delivery_contract": "clone-to-run-oss-v1",
-  "status": "C01-C32 verified for the Linux owner workflow. C33-C40 remain open."
+  "status": "C01-C33 verified for the Linux owner workflow. C34-C40 remain open."
 }
