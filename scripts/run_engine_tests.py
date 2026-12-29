@@ -75,7 +75,7 @@ MINIMUM = {
     "tests/test_local_workload.py": 20,
     "tests/test_operations_readiness.py": 25,
     "tests/test_clone_workflow.py": 6,
-    "tests/test_product_release.py": 4,
+    "tests/test_product_release.py": 5,
     "tests/test_network_boundaries.py": 1,
     "tests/test_previous_export.py": 1,
     "tests/test_provider_outage.py": 2,

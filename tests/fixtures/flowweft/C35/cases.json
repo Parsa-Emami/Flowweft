@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "Two C31 distributions built in a disposable Git checkout. The new synthetic CSV row extends the C01/C30 history outside the evaluation window. Two independent keys exist only in the test process.",
+  "stale": "STALE_OR_REPLAYED",
+  "missing": "VERIFICATION_FAILED",
+  "untrusted": "UNTRUSTED_KEY",
+  "signer": "SIGNATURE_REJECTED",
+  "expired": "EXPIRED_OR_FUTURE",
+  "floor": "BELOW_RELEASE_FLOOR",
+  "source": "WRONG_SOURCE",
+  "altered": "VERIFICATION_FAILED",
+  "acceptance": {
+    "revisions": [
+      1,
+      2,
+      3
+    ],
+    "last_workspace_revision": 6,
+    "statistical_findings": 1,
+    "observed": {
+      "flow_count": 14,
+      "orig_bytes": "2944",
+      "resp_bytes": "11008"
+    },
+    "update_sha256": "8dd6db3c6af005f1aac7accb2f58a2786486b4e9cc9073d283b1667cfb99b826"
+  }
+}
