@@ -14,6 +14,13 @@ from typing import Callable, Literal, TypedDict, cast
 
 MAX_DESCRIPTOR_BYTES = 65_536
 VALIDATION_SECONDS = 1.0
+_KEYWORDS = frozenset({
+    "$schema", "$id", "title", "type", "const", "enum", "properties",
+    "required", "additionalProperties", "minLength", "maxLength",
+    "pattern", "minimum", "maximum", "items", "maxItems",
+})
+_VALUE_TYPES = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}
+_INVALID_TEXT = re.compile(r"[\x00-\x1f\x7f\ud800-\udfff]")
 ROOT = Path(__file__).resolve().parents[1]
 INPUT_SCHEMA = json.loads((ROOT / "contracts/input.schema.json").read_text(encoding="utf-8"))
 RESULT_SCHEMAS = {
@@ -94,13 +101,10 @@ def _check(value: object, schema: dict, budget: Budget, mapping: bool = False) -
     """Validate the deliberately small, closed schema vocabulary used by v1."""
     budget.check()
     code: ErrorCode = "FLOW_SCHEMA_MAPPING_REQUIRED" if mapping else "INVALID_CONTRACT"
-    allowed = {"$schema", "$id", "title", "type", "const", "enum", "properties",
-               "required", "additionalProperties", "minLength", "maxLength",
-               "pattern", "minimum", "maximum", "items", "maxItems"}
-    if schema.keys() - allowed:
+    if not _KEYWORDS.issuperset(schema):
         raise RuntimeError("Unsupported contract schema keyword")
     kind = schema["type"]
-    expected = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}[kind]
+    expected = _VALUE_TYPES[kind]
     if type(value) is not expected:
         raise ContractError(code)
     if "const" in schema and value != schema["const"]:
@@ -127,7 +131,7 @@ def _check(value: object, schema: dict, budget: Budget, mapping: bool = False) -
         assert isinstance(value, str)
         if not schema.get("minLength", 0) <= len(value) <= schema.get("maxLength", 1_000_000):
             raise ContractError(code)
-        if any(0xD800 <= ord(ch) <= 0xDFFF or ord(ch) < 32 or ord(ch) == 127 for ch in value):
+        if _INVALID_TEXT.search(value):
             raise ContractError(code)
         if "pattern" in schema and re.fullmatch(schema["pattern"], value) is None:
             raise ContractError(code)

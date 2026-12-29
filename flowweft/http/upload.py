@@ -15,6 +15,7 @@ import hashlib
 import io
 import re
 import tempfile
+from threading import Event
 from time import monotonic
 from typing import BinaryIO, Literal, TypedDict
 
@@ -167,6 +168,29 @@ def inspect_staged(source: BinaryIO, descriptor: dict, budget: Budget,
     return count
 
 
+async def _inspect_upload(staged, descriptor, deadline, preview, readiness):
+    """Keep loopback health/version requests responsive during bounded parsing."""
+    stop = Event()
+
+    def inspect():
+        budget = Budget(deadline, cancelled=stop.is_set)
+        count = inspect_staged(staged, descriptor, budget, preview)
+        receipt = None
+        if isinstance(preview, BatchIdentity):
+            receipt = readiness_report(preview, count, budget) if readiness else preview.receipt(count, budget)
+        return count, receipt
+
+    worker = asyncio.create_task(asyncio.to_thread(inspect))
+    try:
+        return await asyncio.shield(worker)
+    except asyncio.CancelledError:
+        # Do not close the anonymous staging file or release the admission slot
+        # while a worker still has access to the staged bytes.
+        stop.set()
+        await asyncio.gather(worker, return_exceptions=True)
+        raise
+
+
 async def receive_upload(request: Request, descriptor: dict, *, normalize: bool = False, identify: bool = False, readiness: bool = False) -> UploadReceipt | dict:
     """Stream to a private anonymous/unlinked temporary file on Linux."""
     preview = BatchIdentity(descriptor) if identify or readiness else NormalizationPreview(descriptor) if normalize else None
@@ -194,10 +218,7 @@ async def receive_upload(request: Request, descriptor: dict, *, normalize: bool 
                 if digest.hexdigest() != descriptor["input_digest_sha256"]:
                     raise UploadError("SOURCE_DIGEST_MISMATCH")
                 staged.flush()
-                count = inspect_staged(staged, descriptor, Budget(deadline), preview)
-                # Complete identity result validation before the final deadline/disconnect check.
-                identity_receipt = (readiness_report(preview, count, Budget(deadline)) if readiness else
-                                    preview.receipt(count, Budget(deadline))) if isinstance(preview, BatchIdentity) else None
+                count, identity_receipt = await _inspect_upload(staged, descriptor, deadline, preview, readiness)
                 if await request.is_disconnected():
                     raise UploadError("CANCELLED")
                 if monotonic() >= deadline:

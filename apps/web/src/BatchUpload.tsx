@@ -10,6 +10,7 @@ export function BatchUpload({ available }: { available: boolean }) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string; rows?: PreviewRow[]; ids?: string[]; coverage?: CoverageView; quality?: QualityView } | null>(null);
   const current = useRef<AbortController | null>(null);
+  const sourcePicker = useRef<HTMLInputElement>(null);
   const generation = useRef(0);
   useEffect(() => () => { generation.current++; current.current?.abort(); }, []);
   function reset() {
@@ -17,9 +18,18 @@ export function BatchUpload({ available }: { available: boolean }) {
     current.current?.abort(); current.current = null;
     setBusy(false); setResult(null);
   }
+  function cancel() {
+    if (!current.current) return;
+    reset();
+    setResult({ ok: false, text: 'CANCELLED' });
+    sourcePicker.current?.focus();
+  }
   async function upload(normalize = false, identify = false, readiness = false) {
     if (!source || !descriptor || !available || current.current) return;
-    if (!source.size || source.size > maximum || descriptor.size > 6144) {
+    if (!source.size || !descriptor.size) {
+      setResult({ ok: false, text: !source.size ? 'EMPTY_SOURCE' : 'EMPTY_DESCRIPTOR' }); return;
+    }
+    if (source.size > maximum || descriptor.size > 6144) {
       setResult({ ok: false, text: 'SIZE_LIMIT_EXCEEDED' }); return;
     }
     const id = ++generation.current;
@@ -86,12 +96,13 @@ export function BatchUpload({ available }: { available: boolean }) {
       if (id === generation.current) { current.current = null; setBusy(false); }
     }
   }
-  return <section className="panel" aria-label="Bounded private upload">
+  return <section className="panel" aria-label="Bounded private upload"
+    onKeyDown={event => { if (event.key === 'Escape' && busy) cancel(); }}>
     <div className="eyebrow">C08 · private transfer</div>
     <h2>Verify a full flow source transfer</h2>
     <p>Select a CSV or Zeek source and its matching C04 descriptor containing the declared size, SHA-256, row count and explicit mapping. The local engine checks the streamed file; no persistent batch or external upload is created.</p>
     <label className="file-button">Choose full flow source
-      <input aria-label="Choose full flow source" type="file" accept=".csv,.log,.tsv,.txt"
+      <input ref={sourcePicker} aria-label="Choose full flow source" type="file" accept=".csv,.log,.tsv,.txt"
         onChange={event => { reset(); setSource(event.target.files?.[0] ?? null); event.target.value = ''; }}/>
     </label>
     <p className="muted">{source?.name ?? 'No source selected'} · Maximum 16 MiB</p>
@@ -106,7 +117,8 @@ export function BatchUpload({ available }: { available: boolean }) {
     {' '}<button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(); }}>Verify full transfer</button>
     {' '}<button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(true); }}>Preview normalized flows</button>
     {' '}<button type="button" disabled={!source || !descriptor || !available || busy} onClick={() => { void upload(false, true); }}>Preview unique flows</button>
-    {' '}{busy && <button type="button" onClick={() => { reset(); setResult({ ok: false, text: 'CANCELLED' }); }}>Cancel transfer</button>}
+    {' '}{busy && <button type="button" aria-keyshortcuts="Escape" onClick={cancel}
+      ref={button => { if (button && document.activeElement === document.body) button.focus(); }}>Cancel transfer</button>}
     {busy && <p role="status">Receiving and checking source…</p>}
     {result && <p role={result.ok ? 'status' : 'alert'} className={result.ok ? 'preview' : 'error'}>{result.text}</p>}
     {result?.quality && <Imports quality={result.quality}/>}

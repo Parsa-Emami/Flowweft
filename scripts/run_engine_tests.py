@@ -42,15 +42,17 @@ REQUIRED = {
     "tests/test_clone_workflow.py",
     "tests/test_product_release.py",
     "tests/test_network_boundaries.py",
+    "tests/test_previous_export.py",
+    "tests/test_provider_outage.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 8,
-    "tests/test_domain_contracts.py": 16,
-    "tests/test_storage.py": 15,
+    "tests/test_domain_contracts.py": 22,
+    "tests/test_storage.py": 17,
     "tests/test_storage_browser.py": 11,
     "tests/integration/test_provider_recovery.py": 5,
     "tests/test_schema.py": 15,
-    "tests/test_upload.py": 15,
+    "tests/test_upload.py": 17,
     "tests/test_normalize.py": 20,
     "tests/test_identity.py": 11,
     "tests/test_quarantine.py": 16,
@@ -75,6 +77,8 @@ MINIMUM = {
     "tests/test_clone_workflow.py": 6,
     "tests/test_product_release.py": 4,
     "tests/test_network_boundaries.py": 1,
+    "tests/test_previous_export.py": 1,
+    "tests/test_provider_outage.py": 2,
 }
 
 

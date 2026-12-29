@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "Frozen synthetic C01/C30 export from tests/clone_workflow.py prepare on the previous main revision. Only the disposable public test key is retained.",
+  "source_commit": "7638fb242dac9624befc0f42693e7df2f9f16d34",
+  "workspace_id": "ws-c01-synthetic",
+  "issued_at": 1798543243,
+  "public_key_der_hex": "302a300506032b6570032100cc24e0979b47b3a60205de42e17a25f9d44ac97914f0c788298d6c3610850edd",
+  "envelope_sha256": "0813c83696f3c8f36129663fda36cfcae1536933a9575fee69dd3bf71cea0b77",
+  "expected": {
+    "action": "prepare",
+    "feature_table_sha256": "2ca874ea15b711b86480bea6227b0f9c3e0f29e7bba0c0f034d05e66e6dee5f9",
+    "finding_count": 1,
+    "inference_sha256": "fe7e308245848037324c2cc8bccdd335050c51fccc04c71ff58d6e386d7e37d5",
+    "observed": {
+      "flow_count": 13,
+      "orig_bytes": "2432",
+      "resp_bytes": "8960"
+    },
+    "partition_count": 5,
+    "report_sha256": "12e1390980b47bede0fd0366275c33064fc301d7cfef51770ed070dd573f20c4",
+    "revision": 5,
+    "schema_version": 1,
+    "status": "complete"
+  },
+  "viewports": [
+    {
+      "width": 360,
+      "height": 800
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "errors": {
+    "empty_source": "EMPTY_SOURCE",
+    "empty_descriptor": "EMPTY_DESCRIPTOR",
+    "interrupted": "CANCELLED",
+    "provider_outage": "ENGINE_PROVIDER_UNAVAILABLE",
+    "replay": "REPORT_STALE_OR_REPLAYED",
+    "expired": "REPORT_EXPIRED_OR_FUTURE",
+    "modified": "REPORT_HASH_MISMATCH",
+    "wrong_key": "REPORT_UNTRUSTED_SIGNER"
+  }
+}

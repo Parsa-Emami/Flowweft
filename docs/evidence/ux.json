@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "commit_id": "C33",
+  "project": "FlowWeft",
+  "date": "2026-12-29",
+  "passed": true,
+  "planning_template": false,
+  "source_identity": "sha256:f1cfd7dba52cbeea8631bbbb89ceaadc6f84f89c4c705ad1392d0674223f7205",
+  "scope": "Keyboard import and private review in Linux Chromium, interrupted transfers, local provider failure and C32 export compatibility.",
+  "prior_revision": "7638fb242dac9624befc0f42693e7df2f9f16d34",
+  "fixtures": [
+    {
+      "path": "tests/fixtures/flowweft/C33/cases.json",
+      "license": "CC0-1.0",
+      "sha256": "3e81220770f3bc159ca84999c53eb87cf8448c07f56da847606a7441abed424f"
+    },
+    {
+      "path": "tests/fixtures/flowweft/C33/previous-report.json",
+      "license": "CC0-1.0",
+      "sha256": "0813c83696f3c8f36129663fda36cfcae1536933a9575fee69dd3bf71cea0b77"
+    }
+  ],
+  "versions": {
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "playwright": "1.64.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "local_chromium": "158.0.8127.0",
+    "ci_chromium": "156.0.8078.4"
+  },
+  "commands": [
+    {
+      "command": "uv run --frozen python -m pytest -q tests/test_storage.py tests/test_domain_contracts.py tests/test_local_workload.py tests/test_previous_export.py",
+      "exit_code": 0,
+      "output": "61 passed, including real 2,000-row ingestion and replay."
+    },
+    {
+      "command": "uv run --frozen python -m pytest -q tests/test_provider_outage.py",
+      "exit_code": 0,
+      "output": "2 passed with the installed DuckDB and PyArrow providers independently absent from isolated import trees."
+    },
+    {
+      "command": "uv run --frozen python -m pytest -q tests/test_upload.py tests/test_readiness.py tests/test_identity.py tests/test_normalize.py",
+      "exit_code": 0,
+      "output": "67 passed, including event loop responsiveness, interrupted parsing and joining before cleanup."
+    },
+    {
+      "command": "npm run test:browser -- workload.spec.ts workspace.spec.ts full-workflow-accessibility --workers=2",
+      "exit_code": 0,
+      "output": "5 passed (48.3s)"
+    },
+    {
+      "command": "npm run test:journey",
+      "exit_code": 0,
+      "output": "1 passed (2.8m). All four C30 checkpoints passed."
+    }
+  ],
+  "earlier_revision": {
+    "commit": "8aaac835a9e2596b8fc7c001f9ac16b36105caa4",
+    "browser": "Both keyboard scenarios passed at 360 and 1440 px locally on Chromium 158.0.8127.0. Hosted web workflow 52510455064 passed. Engine workflow 52510455035 failed a concurrent version check.",
+    "versions": {
+      "python": "3.15.3",
+      "uv": "0.13.13",
+      "node": "24.24.0",
+      "npm": "11.21.3",
+      "duckdb": "2.0.1",
+      "pyarrow": "26.0.1",
+      "playwright": "1.64.1"
+    },
+    "commands": [
+      {
+        "command": "npm run build",
+        "exit_code": 0,
+        "output": "TypeScript and Vite build passed."
+      },
+      {
+        "command": "uv run --frozen python -m pytest -q tests/test_previous_export.py",
+        "exit_code": 0,
+        "output": "1 passed. Verified report reproduction at historical test time, changed byte, wrong signer, incomplete evidence, expiry and replay."
+      }
+    ]
+  },
+  "implementation_commit": "b678bba136b51fc5d68926947845c54b098de2df",
+  "source_tree": "283c6802a2fcb9ae8654ebe367252fc7ca002bfc",
+  "viewports": [
+    {
+      "width": 360,
+      "height": 800
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "results": [
+    "Tab reached both file controls and the submit button. Empty source and descriptor submissions sent no request. Escape cancelled the pending upload and returned focus to the source picker.",
+    "An injected HTTP 503 cleared the preview before a successful retry against the running engine. Two isolated Python processes with DuckDB or PyArrow absent separately returned HTTP 503. Both providers were available in the original environment.",
+    "The owner workflow rejected the missing mapping with HTTP 422 and quarantined the invalid duration. It displayed the observed flows and one statistical inference separately. Clearing the table restored focus to the grant field.",
+    "At its original issue time the C32 report reproduced at revision 5 with the same feature and inference hashes. The verifier rejected an expired report and a mismatched public key. Replay, a single changed byte and a missing report left the accepted bytes unchanged."
+  ],
+  "full_verification": "docs/evidence/C33.json"
+}

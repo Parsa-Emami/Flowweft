@@ -296,10 +296,13 @@
     },
     {
       "id": "C33",
-      "status": "planned",
-      "evidence": [],
-      "source_identity": null,
-      "notes": ""
+      "status": "verified",
+      "evidence": [
+        "docs/evidence/C33.json",
+        "docs/evidence/ux.json"
+      ],
+      "source_identity": "sha256:f1cfd7dba52cbeea8631bbbb89ceaadc6f84f89c4c705ad1392d0674223f7205",
+      "notes": "Linux Chromium verified keyboard and table workflows at 360 and 1440 px, recovery, provider errors and a frozen C32 export."
     },
     {
       "id": "C34",

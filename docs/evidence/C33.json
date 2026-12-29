@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "commit_id": "C33",
+  "date": "2026-12-29",
+  "passed": true,
+  "planning_template": false,
+  "implementation_commit": "b678bba136b51fc5d68926947845c54b098de2df",
+  "ci_merge_commit": "362c091a012565e16f57e8eae8dc403718b470e5",
+  "source_tree": "283c6802a2fcb9ae8654ebe367252fc7ca002bfc",
+  "source_identity": "sha256:f1cfd7dba52cbeea8631bbbb89ceaadc6f84f89c4c705ad1392d0674223f7205",
+  "scope": "Keyboard import and private review in Linux Chromium, interrupted transfers, local provider failure and C32 export compatibility.",
+  "versions": {
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "playwright": "1.64.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "local_chromium": "158.0.8127.0",
+    "ci_chromium": "156.0.8078.4"
+  },
+  "hardware": "GitHub Actions ubuntu-26.04 x86_64 and a local Linux x86_64 checkout. Loopback owner profile with embedded DuckDB and Parquet. No new hardware capacity measurement.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "previous_revision": "7638fb242dac9624befc0f42693e7df2f9f16d34",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C33/cases.json",
+        "bytes": 1578,
+        "sha256": "3e81220770f3bc159ca84999c53eb87cf8448c07f56da847606a7441abed424f"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C33/previous-report.json",
+        "bytes": 42971,
+        "sha256": "0813c83696f3c8f36129663fda36cfcae1536933a9575fee69dd3bf71cea0b77"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/flows.csv",
+        "bytes": 383,
+        "sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/conn.log",
+        "bytes": 718,
+        "sha256": "382567b786c9eec05b7056fc51880ca2d741cdc3bad476af5a4e38ff6f23774e"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/reordered-duplicate.csv",
+        "bytes": 471,
+        "sha256": "1eb1411ee845968acc65c4d94432b3900cab48cfbbb4542155094e473247ba8f"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/invalid-mapping.csv",
+        "bytes": 192,
+        "sha256": "469027667eb2f142d340e621f390f373d14528c7a87064a231da200252635530"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/invalid-row.csv",
+        "bytes": 205,
+        "sha256": "328298abd1543021e6d97fb57931a73e6fc4745baba4c308498af393034af946"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/expected-output.json",
+        "bytes": 6053,
+        "sha256": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C04/positive.json",
+        "bytes": 810,
+        "sha256": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/cases.json",
+        "bytes": 1374,
+        "sha256": "5dc297743a53fa7355a3851d09d0cf375c08cf5a661a8a8ed4a530bd120e7995"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/history.csv",
+        "bytes": 988,
+        "sha256": "5e684758e23928bdf103a037cf35eca54aa39bd377e1389c00e77acfcfda2ef5"
+      }
+    ]
+  },
+  "workflows": {
+    "contracts": "https://github.com/Parsa-Emami/Flowweft/actions/runs/52511411523",
+    "plan-consistency": "https://github.com/Parsa-Emami/Flowweft/actions/runs/52511411535",
+    "engine-runtime": "https://github.com/Parsa-Emami/Flowweft/actions/runs/52511411584",
+    "web-foundation": "https://github.com/Parsa-Emami/Flowweft/actions/runs/52511411529"
+  },
+  "commands": [
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": "Matched the Git tree and source identity above before and after engine verification."
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "Validated 40 detailed tasks, resources, references and progress. No runtime capability inferred."
+    },
+    {
+      "command": "npm run check",
+      "exit_code": 0,
+      "output": "Resource and engine locks, plan, TypeScript build, web, contract and engine tests and doctor passed."
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "55 passed"
+    },
+    {
+      "command": "npm run test:contracts",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "uv run --frozen python -m pytest",
+      "exit_code": 0,
+      "output": "529 passed, 4 warnings in 71.42s (0:01:11)"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "output": "529 passed, 4 warnings in 83.04s (0:01:23) with discovery checks."
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "output": "24 passed (37.7s) in web-foundation and 24 passed (41.9s) in engine-runtime."
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "output": "Both jobs verified the same staged tree, real clone, setup, supervised launch and shutdown, and all four owner workflow checkpoints."
+    }
+  ],
+  "results": {
+    "node_tests": 55,
+    "contract_tests": 6,
+    "python_tests": 529,
+    "browser_tests": 24,
+    "public_release": false,
+    "clean_clone": {
+      "passed": true,
+      "stages": [
+        "C30_PREVIEWS_OK",
+        "C30_INTERRUPT_RECOVERY_OK",
+        "C30_RESTART_OK",
+        "C30_RESTORE_REPAIR_OK"
+      ]
+    },
+    "observations": [
+      "Tab reached both file controls and the submit button. Empty source and descriptor submissions sent no request. Escape cancelled the pending upload and returned focus to the source picker.",
+      "An injected HTTP 503 cleared the preview before a successful retry against the running engine. Two isolated Python processes with DuckDB or PyArrow absent separately returned HTTP 503. Both providers were available in the original environment.",
+      "The owner workflow rejected the missing mapping with HTTP 422 and quarantined the invalid duration. It displayed the observed flows and one statistical inference separately. Clearing the table restored focus to the grant field.",
+      "At its original issue time the C32 report reproduced at revision 5 with the same feature and inference hashes. The verifier rejected an expired report and a mismatched public key. Replay, a single changed byte and a missing report left the accepted bytes unchanged.",
+      "The version route stayed responsive during a concurrent upload. Cancelling a parse waited for the worker before closing its staging file. Recovery distinguished deadline and cancellation errors from corruption.",
+      "After interruption, restart, backup restore and damaged partition repair the checks reproduced the same digests across five partitions, 13 observations and one separate finding."
+    ],
+    "previous_export": {
+      "action": "prepare",
+      "feature_table_sha256": "2ca874ea15b711b86480bea6227b0f9c3e0f29e7bba0c0f034d05e66e6dee5f9",
+      "finding_count": 1,
+      "inference_sha256": "fe7e308245848037324c2cc8bccdd335050c51fccc04c71ff58d6e386d7e37d5",
+      "observed": {
+        "flow_count": 13,
+        "orig_bytes": "2432",
+        "resp_bytes": "8960"
+      },
+      "partition_count": 5,
+      "report_sha256": "12e1390980b47bede0fd0366275c33064fc301d7cfef51770ed070dd573f20c4",
+      "revision": 5,
+      "schema_version": 1,
+      "status": "complete"
+    },
+    "viewports": [
+      {
+        "width": 360,
+        "height": 800
+      },
+      {
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "focused_evidence": "docs/evidence/ux.json"
+  },
+  "limitations": [
+    "The browser simulated a 503 response. The independent missing-provider checks exercised the real engine in isolated import environments. Native file dialogs used Playwright file injection.",
+    "Four existing Python warnings refer to fork in multithreaded storage tests. Local runs under load previously timed out and packaging requires the pinned npm. The hosted suites above used the pinned dependencies.",
+    "The checks cover the Linux local owner profile and synthetic data. No public deployment, release signing or independently verified installation of a published artifact is claimed."
+  ],
+  "next_task": "C34"
+}

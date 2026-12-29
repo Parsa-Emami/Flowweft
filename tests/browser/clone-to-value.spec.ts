@@ -213,6 +213,10 @@ async function inspect(page: Page, owner: Owner, digests: Digests) {
   await expect(anomaly.getByText('Measurement: 2560 bytes; threshold: 1283 bytes; score: 1280')).toBeVisible();
   await expect(anomaly.getByText('Inference: ' + findings.items[0].inference_id)).toBeVisible();
   await expect(anomaly.getByText('source SHA-256 ' + source.sha256)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await panel.getByRole('button', { name: 'Clear private results' }).press('Enter');
+  await expect(panel.getByLabel('Private read grant')).toBeFocused();
+  await expect(table).toHaveCount(0);
 }
 
 test('C30 local browser and owner workflow survives interruption, restart and restore', async ({ page }) => {
@@ -221,6 +225,7 @@ test('C30 local browser and owner workflow survives interruption, restart and re
   const owner = { store: join(root, 'store'), grants: join(root, 'grants'), labels: join(root, 'labels') };
   const restored = { store: join(root, 'restored'), grants: join(root, 'restore-grants'), labels: join(root, 'restore-labels') };
   try {
+    await page.setViewportSize({ width: 1440, height: 900 });
     const digests = workflow(root, 'prepare')!;
     mkdirSync(owner.labels, { mode: 0o700 });
     await withWorkspace(owner, async url => {
@@ -234,8 +239,10 @@ test('C30 local browser and owner workflow survives interruption, restart and re
       await readiness(page, 'ready');
     });
     console.log('C30_INTERRUPT_RECOVERY_OK');
+    await page.setViewportSize({ width: 360, height: 800 });
     await withWorkspace(owner, async url => {
       await readiness(page, 'ready', url);
+      await previews(page, root);
       await inspect(page, owner, digests);
     });
     console.log('C30_RESTART_OK');

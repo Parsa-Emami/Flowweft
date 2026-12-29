@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import threading
+from time import monotonic
 
 import pytest
 
@@ -160,3 +162,46 @@ def test_busy_admission_does_not_open_tempfile(monkeypatch):
     monkeypatch.setattr(engine, "_active", engine.MAX_ACTIVE_UPLOADS)
     status, result = invoke(CSV)
     assert (status, result["error_code"]) == (429, "UPLOAD_BUSY")
+
+
+@pytest.mark.parametrize("cancel", [False, True])
+def test_staged_inspection_yields_to_loop_and_joins_on_cancel(monkeypatch, cancel):
+    async def scenario():
+        loop = asyncio.get_running_loop()
+        entered = asyncio.Event()
+        resume = threading.Event()
+        finished = threading.Event()
+        real_inspect = engine.inspect_staged
+
+        def paused(stream, batch, budget, preview):
+            try:
+                loop.call_soon_threadsafe(entered.set)
+                assert resume.wait(5)
+                assert not stream.closed
+                return real_inspect(stream, batch, budget, preview)
+            finally:
+                finished.set()
+
+        monkeypatch.setattr(engine, "inspect_staged", paused)
+        with tempfile.TemporaryFile(mode="w+b") as staged:
+            staged.write(CSV)
+            staged.flush()
+            pending = asyncio.create_task(
+                engine._inspect_upload(staged, descriptor(CSV), monotonic() + 12, None, False))
+            try:
+                await asyncio.wait_for(entered.wait(), 5)
+                assert not pending.done() and not finished.is_set()
+                if cancel:
+                    pending.cancel()
+                    await asyncio.sleep(0)
+                    assert not pending.done()
+            finally:
+                resume.set()
+            if cancel:
+                with pytest.raises(asyncio.CancelledError):
+                    await pending
+            else:
+                assert await pending == (3, None)
+            assert finished.is_set()
+
+    asyncio.run(scenario())
