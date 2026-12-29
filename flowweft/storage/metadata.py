@@ -358,7 +358,10 @@ class MetadataStore:
             try:
                 descriptor = validate_input(envelope["descriptor"])
                 validate_batch_result(envelope["result"], descriptor)
-            except ContractError:
+            except ContractError as error:
+                # A bounded check may stop before it reaches a verdict on the stored bytes.
+                if error.code in ("CANCELLED", "TIME_LIMIT_EXCEEDED"):
+                    raise StorageError(error.code) from None
                 raise StorageError("STORAGE_CORRUPT") from None
             if (descriptor["workspace_id"] != self.workspace
                     or descriptor["batch_id"] != record["batch_id"]

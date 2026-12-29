@@ -43,14 +43,17 @@
     "npm run build",
     "uv run --frozen python -m pytest tests/test_previous_export.py -q",
     "npm run test:browser -- full-workflow-accessibility --workers=1",
-    "npm run test:journey"
+    "npm run test:journey",
+    "uv run --frozen python -m pytest -q tests/test_storage.py tests/test_domain_contracts.py tests/test_local_workload.py tests/test_previous_export.py",
+    "uv run --frozen python -m pytest -q tests/test_provider_outage.py",
+    "uv run --frozen python -m pytest -q tests/test_upload.py tests/test_readiness.py tests/test_identity.py tests/test_normalize.py"
   ],
-  "validation_results": "Plan, build and C32 signed report reproduction passed. Inspect the hosted engine and browser results before accepting C33.",
+  "validation_results": "Both keyboard scenarios passed locally. Proposal 8aaac83 passed the web workflow but a concurrent workspace version request failed during the engine workflow. Bounded parsing now runs outside the event loop. 61 contract, storage, workload and previous-report tests, two provider outage tests and 67 upload and preview tests passed in focused runs. Check the full hosted workflows before closing C33.",
   "protected_paths_changed": [],
   "current_core_ready": true,
   "next_task": "C33",
   "next_command": "npm run plan -- next",
-  "continuation": "Complete current-revision engine and browser evidence before promoting C33. Confirm the provider outage boundary in addition to browser error handling. Keep C34 through C40 pending.",
+  "continuation": "Check the exact engine and web workflow results and record the evidence before promoting C33. Keep C34 through C40 pending.",
   "source_identity": null,
   "changed_paths": [
     "apps/web/src/BatchUpload.tsx",
@@ -58,11 +61,18 @@
     "docs/agents/SESSION_HANDOFF.json",
     "docs/engineering/CLONE_TO_RUN.md",
     "docs/evidence/ux.json",
+    "flowweft/contracts.py",
+    "flowweft/http/upload.py",
+    "flowweft/storage/metadata.py",
     "scripts/run_engine_tests.py",
     "tests/browser/clone-to-value.spec.ts",
     "tests/browser/full-workflow-accessibility.spec.ts",
     "tests/fixtures/flowweft/C33/cases.json",
     "tests/fixtures/flowweft/C33/previous-report.json",
-    "tests/test_previous_export.py"
+    "tests/test_domain_contracts.py",
+    "tests/test_previous_export.py",
+    "tests/test_provider_outage.py",
+    "tests/test_storage.py",
+    "tests/test_upload.py"
   ]
 }

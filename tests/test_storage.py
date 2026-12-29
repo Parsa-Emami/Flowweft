@@ -10,6 +10,7 @@ import sys
 
 import pytest
 
+from flowweft.contracts import Budget
 from flowweft.storage.demo import synthetic_batch
 from flowweft.storage.metadata import LocalAuthority, MetadataStore, StorageError
 
@@ -35,6 +36,21 @@ def commit(store, authority, operation=OP, batch=None):
 
 def recover(store, authority):
     return store.recover(authority.issue(WS, "recover", "recover"))
+
+
+@pytest.mark.parametrize("reason", ["TIME_LIMIT_EXCEEDED", "CANCELLED"])
+def test_interrupted_validation_keeps_valid_storage_recoverable(storage, monkeypatch, reason):
+    path, authority, store = storage
+    commit(store, authority)
+    before = {file.name: file.read_bytes() for file in path.iterdir()}
+    with monkeypatch.context() as patch:
+        patch.setattr(Budget, "start", classmethod(
+            lambda cls: cls(deadline=0, clock=lambda: 1, cancelled=lambda: reason == "CANCELLED")))
+        with pytest.raises(StorageError) as caught:
+            recover(store, authority)
+        assert caught.value.code == reason
+    assert {file.name: file.read_bytes() for file in path.iterdir()} == before
+    assert recover(store, authority)["revision"] == 1
 
 
 def test_real_filesystem_commit_retry_and_reopen(storage):

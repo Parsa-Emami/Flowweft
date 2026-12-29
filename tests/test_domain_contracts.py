@@ -44,6 +44,20 @@ def test_fixture_bytes_and_digest_are_real():
     assert hashlib.sha256(data).hexdigest() == descriptor()["input_digest_sha256"]
 
 
+@pytest.mark.parametrize("character", ["\x00", "\x1f", "\x7f", "\ud800", "\udfff"])
+def test_control_and_surrogate_boundaries_remain_invalid(character):
+    value = batch_result()
+    value["observations"][0]["service"] = "dns" + character + "v1"
+    with pytest.raises(ContractError, match="INVALID_CONTRACT"):
+        validate_batch_result(value, descriptor())
+
+
+def test_printable_unicode_and_spaces_remain_valid():
+    value = batch_result()
+    value["observations"][0]["service"] = "dns سرویس 🌍"
+    validate_batch_result(value, descriptor())
+
+
 def test_result_uses_c01_stable_identity_and_row_accounting():
     value = batch_result()
     for flow in value["observations"]:
