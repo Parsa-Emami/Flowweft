@@ -1,7 +1,7 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-29",
-  "base_commit": "4f2d4b2cc6f07a6ce33f3c956e9d9f7c7cd7c4b9",
+  "base_commit": "0dc46797cba454e86e3de664c2524f4e9a6a47d9",
   "scope": "C34 local owner tutorial, recovery, contribution and private reporting",
   "core_tasks_verified": [
     "C01",
@@ -36,31 +36,47 @@
     "C30",
     "C31",
     "C32",
-    "C33"
+    "C33",
+    "C34"
   ],
   "commands": [
+    "python3 scripts/verify_ci_source.py",
     "npm run validate:plan",
-    "python3 scripts/validate_repo.py",
     "node --test tests/web/user-guide.test.mjs",
-    "npm run test:browser -- user-guide.spec.ts --workers=1"
+    "uv run --frozen python -m pytest tests/test_api.py -q",
+    "npm test",
+    "npm run test:contracts",
+    "uv run --frozen python -m pytest",
+    "npm run test:runtime",
+    "npm run test:browser",
+    "npm run test:clone",
+    "GET https://api.github.com/repos/Parsa-Emami/Flowweft/private-vulnerability-reporting"
   ],
-  "validation_results": "The two guide checks and one Linux Chromium preview passed locally. The GitHub private-vulnerability-reporting endpoint returned enabled=true on 2026-12-29. No advisory was submitted.",
+  "validation_results": "All four GitHub workflows passed on the implementation tree. See docs/evidence/C34.json for the separate automated reader run and limitations.",
   "protected_paths_changed": [],
   "current_core_ready": true,
-  "next_task": "C34",
+  "next_task": "C35",
   "next_command": "npm run plan -- next",
-  "continuation": "Review the hosted workflows and record a fresh reader run from the guide before closing C34. Preserve the distinction between automated and human review. C35 requires independent release trust.",
-  "source_identity": null,
+  "continuation": "Verify distribution authenticity and upgrade recovery using independently trusted release material. Keep synthetic acceptance separate from real distribution trust.",
+  "source_identity": "sha256:ab6f6d0aeea44a24a76b14c313122d6eb29e8b7edcb2ca091e02fc82351964e5",
   "changed_paths": [
     "CONTRIBUTING.md",
     "OPEN_SOURCE.md",
     "README.md",
     "SECURITY.md",
+    "apps/web/src/generated/project.json",
     "docs/agents/SESSION_HANDOFF.json",
     "docs/engineering/CLONE_TO_RUN.md",
+    "docs/evidence/C34.json",
     "docs/release/USER_GUIDE.md",
+    "flowweft/http/api.py",
+    "plans/progress.json",
+    "plans/project-state.json",
+    "plans/requirements.json",
+    "plans/roadmap.json",
     "tests/browser/user-guide.spec.ts",
     "tests/fixtures/flowweft/C34/cases.json",
+    "tests/test_api.py",
     "tests/web/user-guide.test.mjs"
   ]
 }

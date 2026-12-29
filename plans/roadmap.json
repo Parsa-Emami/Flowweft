@@ -3129,7 +3129,7 @@
       "id": "C34",
       "stage": "public-release",
       "title": "docs(oss): complete installation usage contribution and support guides",
-      "status": "planned",
+      "status": "verified",
       "depends_on": [
         "C33"
       ],
@@ -3804,5 +3804,5 @@
   ],
   "updated": "2026-12-29",
   "delivery_contract": "clone-to-run-oss-v1",
-  "status": "C01-C33 verified for the Linux owner workflow. C34-C40 remain open."
+  "status": "C01-C34 verified for the Linux owner workflow. C35-C40 remain open."
 }
