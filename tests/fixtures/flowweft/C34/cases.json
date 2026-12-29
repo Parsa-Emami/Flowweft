@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "license": "CC0-1.0",
+  "provenance": "Repository-authored synthetic preview based on the C01 source, C04 descriptor and C30 history. The filename contains inert markup for a rendering check.",
+  "source": "tests/fixtures/flowweft/C01/flows.csv",
+  "descriptor": "tests/fixtures/flowweft/C04/positive.json",
+  "invalid": "tests/fixtures/flowweft/C01/invalid-mapping.csv",
+  "filename": "<mark data-guide>flows.csv",
+  "expected": {
+    "mapping": "id.resp_p",
+    "rows": "Rejected rows: 0/3",
+    "identity": "Unique observations: 3",
+    "invalid": "SOURCE_SIZE_MISMATCH",
+    "edited": "SOURCE_DIGEST_MISMATCH",
+    "owner_flows": 13,
+    "owner_partitions": 5,
+    "statistical_findings": 1
+  }
+}

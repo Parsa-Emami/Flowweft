@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "commit_id": "C34",
+  "date": "2026-12-29",
+  "passed": true,
+  "planning_template": false,
+  "implementation_commit": "0dc46797cba454e86e3de664c2524f4e9a6a47d9",
+  "ci_merge_commit": "9338c59626a5ad414748ad99ce9d1ea84271046a",
+  "source_tree": "917e280ee9ee80725d46517df479a1557dbd758d",
+  "source_identity": "sha256:ab6f6d0aeea44a24a76b14c313122d6eb29e8b7edcb2ca091e02fc82351964e5",
+  "scope": "Local owner onboarding from the public guide, support, failure recovery and private disclosure.",
+  "versions": {
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "playwright": "1.64.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0",
+    "local_chromium": "158.0.8127.0",
+    "ci_chromium": "156.0.8078.4"
+  },
+  "hardware": "GitHub Actions ubuntu-26.04 x86_64 and a separate local checkout on Linux x86_64 with glibc 2.41. Embedded DuckDB and Parquet. No new hardware capacity measurement.",
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C34/cases.json",
+        "bytes": 728,
+        "sha256": "dc48834bdc45f8141d66ba91ccc17755546df600342cd5d50a123cc6c7b3a0c3"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C33/cases.json",
+        "bytes": 1578,
+        "sha256": "3e81220770f3bc159ca84999c53eb87cf8448c07f56da847606a7441abed424f"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/flows.csv",
+        "bytes": 383,
+        "sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/conn.log",
+        "bytes": 718,
+        "sha256": "382567b786c9eec05b7056fc51880ca2d741cdc3bad476af5a4e38ff6f23774e"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/reordered-duplicate.csv",
+        "bytes": 471,
+        "sha256": "1eb1411ee845968acc65c4d94432b3900cab48cfbbb4542155094e473247ba8f"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/invalid-mapping.csv",
+        "bytes": 192,
+        "sha256": "469027667eb2f142d340e621f390f373d14528c7a87064a231da200252635530"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/invalid-row.csv",
+        "bytes": 205,
+        "sha256": "328298abd1543021e6d97fb57931a73e6fc4745baba4c308498af393034af946"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/expected-output.json",
+        "bytes": 6053,
+        "sha256": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C04/positive.json",
+        "bytes": 810,
+        "sha256": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/cases.json",
+        "bytes": 1374,
+        "sha256": "5dc297743a53fa7355a3851d09d0cf375c08cf5a661a8a8ed4a530bd120e7995"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/history.csv",
+        "bytes": 988,
+        "sha256": "5e684758e23928bdf103a037cf35eca54aa39bd377e1389c00e77acfcfda2ef5"
+      }
+    ]
+  },
+  "workflows": {
+    "contracts": "https://github.com/Parsa-Emami/Flowweft/actions/runs/52515852737",
+    "plan-consistency": "https://github.com/Parsa-Emami/Flowweft/actions/runs/52515852702",
+    "web-foundation": "https://github.com/Parsa-Emami/Flowweft/actions/runs/52515852717",
+    "engine-runtime": "https://github.com/Parsa-Emami/Flowweft/actions/runs/52515852729"
+  },
+  "commands": [
+    {
+      "command": "python3 scripts/verify_ci_source.py",
+      "exit_code": 0,
+      "output": "Matched the recorded Git tree and source identity."
+    },
+    {
+      "command": "npm run validate:plan",
+      "exit_code": 0,
+      "output": "Validated all 40 tasks and their evidence metadata."
+    },
+    {
+      "command": "node --test tests/web/user-guide.test.mjs",
+      "exit_code": 0,
+      "output": "2 passed"
+    },
+    {
+      "command": "uv run --frozen python -m pytest tests/test_api.py -q",
+      "exit_code": 0,
+      "output": "21 passed in 28.87s. A grant issued without the site packages was consumed through the real HTTP route."
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "output": "57 passed"
+    },
+    {
+      "command": "npm run test:contracts",
+      "exit_code": 0,
+      "output": "6 passed"
+    },
+    {
+      "command": "uv run --frozen python -m pytest",
+      "exit_code": 0,
+      "output": "529 passed, 4 warnings in 65.03s"
+    },
+    {
+      "command": "npm run test:runtime",
+      "exit_code": 0,
+      "output": "529 passed, 4 warnings in 77.74s with discovery checks."
+    },
+    {
+      "command": "npm run test:browser",
+      "exit_code": 0,
+      "output": "25 passed (32.7s) in web-foundation and 25 passed (37.1s) in engine-runtime."
+    },
+    {
+      "command": "npm run test:clone",
+      "exit_code": 0,
+      "output": "Both hosted jobs reproduced all four checkpoints on the same Git tree."
+    },
+    {
+      "command": "GET https://api.github.com/repos/Parsa-Emami/Flowweft/private-vulnerability-reporting",
+      "exit_code": 0,
+      "output": "{\"enabled\":true}"
+    }
+  ],
+  "reader": {
+    "method": "A separate automated agent followed docs/release/USER_GUIDE.md in a fresh git clone --no-local of the proposed branch, using local package caches. A rebase changed the Git parent and retained the identical source tree.",
+    "guide_sha256": "c9d33c380596a9ff0222c7fbddf7783942a2ef6a51f0e3d68427d450ba79dbd4",
+    "source_tree": "fe4a9cd0b807258de46a265c08fc323ac05cb9dd",
+    "environment": "Linux x86_64 glibc 2.41, Git 2.56.1, pinned runtimes, UV_SYSTEM_CERTS=true, UV_OFFLINE=1 and the prepared Chromium 158.0.8127.0 executable.",
+    "observed": [
+      "npm run setup and npm run doctor completed. Doctor displayed the older launcher flags coreReady=false and domainWorkflow=not_implemented.",
+      "npm start announced flowweft_ready on loopback ports 4173 and 4174. The browser and server had to share a network namespace.",
+      "The reader used Tab to reach the source picker, submitted the C01 CSV and C04 descriptor with Enter and saw id.resp_p, zero rejected rows out of three, three unique observations and zero duplicates.",
+      "The invalid CSV returned SOURCE_SIZE_MISMATCH. Retrying the original bytes restored the preview."
+    ],
+    "earlier_attempts": [
+      {
+        "command": "npm run test:clone",
+        "exit_code": 1,
+        "elapsed_seconds": 219.33,
+        "output": "C30 browser test failed."
+      },
+      {
+        "command": "npm run test:journey",
+        "exit_code": 1,
+        "elapsed_seconds": 191.28,
+        "output": "Previews, interrupted-write recovery and restart passed. The test reached its 180-second deadline during the final workspace session before reporting restore and repair."
+      },
+      {
+        "command": "UV_COMPILE_BYTECODE=1 npm run test:clone",
+        "exit_code": 1,
+        "output": "The combined browser check failed after approximately 207 seconds on a busy shared host."
+      }
+    ],
+    "guide_update": {
+      "guide_sha256": "5575646b3b460cbfd4b982662be946625f0522e09487787e2a44164ef46033d2",
+      "source_tree": "917e280ee9ee80725d46517df479a1557dbd758d",
+      "changes": "The updated guide gives individual owner commands. The grant CLI no longer imports the web framework. All existing test deadlines were retained.",
+      "standalone": {
+        "source_tree": "917e280ee9ee80725d46517df479a1557dbd758d",
+        "method": "The same reader repeated all six owner commands from the updated tutorial in a new synthetic directory on the updated checkout.",
+        "commands": [
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py prepare \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py interrupt \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py recover \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py restore \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py damage \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py repair \"$demo\"",
+            "exit_code": 0
+          }
+        ],
+        "elapsed_seconds": 101,
+        "results": "All six commands reported revision 5. Four complete receipts reproduced the report, feature table and inference digests with five partitions, 13 observations and one finding. The writer stopped at after_partition_sync. The damaged copy returned STORAGE_CORRUPT."
+      },
+      "additional_attempt": {
+        "command": "npm run test:journey",
+        "exit_code": 1,
+        "elapsed_seconds": 46.49,
+        "output": "The local combined browser run returned HTTP 503 ENGINE_UNAVAILABLE while previewing a fixture. Neither the local test deadline nor its assertions were relaxed."
+      },
+      "hosted_result": "Both hosted jobs passed the full browser and clean-clone owner workflow on the updated tree, including all four checkpoints.",
+      "initial_standalone": {
+        "source_tree": "fe4a9cd0b807258de46a265c08fc323ac05cb9dd",
+        "method": "The reader ran the updated guide's private temporary-directory subshell against the same prepared checkout. The underlying six owner operations are unchanged across the two trees.",
+        "commands": [
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py prepare \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py interrupt \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py recover \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py restore \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py damage \"$demo\"",
+            "exit_code": 0
+          },
+          {
+            "command": ".venv/bin/python tests/clone_workflow.py repair \"$demo\"",
+            "exit_code": 0
+          }
+        ],
+        "elapsed_seconds": 43,
+        "results": "All six commands reported revision 5. Four complete receipts reproduced the report, feature table and inference digests with five partitions, 13 observations and one finding. The writer stopped at after_partition_sync. The damaged copy returned STORAGE_CORRUPT."
+      }
+    },
+    "source_commit": "b53d0eb2a03eea89c0654d431770340af019d2bc"
+  },
+  "results": {
+    "node_tests": 57,
+    "contract_tests": 6,
+    "python_tests": 529,
+    "browser_tests": 25,
+    "public_release": false,
+    "clean_clone": {
+      "passed": true,
+      "stages": [
+        "C30_PREVIEWS_OK",
+        "C30_INTERRUPT_RECOVERY_OK",
+        "C30_RESTART_OK",
+        "C30_RESTORE_REPAIR_OK"
+      ]
+    },
+    "observations": [
+      "At 360 px the live engine verified the CSV and descriptor and reported three unique observations. A filename containing markup remained text. Different sizes and a one-byte edit returned distinct HTTP 422 errors. Retrying the original bytes restored the report.",
+      "The existing keyboard cases covered empty files, interruption and a simulated unavailable-provider response. Isolated Python processes checked each missing provider with the real engine.",
+      "The owner workflow preserved 13 observations and one separate statistical inference through interruption, restart, backup restoration and partition repair.",
+      "The repository API confirmed private reporting was enabled. No vulnerability report was submitted."
+    ]
+  },
+  "limitations": [
+    "The separate reader was an automated agent using a fresh checkout and local caches. This exercise did not involve a human usability study or a customer.",
+    "The owner check uses synthetic data. No signed public release or independent production installation is claimed. Four existing Python storage warnings remain."
+  ],
+  "next_task": "C35"
+}

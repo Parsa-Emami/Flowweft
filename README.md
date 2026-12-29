@@ -6,6 +6,8 @@ Open-source local-first web application under [Apache-2.0](LICENSE).
 
 The browser previews bounded CSV and Zeek batches, including field mapping, row counts and provenance. The local Python engine supports owner-scoped Parquet storage, DuckDB queries and statistical analysis. Private reads use one-use grants. The [clean clone check](docs/engineering/PRIVATE_INSTALL.md) exercises this local workflow. Public release has separate requirements.
 
+[Follow the local owner tutorial](docs/release/USER_GUIDE.md) to preview three synthetic flows, run the complete import and recovery check, and distinguish observations from a statistical finding. For help see [support](docs/release/USER_GUIDE.md#support-and-licensing) or [private security reporting](SECURITY.md).
+
 ## Requirements
 
 - Linux x86_64 with glibc 2.28 or newer (WSL2 with a supported Linux distribution is acceptable).
@@ -36,6 +38,8 @@ Open http://127.0.0.1:4173. One setup command installs the committed npm and Pyt
 Change ports with `npm start -- --web-port 4301 --engine-port 4302`. `npm run doctor` checks the prepared toolchain and local environment. `npm run dev` runs the frontend-only Vite development server; use `npm start` for the integrated engine workflow.
 
 ## Checks
+
+Stop the running services first. Review staged changes before the clean clone.
 
 ```sh
 npm run check

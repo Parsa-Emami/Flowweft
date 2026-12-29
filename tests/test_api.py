@@ -188,4 +188,7 @@ def test_fresh_process_grant_and_durable_consumption(setup):
     first=invoke({"grant":token})
     assert first[0]==200
     assert invoke({"grant":token})[0]==403
-    assert invoke({"grant":subprocess.run(args,check=True,capture_output=True,text=True,timeout=20).stdout.strip()})==first
+    # A grant can be issued without loading the installed HTTP stack.
+    isolated = [sys.executable, "-S", *args[1:]]
+    fresh = subprocess.run(isolated, check=True, capture_output=True, text=True, timeout=20).stdout.strip()
+    assert invoke({"grant": fresh}) == first
