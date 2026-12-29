@@ -90,7 +90,7 @@ export function PrivateRead({ available }: { available: boolean }) {
           : <span>Batch {String(row.batch_id)} · revision {String(row.revision)} · {row.observed_rows === null ? 'legacy batch' : String(row.observed_rows) + ' observed rows'}</span>}
       </li>)}</ul>}
       {page.next_offset !== null && <p>Next offset: {page.next_offset}. Request a fresh grant for that page at revision {page.revision}.</p>}
-      <button type="button" onClick={() => setPage(null)}>Clear private results</button>
+      <button type="button" onClick={() => { setPage(null); grant.current?.focus(); }}>Clear private results</button>
     </div>}
   </section>;
 }

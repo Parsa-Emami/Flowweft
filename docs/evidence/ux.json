@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "commit_id": "C33",
+  "project": "FlowWeft",
+  "date": "2026-12-29",
+  "passed": false,
+  "planning_template": false,
+  "source_identity": "sha256:093fa86e4749995cb7c66c733cd01ef84cccb04da10518512b724f27649b447a",
+  "scope": "Keyboard recovery and frozen synthetic C32 data. Full phase acceptance pending.",
+  "prior_revision": "7638fb242dac9624befc0f42693e7df2f9f16d34",
+  "fixtures": [
+    {
+      "path": "tests/fixtures/flowweft/C33/cases.json",
+      "license": "CC0-1.0",
+      "sha256": "3e81220770f3bc159ca84999c53eb87cf8448c07f56da847606a7441abed424f"
+    },
+    {
+      "path": "tests/fixtures/flowweft/C33/previous-report.json",
+      "license": "CC0-1.0",
+      "sha256": "0813c83696f3c8f36129663fda36cfcae1536933a9575fee69dd3bf71cea0b77"
+    }
+  ],
+  "versions": {
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "playwright": "1.64.1"
+  },
+  "commands": [
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "output": "TypeScript and Vite build passed."
+    },
+    {
+      "command": "uv run --frozen python -m pytest -q tests/test_previous_export.py",
+      "exit_code": 0,
+      "output": "1 passed. Verified report reproduction at historical test time, changed byte, wrong signer, incomplete evidence, expiry and replay."
+    }
+  ],
+  "remaining": "Collect the full engine and browser outcomes on the proposed revision. The browser provider failure response is injected. The owner journey uses a real local engine and synthetic data."
+}

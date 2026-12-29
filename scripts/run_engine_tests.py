@@ -42,6 +42,7 @@ REQUIRED = {
     "tests/test_clone_workflow.py",
     "tests/test_product_release.py",
     "tests/test_network_boundaries.py",
+    "tests/test_previous_export.py",
 }
 MINIMUM = {
     "tests/test_engine_runtime.py": 8,
@@ -75,6 +76,7 @@ MINIMUM = {
     "tests/test_clone_workflow.py": 6,
     "tests/test_product_release.py": 4,
     "tests/test_network_boundaries.py": 1,
+    "tests/test_previous_export.py": 1,
 }
 
 
