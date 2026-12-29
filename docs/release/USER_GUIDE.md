@@ -48,6 +48,24 @@ Expect **13 observed flows** across five partitions, including ten historical ob
 
 For a closer look, run `npm run test:journey` in the prepared checkout. See the [owner check](../engineering/PRIVATE_INSTALL.md) for how the scoped grants, backup and disposable store work. In a configured owner session use **Private read grant** and **Read authorized page**. Expand **Inspect flow** or **Explain finding** with Enter. **Clear private results** returns focus to the grant field. Request a fresh one-use grant for each page. The default preview session has no private store configured.
 
+## Run owner steps individually on a busy machine
+
+If the combined browser test reaches its deadline, keep the failed result for diagnosis. After the interactive preview, stop both services. From the prepared checkout, run the same owner driver one step at a time. The following subshell uses a new private temporary directory and synthetic inputs only. Never substitute a real workspace. The interruption and damage operations deliberately exercise a disposable writer and a restored test copy.
+
+```sh
+(
+  set -eu
+  umask 077
+  demo=$(mktemp -d /tmp/flowweft-guide.XXXXXXXX)
+  printf 'Private synthetic directory %s\n' "$demo"
+  for step in prepare interrupt recover restore damage repair; do
+    .venv/bin/python tests/clone_workflow.py "$step" "$demo"
+  done
+)
+```
+
+Compare the four receipts for preparation, recovery, restore and repair. Each must show revision 5, five partitions, 13 observed flows, one finding and the same report, feature and inference hashes. The interruption checkpoint is `after_partition_sync`. The damage receipt reports `STORAGE_CORRUPT`. Preserve the printed directory for diagnosis if a step fails. It contains disposable test signing material. Keep it private and remove only this synthetic directory when finished. This checks the owner path separately from the browser and clean-clone checks.
+
 ## Troubleshoot without losing evidence
 
 | Symptom | Next action |

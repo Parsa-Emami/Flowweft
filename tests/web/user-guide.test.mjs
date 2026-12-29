@@ -43,6 +43,9 @@ test('the tutorial inputs match the descriptor and previous owner observations',
   assert.equal(cases.expected.statistical_findings, owner.finding_count);
   const errors = json('tests/fixtures/flowweft/C33/cases.json').errors;
   const stages = json('tests/scenarios/clone-to-value.json').local_acceptance.requires;
+  assert.match(guide, /demo=\$\(mktemp -d \/tmp\/flowweft-guide\.X{8}\)/);
+  assert.ok(guide.includes('for step in prepare interrupt recover restore damage repair'));
+  assert.ok(guide.includes('tests/clone_workflow.py "$step" "$demo"'));
   for (const phrase of [cases.source, cases.descriptor, cases.invalid, cases.expected.mapping, cases.expected.rows,
     cases.expected.invalid, cases.expected.edited, errors.empty_source, errors.empty_descriptor, errors.interrupted,
     errors.provider_outage, owner.observed.flow_count + ' observed flows', ...stages]) {

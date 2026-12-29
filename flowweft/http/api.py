@@ -16,10 +16,6 @@ from threading import Lock
 from time import time
 from typing import TypedDict
 
-from fastapi import APIRouter, Request
-from fastapi.responses import JSONResponse
-from starlette.requests import ClientDisconnect
-
 from flowweft.contracts import Budget, ContractError, decode_descriptor
 from flowweft.analytics.query import query
 from flowweft.detectors.baseline import detect, SCOPE, _window
@@ -30,7 +26,15 @@ from flowweft.storage.metadata import (
 from flowweft.storage.parquet import ParquetStore
 from flowweft.labels.service import _directory
 
-router = APIRouter()
+# The grant CLI starts a fresh process for each private page. It does not
+# need the web framework to issue or revoke a local scope.
+if __name__ != "__main__":
+    from fastapi import APIRouter, Request
+    from fastapi.responses import JSONResponse
+    from starlette.requests import ClientDisconnect
+
+    router = APIRouter()
+
 GRANT_FILE = "private-api-grant.json"
 TTL = 120
 MAX_BODY = 256
@@ -257,7 +261,6 @@ def failure(code: str, status: int):
                         status_code=status, headers={"Cache-Control": "no-store"})
 
 
-@router.post("/api/v1/private/read")
 async def private_read(request: Request):
     root = os.environ.get("FLOWWEFT_PRIVATE_ROOT")
     grants = os.environ.get("FLOWWEFT_PRIVATE_GRANTS")
@@ -344,3 +347,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+else:
+    router.post("/api/v1/private/read")(private_read)
