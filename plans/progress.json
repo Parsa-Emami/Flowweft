@@ -315,10 +315,10 @@
     },
     {
       "id": "C35",
-      "status": "planned",
+      "status": "in_progress",
       "evidence": [],
       "source_identity": null,
-      "notes": ""
+      "notes": "Local synthetic upgrade and rollback checks passed. Authentic distribution proof is outstanding. See docs/evidence/release-verification.json."
     },
     {
       "id": "C36",

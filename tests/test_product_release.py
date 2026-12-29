@@ -170,3 +170,59 @@ def test_refuse_contended_writer_and_shared_output(checkout, tmp_path):
     build(checkout, alias, code=1)
     assert list(output.iterdir()) == [unrelated]
     assert unrelated.read_bytes() == b"preserve"
+
+
+def test_verified_upgrade_and_older_reader_preserve_newer_data(checkout, tmp_path):
+    """Two C31 archives with the same supported format, signed only by an isolated test key."""
+    output = tmp_path / "product"
+    build(checkout, output)
+    prior = inspect(output, checkout, run(checkout, "git", "rev-parse", "HEAD"))
+    with (checkout / "README.md").open("a") as text:
+        text.write("\nSecond build for a compatible update.\n")
+    run(checkout, "git", "add", "README.md")
+    updated = commit(checkout)
+    build(checkout, output)
+    later = inspect(output, checkout, updated)
+    proof = json.loads(run(checkout, "node", "tests/release/upgrade-recovery.mjs", prior, later))
+    expected = json.loads((checkout / "tests/fixtures/flowweft/C35/cases.json").read_bytes())["acceptance"]
+    assert proof == {"synthetic": True, "verified_revisions": expected["revisions"]}
+
+    def install(directory, name):
+        with tarfile.open(directory / "flowweft-runtime.tar.gz") as package:
+            package.extractall(tmp_path / name, filter="data")
+        return tmp_path / name / "flowweft"
+
+    older = install(prior, "first")
+    newer = install(later, "second")
+    owner = tmp_path / "private-owner"
+    owner.mkdir(mode=0o700)
+    report = json.loads(run(older, sys.executable, "-I", "tests/clone_workflow.py", "prepare", owner))
+    assert report["revision"] == 5 and report["observed"] == CASES["observed"]
+    source = owner / "input"
+    workspace = owner / "store"
+    batch = json.loads((source / "flows.csv.json").read_bytes())
+    update = (newer / "tests/fixtures/flowweft/C35/update.csv").read_bytes()
+    assert sha256(update).hexdigest() == expected["update_sha256"]
+    (source / "update.csv").write_bytes(update)
+    batch.update(batch_id="compatible-c35", row_count=1, source_bytes=len(update),
+                 input_digest_sha256=expected["update_sha256"])
+    (source / "update.json").write_text(json.dumps(batch))
+
+    def command(runtime, action, *args):
+        return json.loads(run(runtime, sys.executable, "-m", "flowweft.importers.identity_batch", action,
+                              "--store", workspace, "--workspace", batch["workspace_id"], *args))
+
+    receipt = command(newer, "partition-commit", "--input-root", source,
+                      "--source", "update.csv", "--descriptor", "update.json")
+    assert receipt["status"] == "committed" and receipt["revision"] == 6
+    snapshot = {file.name: file.read_bytes() for file in workspace.iterdir()}
+    window = json.loads((older / "tests/fixtures/flowweft/C30/cases.json").read_bytes())["window"]
+    for runtime in (newer, older):
+        data = command(runtime, "query", "--query", "summary")
+        findings = command(runtime, "baseline", "--baseline-start", window["baseline_start"],
+                           "--baseline-end", window["baseline_end"], "--evaluation-end", window["evaluation_end"])
+        assert data["revision"] == findings["revision"] == expected["last_workspace_revision"]
+        assert data["rows"] == [expected["observed"]] and "findings" not in data
+        assert findings["kind"] == "statistical-inference-receipt"
+        assert findings["finding_count"] == expected["statistical_findings"]
+        assert {file.name: file.read_bytes() for file in workspace.iterdir()} == snapshot

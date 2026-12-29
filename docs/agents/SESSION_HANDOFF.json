@@ -1,8 +1,8 @@
 {
   "project": "FlowWeft",
   "date": "2026-12-29",
-  "base_commit": "0dc46797cba454e86e3de664c2524f4e9a6a47d9",
-  "scope": "C34 local owner tutorial, recovery, contribution and private reporting",
+  "base_commit": "5d0922513db644f9e455ecc399786c86c87c16f6",
+  "scope": "C35 detached distribution proofs and compatible rollback",
   "core_tasks_verified": [
     "C01",
     "C02",
@@ -40,43 +40,28 @@
     "C34"
   ],
   "commands": [
-    "python3 scripts/verify_ci_source.py",
-    "npm run validate:plan",
-    "node --test tests/web/user-guide.test.mjs",
-    "uv run --frozen python -m pytest tests/test_api.py -q",
-    "npm test",
-    "npm run test:contracts",
-    "uv run --frozen python -m pytest",
-    "npm run test:runtime",
-    "npm run test:browser",
-    "npm run test:clone",
-    "GET https://api.github.com/repos/Parsa-Emami/Flowweft/private-vulnerability-reporting"
+    "uv run --frozen python -m pytest tests/test_product_release.py -k verified_upgrade -q"
   ],
-  "validation_results": "All four GitHub workflows passed on the implementation tree. See docs/evidence/C34.json for the separate automated reader run and limitations.",
+  "validation_results": "Synthetic compatibility checks passed before progress metadata changed. C35 remains open. The local signer is disposable and the two packages share one data format.",
   "protected_paths_changed": [],
   "current_core_ready": true,
   "next_task": "C35",
   "next_command": "npm run plan -- next",
-  "continuation": "Verify distribution authenticity and upgrade recovery using independently trusted release material. Keep synthetic acceptance separate from real distribution trust.",
-  "source_identity": "sha256:ab6f6d0aeea44a24a76b14c313122d6eb29e8b7edcb2ca091e02fc82351964e5",
+  "continuation": "A real supported release needs an independently authenticated key, authorized revision floor, detached release proof and installation and rollback checks with the actual distributions. The test keys have no release authority.",
+  "source_identity": "sha256:22c6a274d0482fb78fbd07676e48224904845b92a986f4fbb0c75f3cceceb1eb",
   "changed_paths": [
-    "CONTRIBUTING.md",
-    "OPEN_SOURCE.md",
-    "README.md",
-    "SECURITY.md",
     "apps/web/src/generated/project.json",
     "docs/agents/SESSION_HANDOFF.json",
-    "docs/engineering/CLONE_TO_RUN.md",
-    "docs/evidence/C34.json",
-    "docs/release/USER_GUIDE.md",
-    "flowweft/http/api.py",
+    "docs/evidence/release-verification.json",
+    "docs/release/ARTIFACTS.md",
+    "docs/release/VERIFY_RELEASE.md",
     "plans/progress.json",
-    "plans/project-state.json",
-    "plans/requirements.json",
-    "plans/roadmap.json",
-    "tests/browser/user-guide.spec.ts",
-    "tests/fixtures/flowweft/C34/cases.json",
-    "tests/test_api.py",
-    "tests/web/user-guide.test.mjs"
+    "scripts/release-publish.mjs",
+    "scripts/run_engine_tests.py",
+    "scripts/verify-release.mjs",
+    "tests/fixtures/flowweft/C35/cases.json",
+    "tests/fixtures/flowweft/C35/update.csv",
+    "tests/release/upgrade-recovery.mjs",
+    "tests/test_product_release.py"
   ]
 }

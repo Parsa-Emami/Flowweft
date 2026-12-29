@@ -2,6 +2,8 @@
 
 C31 packages the Linux single-owner workflow. It creates files locally. Public OSS v1 still requires the C39 review, maintainer-authorized publication and a clean installed workflow at C40. The separate `npm run package:web` output in `dist/release/` serves only the web workspace.
 
+For a signed distribution with a separately authenticated key, follow [offline release verification](VERIFY_RELEASE.md) before extracting anything. Local builds do not include a release signature.
+
 ## Build from a clean checkout
 
 Use Linux x86_64 with glibc 2.28 or newer, Git, Bash, GNU tar, `flock` and `sha256sum`. For a repeatable build use Node.js 24.19.0, npm 11.17.0, CPython 3.15.3 and uv 0.13.13. See the [resource guide](../engineering/RESOURCE_BUILD.md) for upstream pins and build recipes. Keep private data, credentials and operator configuration out of the checkout.

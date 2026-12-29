@@ -35,11 +35,11 @@ async function ensureDirectory(path) {
 
 async function bytes(path) {
   const entry = await lstat(path);
-  requireValid(entry.isFile() && entry.nlink === 1);
+  requireValid(entry.isFile() && entry.nlink === 1 && entry.size <= 70 * 1024 * 1024);
   return readFile(path);
 }
 
-async function verify(directory, id) {
+export async function verifyDistribution(directory, id) {
   requireValid(digest.test(id) && (await lstat(directory)).isDirectory());
   requireValid((await readdir(directory)).length === payload.length + 1);
   const manifest = await bytes(join(directory, sums));
@@ -47,7 +47,8 @@ async function verify(directory, id) {
   const files = {};
   for (const name of payload) files[name] = await bytes(join(directory, name));
   requireValid(checksums(files) === manifest.toString());
-  const { source_commit, source_tree } = JSON.parse(files['provenance.json']);
+  const { schema_version, kind, source_commit, source_tree } = JSON.parse(files['provenance.json']);
+  requireValid(schema_version === 1 && kind === 'flowweft-local-distribution');
   return { schema_version: 1, id, source_commit, source_tree };
 }
 
@@ -56,7 +57,7 @@ async function readCurrent(path, releases) {
   const contents = await bytes(path);
   const { id } = JSON.parse(contents);
   requireValid(typeof id === 'string' && digest.test(id));
-  const pointer = await verify(join(releases, id), id);
+  const pointer = await verifyDistribution(join(releases, id), id);
   requireValid(json(pointer) === contents.toString());
   return pointer;
 }
@@ -102,12 +103,12 @@ async function stageAndPublish(output, revision, files, previous, maxBytes, chec
     for (const name of payload) await write(join(stage, name), files[name]);
     await write(join(stage, sums), manifest);
     await flush(stage);
-    requireValid(json(await verify(stage, id)) === json(pointer));
+    requireValid(json(await verifyDistribution(stage, id)) === json(pointer));
     await write(pending, json(pointer));
     await flush(output);
     await checkpoint('staged');
     if (await stat(destination)) {
-      requireValid(json(await verify(destination, id)) === json(pointer));
+      requireValid(json(await verifyDistribution(destination, id)) === json(pointer));
     } else {
       await rename(stage, destination);
     }

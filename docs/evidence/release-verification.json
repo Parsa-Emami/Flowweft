@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "project": "FlowWeft",
+  "commit_id": "C35",
+  "date": "2026-12-29",
+  "passed": false,
+  "planning_template": false,
+  "scope": "Synthetic upgrade and rollback checks on Linux x86_64. The test snapshot precedes the progress, generated UI and session handoff update.",
+  "source_tree": "1c1738896c409477e00b8368a238321a68eb60b9",
+  "source_identity": "sha256:22c6a274d0482fb78fbd07676e48224904845b92a986f4fbb0c75f3cceceb1eb",
+  "implementation_commit": "5d0922513db644f9e455ecc399786c86c87c16f6",
+  "base_commit": "49d08126be439f3b6f9b22b87dfccc20bdb702da",
+  "versions": {
+    "python": "3.15.3",
+    "uv": "0.13.13",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "fastapi": "0.166.0",
+    "uvicorn": "0.56.0",
+    "pytest": "9.2.0"
+  },
+  "fixtures": {
+    "license": "CC0-1.0",
+    "files": [
+      {
+        "path": "tests/fixtures/flowweft/C35/cases.json",
+        "bytes": 864,
+        "sha256": "edfff47e990e38e6a9cdf3c5a058b86c96a579e40c7c700fdf3d4ad4ee2d9f15"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C35/update.csv",
+        "bytes": 211,
+        "sha256": "8dd6db3c6af005f1aac7accb2f58a2786486b4e9cc9073d283b1667cfb99b826"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C31/cases.json",
+        "bytes": 515,
+        "sha256": "1656122f4f925a928f3e745ff7dbaa7889b10666879065871412e92bf45e26ce"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/cases.json",
+        "bytes": 1374,
+        "sha256": "5dc297743a53fa7355a3851d09d0cf375c08cf5a661a8a8ed4a530bd120e7995"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C30/history.csv",
+        "bytes": 988,
+        "sha256": "5e684758e23928bdf103a037cf35eca54aa39bd377e1389c00e77acfcfda2ef5"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C04/positive.json",
+        "bytes": 810,
+        "sha256": "750dc8bdd93106f5f49186b7ee4d9d18d03557d930e82db4ad84e34c203f0a92"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/flows.csv",
+        "bytes": 383,
+        "sha256": "f90d8fc9c320691ef87c7b464713be43930276bc814b192662f883d22d0ccdd5"
+      },
+      {
+        "path": "tests/fixtures/flowweft/C01/expected-output.json",
+        "bytes": 6053,
+        "sha256": "0e2bb8d7b7f32f1649a1ac72b818173372fa841f9c23a510f9c9b03325207f7c"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "uv run --frozen python -m pytest tests/test_product_release.py -k verified_upgrade -q",
+      "exit_code": 0,
+      "output": "1 passed, 4 deselected in 116.46s (0:01:56)"
+    }
+  ],
+  "synthetic_checks": [
+    "An isolated process signed two actual C31 package generations with a disposable Ed25519 key. The verifier checked its external public key fingerprint, detached signature, source, payload digests, release floor and accepted revision.",
+    "A missing proof, changed archive byte, mismatched source, wrong key, wrong signature, expired or future proof, rollback below the floor and replay left the accepted proof unchanged.",
+    "The test accepted revisions 1 and 2. A newly signed revision 3 authorized returning to the earlier package. The previous authorization could not be reused.",
+    "The two unpacked engines used the same supported format. The newer writer committed a fourteenth observation at workspace revision 6. Both readers reproduced the same totals, one separate statistical finding and byte-identical workspace files."
+  ],
+  "independently_trusted_release_verified": false,
+  "remaining": "A real supported release needs an independently authenticated key, authorized revision floor, detached release proof and installation and rollback checks with the actual distributions. The test keys have no release authority."
+}
