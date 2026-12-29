@@ -2,6 +2,8 @@
 
 The owner workspace runs on loopback. You need no domain, TLS certificate, paid account, external database or sibling repository. For an existing local archive, start with [verify and unpack](../release/ARTIFACTS.md) instead.
 
+Use the [owner tutorial](../release/USER_GUIDE.md) for a three-row preview, the complete synthetic workflow, recovery checks and support. Report vulnerabilities [privately](../../SECURITY.md).
+
 ## Prepare the checkout
 
 Use Linux x86_64 with glibc 2.28 or newer, including a supported Linux distribution under WSL2. Install Git, Node.js 24.19.0 or newer within Node 24, npm 11.17.0, CPython 3.15.3 as `python3.15` and uv 0.13.13. The [resource guide](RESOURCE_BUILD.md) lists the pinned tools. Native Windows, macOS and musl lack full engine certification.
@@ -53,7 +55,7 @@ From a clean prepared Git checkout, run `bash scripts/package.sh` and follow the
 
 `npm run dev` serves only the Vite frontend. `npm run package:web` creates the separate web-only tree in `dist/release/`. See [network boundaries and optional private TLS](../../infra/deployment.md) before considering any ingress. Publication and clean installation of a public OSS release remain separate C40 requirements.
 
-### Keyboard import and review
+## Keyboard import and review
 
 Use Tab to reach the full source and matching descriptor pickers. Choose both files, then press Enter on **Review import readiness**. An empty file identifies which input to replace. During an active upload, use Escape inside the upload panel or activate **Cancel transfer** to return to the source picker. A provider error clears the previous preview. Retry after the owners have restored the local providers. A preview never commits a batch.
 
